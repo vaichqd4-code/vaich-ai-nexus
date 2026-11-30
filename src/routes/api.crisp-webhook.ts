@@ -453,30 +453,6 @@ async function generateAiReply({
     }
   }
 
-  // فال‌بک تضمینی به ورکر کلودفلر خارج از کشور در صورت فیلتر بودن ارتباط مستقیم با گوگل در سرور
-  try {
-    const workerRes = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        direct: true,
-        message: contents[contents.length - 1]?.parts?.[0]?.text || "",
-        history: contents.slice(0, -1).map((c) => ({
-          role: c.role,
-          text: c.parts?.[0]?.text || "",
-        })),
-      }),
-    });
-    if (workerRes.ok) {
-      const workerData = (await workerRes.json()) as any;
-      if (workerData?.reply) {
-        return workerData.reply;
-      }
-    }
-  } catch (err) {
-    console.warn("[Cloudflare Worker Fallback Error]:", err);
-  }
-
   return null;
 }
 
@@ -598,30 +574,6 @@ async function createCrispSession({
     } catch (err) {
       console.warn(`[Crisp Create Session] Error:`, err);
     }
-  }
-
-  // فال‌بک تضمینی به ورکر کلودفلر خارج از کشور در صورت فیلتر بودن ارتباط مستقیم با گوگل در سرور
-  try {
-    const workerRes = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        direct: true,
-        message: contents[contents.length - 1]?.parts?.[0]?.text || "",
-        history: contents.slice(0, -1).map((c) => ({
-          role: c.role,
-          text: c.parts?.[0]?.text || "",
-        })),
-      }),
-    });
-    if (workerRes.ok) {
-      const workerData = (await workerRes.json()) as any;
-      if (workerData?.reply) {
-        return workerData.reply;
-      }
-    }
-  } catch (err) {
-    console.warn("[Cloudflare Worker Fallback Error]:", err);
   }
 
   return null;
