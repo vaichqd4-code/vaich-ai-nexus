@@ -167,8 +167,9 @@ export function AiChatDrawer() {
       });
 
       let res: Response | null = null;
+      // اولویت ۱: ارتباط از طریق زیردامنه هوش مصنوعی ابری VAICH
       try {
-        res = await fetch("/api/crisp-webhook", {
+        res = await fetch("https://ai.vaich.ir/api/crisp-webhook", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
@@ -177,7 +178,20 @@ export function AiChatDrawer() {
         res = null;
       }
 
-      // اگر سرور داخلی پاسخ نداد، فال‌بک فوق‌سریع به ورکر ابری کلودفلر
+      // اولویت ۲: ارتباط از طریق سرور داخلی
+      if (!res || !res.ok) {
+        try {
+          res = await fetch("/api/crisp-webhook", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: reqPayload,
+          });
+        } catch (e) {
+          res = null;
+        }
+      }
+
+      // اولویت ۳: فال‌بک مستقیم ابری
       if (!res || !res.ok) {
         try {
           res = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
