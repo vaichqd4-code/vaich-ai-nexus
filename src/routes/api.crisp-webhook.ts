@@ -365,6 +365,31 @@ async function generateAiReply({
   systemPrompt: string;
   apiKey: string;
 }): Promise<string | null> {
+  // اولویت ۱: موتور ابری پرسرعت کلودفلر ورکر با پردازش آنی و دسترسی مستقیم به Gemini
+  try {
+    const workerRes = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        direct: true,
+        message: contents[contents.length - 1]?.parts?.[0]?.text || "",
+        history: contents.slice(0, -1).map((c) => ({
+          role: c.role,
+          text: c.parts?.[0]?.text || "",
+        })),
+      }),
+    });
+    if (workerRes.ok) {
+      const workerData = (await workerRes.json()) as any;
+      if (workerData?.reply) {
+        return workerData.reply;
+      }
+    }
+  } catch (err) {
+    console.warn("[Cloudflare Worker Cloud Engine Error]:", err);
+  }
+
+  // اولویت ۲: فراخوانی مستقیم API در صورت در دسترس بودن شبکه
   for (const model of GEMINI_MODELS) {
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
