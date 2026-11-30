@@ -341,14 +341,14 @@
       "slug": "vaich-study-planner",
       "name": "پلنر تحصیلی وایچ",
       "price": 399000,
-      "originalPrice": 900000,
-      "discountPercent": 56,
+      "originalPrice": -3,
+      "discountPercent": 0,
       "duration": "دائمی (بدون اشتراک)",
       "description": "سیستم هوشمند برنامه‌ریزی مطالعاتی، عادت‌سازی و باغچه رشد مطالعه (نسخه جامع و همه‌کاره مبتنی بر Google Sheets)؛ طراحی‌شده برای کنکوری‌ها، دانشجویان، زبان‌آموزان و علاقه‌مندان به مطالعه و رشد فردی. بدون نیاز به تمدید اشتراک، قابل اجرا به‌صورت آنلاین و آفلاین در موبایل، تبلت و لپ‌تاپ همراه با تحویل آنی و فایل صوتی راهنمای راه‌اندازی.",
       "isLifetime": true,
       "featured": true,
-      "badge": "نسخه جامع و جدید",
-      "badgeColor": "emerald",
+      "badge": "پیشنهاد ویژه 🔥",
+      "badgeColor": "fire",
       "categoryId": "row-mvampt3r",
       "requiredFieldLabel": "جیمیل شما جهت دریافت لینک گوگل‌شیت",
       "requiredFieldPlaceholder": "yourname@gmail.com",
@@ -414,7 +414,9 @@
           "verified": true,
           "status": "approved"
         }
-      ]
+      ],
+      "variantOption1Label": "نوع اکانت / اشتراک",
+      "variantOption2Label": "مدت زمان / بسته"
     },
     {
       "slug": "gemini",
@@ -3189,5 +3191,5 @@
       }
     }
   ],
-  "updatedAt": "2026-11-27T16:38:18.409Z"
+  "updatedAt": "2026-11-30T16:39:26.920Z"
 }
