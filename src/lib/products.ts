@@ -2075,6 +2075,13 @@ export async function commitConfigToCloud(config: SiteConfig): Promise<{ success
         if (putData?.content?.sha) {
           latestKnownSha = putData.content.sha;
         }
+        try {
+          fetch("/api/site-config", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: jsonStr,
+          }).catch(() => {});
+        } catch {}
         return { success: true };
       }
 
@@ -2133,13 +2140,13 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
     try {
       let fetchedData: SiteConfig | null = null;
 
-      // 1. Live static file (uses ETag / must-revalidate unless admin forces cache-bust)
+      // 1. Live site-config endpoint from server / disk
       try {
-        const configUrl = force ? `/site-config.json?v=${Date.now()}` : "/site-config.json";
+        const configUrl = force ? `/api/site-config?v=${Date.now()}` : "/api/site-config";
         const res = await fetch(configUrl, {
           cache: force ? "no-store" : "no-cache",
-        });
-        if (res.ok) {
+        }).catch(() => null);
+        if (res && res.ok) {
           const json = await res.json();
           if (json && Array.isArray(json.products) && json.products.length > 0) {
             if (!json.products.some((p: any) => isMojibakeText(p.name))) {
@@ -2149,42 +2156,44 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
         }
       } catch (e) {}
 
-      // 2. Real-time fallback: only hit GitHub API when static file is missing/stale for admin or lacks required config
-      const localUpdatedAt = localStorage.getItem("vaich_config_updated_at");
-      const isStaticStale =
-        !fetchedData ||
-        !fetchedData.promoBanner ||
-        !fetchedData.instagramUrl ||
-        (localUpdatedAt && fetchedData.updatedAt && new Date(localUpdatedAt) > new Date(fetchedData.updatedAt));
-
-      if (isStaticStale) {
+      // Fallback to static public/site-config.json
+      if (!fetchedData) {
         try {
-          const ghRes = await fetch(
-            `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/contents/${CONFIG_FILE_PATH}?ref=main&_t=${Date.now()}`,
-            {
-              headers: {
-                Authorization: `Bearer ${getGithubToken()}`,
-                Accept: "application/vnd.github.v3+json",
-              },
-            }
-          );
-          if (ghRes.ok) {
-            const ghJson = await ghRes.json();
-            if (ghJson && ghJson.content) {
-              const rawDecoded = decodeUtf8Base64(ghJson.content.replace(/\s/g, ""));
-              const parsed = JSON.parse(rawDecoded);
-              if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
-                if (!parsed.products.some((p: any) => isMojibakeText(p.name))) {
-                  fetchedData = parsed as SiteConfig;
-                  if (ghJson.sha && typeof ghJson.sha === "string") {
-                    latestKnownSha = ghJson.sha;
-                  }
-                }
+          const configUrl = force ? `/site-config.json?v=${Date.now()}` : "/site-config.json";
+          const res = await fetch(configUrl, {
+            cache: force ? "no-store" : "no-cache",
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.products) && json.products.length > 0) {
+              if (!json.products.some((p: any) => isMojibakeText(p.name))) {
+                fetchedData = json as SiteConfig;
               }
             }
           }
         } catch (e) {}
       }
+
+      // 2. Real-time GitHub cloud sync: always check if GitHub has newer changes
+      try {
+        const ghRes = await fetch(
+          `https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/main/${CONFIG_FILE_PATH}?_t=${Date.now()}`
+        ).catch(() => null);
+        if (ghRes && ghRes.ok) {
+          const ghJson = await ghRes.json();
+          if (ghJson && Array.isArray(ghJson.products) && ghJson.products.length > 0) {
+            if (!ghJson.products.some((p: any) => isMojibakeText(p.name))) {
+              if (
+                !fetchedData ||
+                !fetchedData.updatedAt ||
+                (ghJson.updatedAt && new Date(ghJson.updatedAt) > new Date(fetchedData.updatedAt))
+              ) {
+                fetchedData = ghJson as SiteConfig;
+              }
+            }
+          }
+        }
+      } catch (e) {}
 
       if (fetchedData) {
         const storedProductsRaw = typeof window !== "undefined" ? localStorage.getItem("vaich_custom_products") : null;

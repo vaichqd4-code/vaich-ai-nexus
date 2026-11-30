@@ -159,18 +159,38 @@ export function AiChatDrawer() {
         text: m.text,
       }));
 
-      const res = await fetch("/api/crisp-webhook", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          direct: true,
-          message: trimmed,
-          history: historyPayload,
-          sessionId: sessionId || undefined,
-        }),
+      const reqPayload = JSON.stringify({
+        direct: true,
+        message: trimmed,
+        history: historyPayload,
+        sessionId: sessionId || undefined,
       });
 
-      if (res.ok) {
+      let res: Response | null = null;
+      try {
+        res = await fetch("/api/crisp-webhook", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: reqPayload,
+        });
+      } catch (e) {
+        res = null;
+      }
+
+      // اگر سرور داخلی پاسخ نداد، فال‌بک فوق‌سریع به ورکر ابری کلودفلر
+      if (!res || !res.ok) {
+        try {
+          res = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: reqPayload,
+          });
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      if (res && res.ok) {
         const data = await res.json();
         if (data?.sessionId && data.sessionId !== sessionId) {
           setSessionId(data.sessionId);

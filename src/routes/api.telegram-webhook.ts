@@ -288,6 +288,25 @@ async function callGeminiApi(
     }
   }
 
+  // فال‌بک تضمینی به موتور ابری ورکر کلودفلر
+  try {
+    const workerRes = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        direct: true,
+        message: contents[contents.length - 1]?.parts?.[0]?.text || "",
+        history: [],
+      }),
+    });
+    if (workerRes.ok) {
+      const data = (await workerRes.json()) as any;
+      if (data?.reply) return data.reply;
+    }
+  } catch (e) {
+    // ignore
+  }
+
   return "پوزش می‌طلبم، در ارتباط با موتور هوش مصنوعی لحظه‌ای اختلال رخ داد. لطفاً پیام خود را تکرار فرمایید یا مستقیماً به آیدی مدیریت (@youneshayati) پیام دهید.";
 }
 
