@@ -736,6 +736,295 @@ function ChatGPTDetailContent({
 }
 
 /* =========================================================================
+   Claude Pro (Anthropic) - Claude Sonnet 5.5 & Adaptive Thinking
+   ========================================================================= */
+function ClaudeDetailContent({
+  product,
+  activeTab,
+  openFaqIndex,
+  toggleFaq,
+}: {
+  product: Product;
+  activeTab: TabKey;
+  openFaqIndex: number | null;
+  toggleFaq: (i: number) => void;
+}) {
+  return (
+    <div className="space-y-6">
+      {/* 1. Features */}
+      {activeTab === "features" && (
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <h3 className="text-lg font-black text-foreground flex items-center gap-2">
+              <Cpu className="h-5 w-5 text-primary" />
+              مدل‌ها و مشخصات رسمی پلن Claude Pro (۲۰ دلاری Anthropic)
+            </h3>
+            <p className="text-xs sm:text-sm leading-7 text-muted-foreground">
+              اشتراک رسمی <strong>Claude Pro</strong> دسترسی مستقیم به خانواده ۵.۵ آنتروپیک شامل پرچمدار کدنویسی <strong>Claude Sonnet 5.5</strong>، مدل استدلالی عمیق <strong>Claude Opus 5.5</strong> و مدل فوق‌سریع <strong>Claude Haiku 5.5</strong> را با پنجره متنی ۱ میلیون توکنی و خروجی تا ۱۲۸ هزار توکن فراهم می‌کند؛ به همراه <strong>Adaptive Thinking</strong>، بوم <strong>Artifacts</strong>، پروژه‌ها و ابزار <strong>Claude Code</strong> (توضیح شفاف: مدل Claude Fable 5.2 در پلن Pro با اعتبار مصرفی جداگانه یا در پلن‌های Max و Ultra ارائه می‌شود).
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="rounded-3xl border border-primary/40 bg-primary/5 p-5 space-y-2.5 hover:border-primary transition-all">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20 text-primary">
+                <Code className="h-5 w-5" />
+              </div>
+              <h4 className="text-sm font-bold text-foreground">پرچمدار مهندسی: Claude Sonnet 5.5</h4>
+              <p className="text-xs leading-6 text-muted-foreground">
+                رتبه نخست بنچمارک SWE-bench در دنیا، با تسلط حیرت‌انگیز بر ریفکتورینگ پروژه‌های چند ده‌هزار خطی، درک معماری میکروسرویس و طراحی کامپوننت‌های مدرن.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-border/80 bg-secondary/30 p-5 space-y-2.5 hover:border-purple-500/50 transition-all">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400">
+                <Brain className="h-5 w-5" />
+              </div>
+              <h4 className="text-sm font-bold text-foreground">سیستم تفکر تطبیقی (Adaptive Thinking)</h4>
+              <p className="text-xs leading-6 text-muted-foreground">
+                امکان تنظیم هوشمند بودجه تفکر مدل پیش از پاسخ‌دهی؛ مدل با بازبینی مرحله‌به‌مرحله فرضیه‌ها، ضریب خطای کد و منطق را به صفر نزدیک می‌کند.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-border/80 bg-secondary/30 p-5 space-y-2.5 hover:border-cyan-500/50 transition-all">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                <Layers3 className="h-5 w-5" />
+              </div>
+              <h4 className="text-sm font-bold text-foreground">محیط تعاملی Claude Artifacts</h4>
+              <p className="text-xs leading-6 text-muted-foreground">
+                رندر بلادرنگ وب‌اپلیکیشن‌های کامل (React, Tailwind)، نمودارهای تعاملی SVG و شبیه‌سازها در پنل کناری بدون نیاز به کامپایل یا لوکال هاست.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-border/80 bg-secondary/30 p-5 space-y-2.5 hover:border-amber-500/50 transition-all">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+                <FolderGit2 className="h-5 w-5" />
+              </div>
+              <h4 className="text-sm font-bold text-foreground">کانتکست ۱ میلیون توکنی (128K Output)</h4>
+              <p className="text-xs leading-6 text-muted-foreground">
+                توانایی خواندن همزمان کل سورس‌کد یک پروژه عظیم گیت‌هاب یا یک کتاب مرجع دانشگاهی در یک درخواست و ارائه خروجی فوق‌العاده تا ۱۲۸,۰۰۰ توکن.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-border/80 bg-secondary/30 p-5 space-y-2.5 hover:border-emerald-500/50 transition-all">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                <Terminal className="h-5 w-5" />
+              </div>
+              <h4 className="text-sm font-bold text-foreground">دستیار کدهای ترمینال (Claude Code CLI)</h4>
+              <p className="text-xs leading-6 text-muted-foreground">
+                اجرای مستقیم دستورات در خط فرمان سیستم‌عامل، اجرای تست‌های واحد، رفع خودکار خطاهای کامپایلر و پوش مستقیم روی گیت‌هاب.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-border/80 bg-secondary/30 p-5 space-y-2.5 hover:border-pink-500/50 transition-all">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-pink-500/10 border border-pink-500/20 text-pink-400">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <h4 className="text-sm font-bold text-foreground">پروژه‌های تیمی (Claude Projects)</h4>
+              <p className="text-xs leading-6 text-muted-foreground">
+                آپلود راهنماهای معماری، استایل‌گایدها و پایگاه‌های دانش سازمانی جهت پایبندی دائمی به استانداردهای نرم‌افزاری و حفظ لحن برند.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 2. Usecases */}
+      {activeTab === "usecases" && (
+        <div className="space-y-5">
+          <h3 className="text-base sm:text-lg font-black text-foreground flex items-center gap-2">
+            <Briefcase className="h-5 w-5 text-purple-400" />
+            موارد استفاده تخصصی اشتراک Claude Pro
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-border/70 bg-secondary/20 p-4 space-y-2">
+              <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                <Code className="h-4 w-4 text-primary" />
+                توسعه‌دهندگان فرانت‌اند و فول‌استک
+              </h4>
+              <p className="text-xs text-muted-foreground leading-6">
+                ساخت پروتوتایپ‌های زنده با کامپوننت‌های React و Tailwind در محیط Artifacts و مشاهده فوری عملکرد دکمه‌ها و فرم‌ها بدون راه‌اندازی سرور لوکال.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-border/70 bg-secondary/20 p-4 space-y-2">
+              <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                <FolderGit2 className="h-4 w-4 text-emerald-400" />
+                مهندسان ارشد معماری نرم‌افزار
+              </h4>
+              <p className="text-xs text-muted-foreground leading-6">
+                تحلیل سورس‌کدهای قدیمی (Legacy Code)، ریفکتورینگ و مهاجرت معماری به فریم‌ورک‌های مدرن با حفظ کامل منطق برنامه و پوشش تست‌ها.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-border/70 bg-secondary/20 p-4 space-y-2">
+              <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                <FileText className="h-4 w-4 text-amber-400" />
+                نویسندگان و ویراستاران تخصصی
+              </h4>
+              <p className="text-xs text-muted-foreground leading-6">
+                طبیعی‌ترین، فصیح‌ترین و ادبی‌ترین لحن زبان فارسی میان تمام هوش‌های مصنوعی جهان بدون جمله‌بندی ماشینی و ترجمه‌های تحت‌اللفظی.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-border/70 bg-secondary/20 p-4 space-y-2">
+              <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                <Brain className="h-4 w-4 text-cyan-400" />
+                محققان داده و هوش مصنوعی
+              </h4>
+              <p className="text-xs text-muted-foreground leading-6">
+                تحلیل مقالات چندصدصفحه‌ای arXiv، بررسی فرضیات با حالت Adaptive Thinking و استخراج دقیق اطلاعات از هزاران ردیف دیتا.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 3. Comparison Table */}
+      {activeTab === "comparison" && (
+        <div className="space-y-4">
+          <div className="space-y-1">
+            <h3 className="text-base sm:text-lg font-black text-foreground flex items-center gap-2">
+              <Layers className="h-5 w-5 text-cyan-400" />
+              مقایسه نسخه Free، اشتراک Claude Pro (این محصول) و Claude Max / Ultra
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              بررسی دقیق مدل‌ها، سهمیه ۵ ساعته و هفتگی و دسترسی به Fable 5.2 در نوامبر ۲۰۲۶
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-border/80 bg-secondary/20">
+            <table className="w-full text-right text-xs sm:text-sm">
+              <thead className="border-b border-border/80 bg-secondary/60 text-muted-foreground">
+                <tr>
+                  <th className="p-3.5 sm:p-4 font-bold text-foreground">شاخص</th>
+                  <th className="p-3.5 sm:p-4 font-bold text-muted-foreground">نسخه رایگان (Free)</th>
+                  <th className="p-3.5 sm:p-4 font-bold text-primary">Claude Pro (همین محصول)</th>
+                  <th className="p-3.5 sm:p-4 font-bold text-muted-foreground">Claude Max / Ultra (۱۰۰ / ۲۰۰ دلار)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/60">
+                <tr>
+                  <td className="p-3.5 sm:p-4 font-semibold text-foreground">مدل‌های فعال</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">محدود (Haiku / سهمیه کم Sonnet)</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-400">Sonnet 5.5، Opus 5.5 و Haiku 5.5</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">همان مدل‌ها + سهمیه بومی Fable 5.2</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 sm:p-4 font-semibold text-foreground">ظرفیت مصرف و سهمیه</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">سقف بسیار محدود ۵ ساعته</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-400">~۵ برابر نسخه رایگان (۵ ساعته + هفتگی)</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">۵ تا ۱۰ برابر ظرفیت Pro + اعتبار API</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 sm:p-4 font-semibold text-foreground">مدل Claude Fable 5.2</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">غیرفعال</td>
+                  <td className="p-3.5 sm:p-4 text-amber-400 font-medium">فقط با اعتبار اضافی (Pay-as-you-go)</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">شامل‌شده در اشتراک (تا ۵۰٪ سقف هفتگی)</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 sm:p-4 font-semibold text-foreground">ابزارهای کدنویسی و ترمینال</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">Claude Code مسدود</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-400">Claude Code، Artifacts و Projects کامل</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">کامل با سقف نشست طولانی‌تر</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 sm:p-4 font-semibold text-foreground">پنجره متنی و سقف خروجی</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">محدود بر اساس حجم سرور</td>
+                  <td className="p-3.5 sm:p-4 font-bold text-emerald-400">۱ میلیون کانتکست با خروجی تا ۱۲۸K</td>
+                  <td className="p-3.5 sm:p-4 text-muted-foreground">۱ میلیون کانتکست + ۱۲۸K خروجی</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* 4. Delivery */}
+      {activeTab === "delivery" && (
+        <div className="space-y-4">
+          <h3 className="text-base sm:text-lg font-black text-foreground flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-emerald-400" />
+            نحوه فعال‌سازی، ضمانت قانونی و نکات مهم ایمنی Claude Pro
+          </h3>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-border/80 bg-secondary/20 p-4 space-y-2">
+              <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                فعال‌سازی قانونی و اختصاصی
+              </h4>
+              <p className="text-xs text-muted-foreground leading-6">
+                فعال‌سازی قانونی روی ایمیل کاربر یا اکانت اختصاصی با پرداخت رسمی انجام شده و هنگام تحویل از صحت عملکرد اشتراک اطمینان حاصل می‌شود.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-2">
+              <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                <Award className="h-4 w-4 text-amber-400" />
+                ضمانت فعال‌سازی + پیشگیری از بن شدن
+              </h4>
+              <p className="text-xs text-muted-foreground leading-6">
+                ما <strong>فعال‌سازی قانونی و تحویل سالم اولیه</strong> را ضمانت می‌کنیم. با توجه به سخت‌گیری بالای آنتروپیک روی آی‌پی، برای جلوگیری از مسدودیت بعد از تحویل حتماً از VPN با IP ثابت و اختصاصی (پرهیز از پروکسی‌های عمومی و تغییر مکرر IP) و به‌صورت تک‌کاربره استفاده کنید.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 5. FAQ */}
+      {activeTab === "faq" && (
+        <div className="space-y-3">
+          <h3 className="text-base sm:text-lg font-black text-foreground flex items-center gap-2 mb-4">
+            <HelpCircle className="h-5 w-5 text-primary" />
+            پرسش‌های متداول درباره Claude Pro
+          </h3>
+          {[
+            {
+              q: "کدام مدل‌ها در اکانت Claude Pro باز هستند؟",
+              a: "مدل‌های Claude Sonnet 5.5، Claude Opus 5.5 و Claude Haiku 5.5 با کانتکست ۱ میلیونی و ابزارهایی مثل Artifacts و Claude Code در پلن ۲۰ دلاری Pro فعال‌اند. مدل Claude Fable 5.2 نیاز به اعتبار مصرفی جداگانه یا پلن‌های Max/Ultra دارد.",
+            },
+            {
+              q: "ضمانت کلود چگونه است و چطور جلوی بن شدن را بگیریم؟",
+              a: "فروشگاه وایچ فعال‌سازی قانونی و سلامت اولیه اکانت را تضمین می‌کند و راهنمای تنظیمات ایمن را در اختیارتان می‌گذارد. حفظ سلامت پس از تحویل (استفاده با IP ثابت غیرآلوده و عدم اشتراک‌گذاری اکانت) بر عهده کاربر است.",
+            },
+            {
+              q: "آیا ابزار Claude Code روی سیستم‌های ویندوز و مک کار می‌کند؟",
+              a: "بله، ابزار خط فرمان Claude Code از طریق ترمینال (Terminal / PowerShell / Bash) مستقیماً به مخزن پروژه شما متصل شده و کدها و تست‌ها را اجرا می‌کند.",
+            },
+            {
+              q: "نحوه تحویل اکانت کلود پرو به چه صورت است؟",
+              a: "پس از ثبت سفارش و ارسال رسید در ربات تلگرام، اطلاعات ورود یا فعال‌سازی اکانت اختصاصی شما در اولین فرصت و سریع‌ترین زمان ممکن در تلگرام ارسال می‌شود.",
+            },
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl border border-border/80 bg-secondary/20 overflow-hidden transition-all"
+            >
+              <button
+                onClick={() => toggleFaq(idx)}
+                className="w-full flex items-center justify-between p-4 text-right text-xs sm:text-sm font-bold text-foreground hover:bg-secondary/40 transition-colors"
+              >
+                <span>{item.q}</span>
+                <ChevronDown
+                  className={cn(
+                    "h-4 w-4 text-muted-foreground shrink-0 transition-transform duration-300",
+                    openFaqIndex === idx && "rotate-180 text-primary"
+                  )}
+                />
+              </button>
+              {openFaqIndex === idx && (
+                <div className="px-4 pb-4 pt-1 text-xs leading-6 text-muted-foreground border-t border-border/50">
+                  {item.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =========================================================================
    Google AI Pro (Gemini Pro) - Gemini 4 Argon & Google One 5 TB
    ========================================================================= */
 function GeminiDetailContent({
