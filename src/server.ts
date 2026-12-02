@@ -47,30 +47,12 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      const url = new URL(request.url);
-      const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
-      const cfVisitor = request.headers.get("cf-visitor") || "";
-      const isLocalOrIp =
-        url.hostname === "localhost" ||
-        url.hostname === "127.0.0.1" ||
-        url.hostname.endsWith(".local") ||
-        /^\d+\.\d+\.\d+\.\d+$/.test(url.hostname);
-
-      const isExplicitHttp =
-        forwardedProto === "http" ||
-        cfVisitor.includes('"scheme":"http"') ||
-        (!forwardedProto && !cfVisitor && url.protocol === "http:");
-
-      if (!isLocalOrIp && isExplicitHttp) {
-        url.protocol = "https:";
-        return Response.redirect(url.toString(), 301);
-      }
-
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
 
       // Edge caching on Cloudflare CDN to eliminate cold-start TTFB and accelerate FCP/LCP
+      const url = new URL(request.url);
       const isPublicHtml =
         (url.pathname === "/" || url.pathname === "/products" || url.pathname.startsWith("/products/")) &&
         request.method === "GET" &&
