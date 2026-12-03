@@ -2208,6 +2208,7 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
       } catch (e) {}
 
       if (fetchedData) {
+        const localUpdatedAt = typeof window !== "undefined" ? localStorage.getItem("vaich_config_updated_at") : null;
         const storedProductsRaw = typeof window !== "undefined" ? localStorage.getItem("vaich_custom_products") : null;
         const hasProductsChanged = !storedProductsRaw || storedProductsRaw !== JSON.stringify(fetchedData.products);
 
