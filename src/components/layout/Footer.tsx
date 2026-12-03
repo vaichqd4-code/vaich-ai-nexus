@@ -1,6 +1,7 @@
 import { ShoppingBag, BookOpen, ShieldCheck, Headphones, ExternalLink, ShieldAlert, CheckCircle2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/brand/Logo";
+import { EmallsBadgeSlot } from "@/components/brand/EmallsBadgeSlot";
 import {
   CONTACT_INSTAGRAM_URL,
   CONTACT_PHONE,
@@ -185,14 +186,79 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Official Enamad Trust Seal Badge */}
-            <div className="flex items-center justify-center md:justify-end">
+            {/* Trust Badges Grid: Enamad + Emalls + Torob + Zibal */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch">
+              {/* 1. Enamad Trust Seal */}
               <div
-                className="flex items-center justify-center rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:border-primary/50 transition-all min-w-[110px] min-h-[110px]"
+                className="flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md transition-all min-h-[112px] w-full"
                 dangerouslySetInnerHTML={{
-                  __html: `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8384738&Code=uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP' title='نماد اعتماد الکترونیکی (اینماد)'><img referrerpolicy='origin' src='/enamad-logo.png' width='90' height='90' alt='نماد اعتماد الکترونیکی (اینماد)' style='cursor:pointer; max-height: 90px; width: auto; display: block;' code='uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP'></a>`,
+                  __html: `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8384738&Code=uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP' title='نماد اعتماد الکترونیکی (اینماد)'><img referrerpolicy='origin' src='/enamad-logo.png' width='76' height='76' loading='lazy' decoding='async' alt='نماد اعتماد الکترونیکی (اینماد)' style='cursor:pointer; max-height: 76px; width: auto; display: block; margin: 0 auto;' code='uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP'></a>`,
                 }}
               />
+
+              {/* 2. Emalls Trust Badge Slot */}
+              <EmallsBadgeSlot />
+
+              {/* 3. Torob Verified Store Badge */}
+              <a
+                href="https://torob.com"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                title="فروشگاه تاییدشده در ترب (Torob)"
+                className="group flex flex-col items-center justify-center gap-2 rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:-translate-y-0.5 hover:border-rose-500/50 hover:shadow-md transition-all min-h-[112px] w-full text-center"
+              >
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  className="h-10 w-10 shrink-0 transition-transform duration-200 group-hover:scale-105"
+                >
+                  <rect width="40" height="40" rx="12" fill="#E11D48" fillOpacity="0.12" />
+                  <path
+                    d="M20 11C15.8 11 13 14.2 13 18.5C13 23.8 17.6 27.6 20 29C22.4 27.6 27 23.8 27 18.5C27 14.2 24.2 11 20 11Z"
+                    stroke="#E11D48"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="20" cy="18.5" r="2.5" fill="#E11D48" />
+                </svg>
+                <div className="leading-tight">
+                  <div className="text-[11px] font-black text-foreground">ترب (Torob)</div>
+                  <div className="text-[10px] font-medium text-rose-600 dark:text-rose-400">تاییدشده در ترب</div>
+                </div>
+              </a>
+
+              {/* 4. Zibal Secure Payment Badge */}
+              <div
+                title="درگاه پرداخت امن زیبال"
+                className="group flex flex-col items-center justify-center gap-2 rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:-translate-y-0.5 hover:border-blue-500/50 hover:shadow-md transition-all min-h-[112px] w-full text-center"
+              >
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  className="h-10 w-10 shrink-0 transition-transform duration-200 group-hover:scale-105"
+                >
+                  <rect width="40" height="40" rx="12" fill="#2563EB" fillOpacity="0.12" />
+                  <path
+                    d="M13 15.5H27M13 20H27M13 24.5H21"
+                    stroke="#2563EB"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="25.5" cy="24.5" r="2.5" fill="#10B981" />
+                </svg>
+                <div className="leading-tight">
+                  <div className="text-[11px] font-black text-foreground">زیبال (Zibal)</div>
+                  <div className="text-[10px] font-medium text-blue-600 dark:text-blue-400">پرداخت امن</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

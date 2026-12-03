@@ -3,6 +3,7 @@
 
 User-agent: Googlebot
 Allow: /
+Allow: /api/emalls/
 Disallow: /admin
 Disallow: /checkout/
 Disallow: /cart
@@ -12,6 +13,7 @@ Disallow: /overview
 
 User-agent: Bingbot
 Allow: /
+Allow: /api/emalls/
 Disallow: /admin
 Disallow: /checkout/
 Disallow: /cart
@@ -35,6 +37,7 @@ Disallow: /overview
 
 User-agent: *
 Allow: /
+Allow: /api/emalls/
 Disallow: /admin
 Disallow: /checkout/
 Disallow: /cart
