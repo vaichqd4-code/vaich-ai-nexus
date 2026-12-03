@@ -131,6 +131,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "keywords", content: "خرید تلگرام پرمیوم, خرید استارز تلگرام, خرید کانوا پرو, خرید اشتراک Canva Pro, خرید اکانت chatgpt plus, خرید اشتراک gemini pro, خرید اکانت claude pro, خرید پلنر دیجیتال, پلنر برنامه ریزی گوگل شیت, خرید هوش مصنوعی, vaich, وایچ" },
       { name: "author", content: "VAICH" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      ...(import.meta.env.VITE_GSC_VERIFICATION
+        ? [{ name: "google-site-verification", content: String(import.meta.env.VITE_GSC_VERIFICATION) }]
+        : []),
+      ...(import.meta.env.VITE_BING_VERIFICATION
+        ? [{ name: "msvalidate.01", content: String(import.meta.env.VITE_BING_VERIFICATION) }]
+        : []),
+      ...(import.meta.env.VITE_YANDEX_VERIFICATION
+        ? [{ name: "yandex-verification", content: String(import.meta.env.VITE_YANDEX_VERIFICATION) }]
+        : []),
       { name: "theme-color", content: "#2563eb" },
       { name: "language", content: "Persian" },
       { name: "content-language", content: "fa-IR" },
@@ -314,6 +324,56 @@ function DeferredAiChat() {
   );
 }
 
+function DeferredAnalytics() {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const gaId = import.meta.env.VITE_GA4_ID as string | undefined;
+    const clarityId = import.meta.env.VITE_CLARITY_ID as string | undefined;
+    if (!gaId && !clarityId) return;
+
+    const loadScripts = () => {
+      if (gaId && !document.getElementById("vaich-ga4-script")) {
+        const s = document.createElement("script");
+        s.id = "vaich-ga4-script";
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+        document.head.appendChild(s);
+        (window as any).dataLayer = (window as any).dataLayer || [];
+        (window as any).gtag = function () {
+          (window as any).dataLayer.push(arguments);
+        };
+        (window as any).gtag("js", new Date());
+        (window as any).gtag("config", gaId);
+      }
+
+      if (clarityId && !document.getElementById("vaich-clarity-script")) {
+        (function (c: any, l: Document, a: string, r: string, i: string) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          const t = l.createElement(r) as HTMLScriptElement;
+          t.id = "vaich-clarity-script";
+          t.async = true;
+          t.src = "https://www.clarity.ms/tag/" + i;
+          const y = l.getElementsByTagName(r)[0];
+          y?.parentNode?.insertBefore(t, y);
+        })(window, document, "clarity", "script", clarityId);
+      }
+    };
+
+    if ("requestIdleCallback" in window) {
+      const id = (window as any).requestIdleCallback(loadScripts, { timeout: 3500 });
+      return () => (window as any).cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(loadScripts, 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -326,6 +386,7 @@ function RootComponent() {
         </main>
         <Footer />
         <DeferredAiChat />
+        <DeferredAnalytics />
       </div>
     </QueryClientProvider>
   );

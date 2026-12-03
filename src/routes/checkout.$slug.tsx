@@ -1,4 +1,5 @@
-import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { trackGaEvent } from "@/lib/ga-events";
 import { Bell, AlertTriangle, Bot } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ServiceIcon } from "@/components/brand/ServiceIcon";
@@ -80,6 +81,14 @@ export const Route = createFileRoute("/checkout/$slug")({
 
     const { product } = loaderData;
     const isLifetime = isProductLifetime(product);
+
+  useEffect(() => {
+    trackGaEvent("begin_checkout", {
+      currency: "IRR",
+      value: Math.round((effectivePrice || 0) * 10),
+      items: [{ item_id: product.slug, item_name: product.name }],
+    });
+  }, [product.slug, product.name, effectivePrice]);
     const productCanonicalUrl = `https://vaich.ir/products/${product.slug}`;
     const checkoutPageUrl = `https://vaich.ir/checkout/${product.slug}`;
     const title = isLifetime
@@ -183,6 +192,14 @@ function Checkout() {
   const hasTriggeredPaymentNotice = useRef(false);
 
   const isLifetime = isProductLifetime(product);
+
+  useEffect(() => {
+    trackGaEvent("begin_checkout", {
+      currency: "IRR",
+      value: Math.round((effectivePrice || 0) * 10),
+      items: [{ item_id: product.slug, item_name: product.name }],
+    });
+  }, [product.slug, product.name, effectivePrice]);
   const orderMessage = buildOrderMessage(product, customer, {
     variantLabel: effectiveVariantLabel,
     priceOverride: effectivePrice,
@@ -582,6 +599,11 @@ function Checkout() {
                       
 
                       setSubmitted(true);
+                      trackGaEvent("purchase", {
+                        currency: "IRR",
+                        value: Math.round((effectivePrice || 0) * 10),
+                        items: [{ item_id: product.slug, item_name: product.name }],
+                      });
 
                       // ۴. هدایت آرام کاربر به ربات جدید تلگرام پس از نمایش پیام
                       setTimeout(() => {
@@ -608,6 +630,32 @@ function Checkout() {
                 با انتخاب این دکمه، متن سفارش کپی شده و ربات تلگرام VAICH برای شما باز خواهد شد.
                 <span dir="ltr"> @{CONTACT_TELEGRAM_ID}</span>
               </p>
+
+              {/* High-Trust CRO Strip */}
+              <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-border/70 bg-secondary/30 p-3 text-[11px] font-bold text-foreground/90">
+                <span>✓ دارای اینماد رسمی</span>
+                <span>✓ تاییدشده در ترب</span>
+                <span>✓ تحویل قانونی بدون ریسک بن</span>
+                <span>✓ پشتیبانی آنلاین و تلفنی</span>
+              </div>
+
+              {/* Smart Checkout Cross-Sell */}
+              <div className="mt-4 rounded-2xl border border-primary/30 bg-primary/5 p-3.5 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold text-primary">پیشنهاد مکمل پرفروش</div>
+                  <div className="text-xs font-extrabold text-foreground truncate">
+                    {isLifetime
+                      ? "اشتراک قانونی جمنای پرو (تحویل روی ایمیل شخصی)"
+                      : "پلنر تحصیلی و زندگی وایچ (دسترسی دائمی بدون تمدید)"}
+                  </div>
+                </div>
+                <Link
+                  to={isLifetime ? "/products/gemini" : "/products/vaich-study-planner"}
+                  className="shrink-0 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary px-3 py-1.5 text-[11px] font-bold transition-colors"
+                >
+                  مشاهده
+                </Link>
+              </div>
 
               {submitted ? (
                 <p

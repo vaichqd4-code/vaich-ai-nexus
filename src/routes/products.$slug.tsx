@@ -26,6 +26,7 @@ import {
   type ProductVariant,
 } from "@/lib/products";
 import { cn } from "@/lib/utils";
+import { trackGaEvent } from "@/lib/ga-events";
 import {
   Star,
   MessageSquarePlus,
@@ -355,6 +356,22 @@ function ProductDetail() {
   const [customerAccount, setCustomerAccount] = useState<string>("");
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
+  const [showStickyBuy, setShowStickyBuy] = useState(false);
+
+  useEffect(() => {
+    trackGaEvent("view_item", {
+      currency: "IRR",
+      value: Math.round((loaderProduct.price || 0) * 10),
+      items: [{ item_id: loaderProduct.slug, item_name: loaderProduct.name }],
+    });
+  }, [loaderProduct.slug, loaderProduct.name, loaderProduct.price]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onScroll = () => setShowStickyBuy(window.scrollY > 360);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const hasFullscreenGallery =
     Boolean(product.enableFullscreenGallery) ||
@@ -960,6 +977,26 @@ function ProductDetail() {
                   </>
                 )}
               </div>
+
+              {/* High-Trust CRO Strip */}
+              <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-border/70 bg-secondary/30 p-2.5 text-[11px] font-bold text-foreground/90">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                  <span>دارای اینماد رسمی</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                  <span>تاییدشده در ترب</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span>تحویل قانونی روی ایمیل</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                  <span>پشتیبانی آنلاین</span>
+                </div>
+              </div>
             </aside>
           </div>
 
@@ -1243,6 +1280,42 @@ function ProductDetail() {
             onClose={() => setIsFullscreenOpen(false)}
           />
         </Suspense>
+      )}
+
+      {/* Mobile Sticky Quick-Buy Bar */}
+      {showStickyBuy && (
+        <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-border/80 bg-background/90 backdrop-blur-xl px-4 py-2.5 shadow-2xl">
+          <div className="mx-auto max-w-lg flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold text-muted-foreground truncate">{safeTitle}</div>
+              {isVariantOutOfStock ? (
+                <div className="text-sm font-black text-rose-500">ناموجود</div>
+              ) : (
+                <div className="gradient-text text-sm font-black">{formatPrice(displayPrice)}</div>
+              )}
+            </div>
+            {isPurchaseDisabled ? (
+              <span className="shrink-0 rounded-xl bg-secondary px-4 py-2 text-xs font-bold text-muted-foreground border border-border">
+                ناموجود
+              </span>
+            ) : (
+              <Link
+                to="/checkout/$slug"
+                params={{ slug: product.slug }}
+                search={
+                  {
+                    ...(activeVariant?.id ? { variant: activeVariant.id } : {}),
+                    ...(customerAccount.trim() ? { account: customerAccount.trim() } : {}),
+                  } as any
+                }
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-linear-to-r from-purple-600 via-primary to-indigo-600 px-4 py-2.5 text-xs font-black text-white shadow-md shadow-purple-600/25"
+              >
+                <span>خرید آنی</span>
+                <ArrowLeft className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </div>
+        </div>
       )}
     </>
   );

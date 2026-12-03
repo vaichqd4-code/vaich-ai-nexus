@@ -2081,6 +2081,18 @@ export async function commitConfigToCloud(config: SiteConfig): Promise<{ success
             headers: { "Content-Type": "application/json" },
             body: jsonStr,
           }).catch(() => {});
+          const changedUrls = [
+            "https://vaich.ir",
+            "https://vaich.ir/products",
+            "https://vaich.ir/blog",
+            ...(config.products || []).slice(0, 15).map((p) => `https://vaich.ir/products/${p.slug}`),
+            ...(config.blogPosts || []).slice(0, 15).map((b: any) => `https://vaich.ir/blog/${b.slug}`),
+          ];
+          fetch("/api/indexnow", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ urls: changedUrls }),
+          }).catch(() => {});
         } catch {}
         return { success: true };
       }

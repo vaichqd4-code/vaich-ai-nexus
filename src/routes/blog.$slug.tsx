@@ -164,11 +164,51 @@ export const Route = createFileRoute("/blog/$slug")({
   component: BlogPostPage,
 });
 
+const INTERNAL_LINK_RULES: Array<{ keyword: string; to: string }> = [
+  { keyword: "ChatGPT Plus", to: "/products/chatgpt-plus" },
+  { keyword: "Claude Pro", to: "/products/claude" },
+  { keyword: "Gemini Pro", to: "/products/gemini" },
+  { keyword: "Google AI Pro", to: "/products/gemini" },
+  { keyword: "تلگرام پرمیوم", to: "/products/telegram-premium" },
+  { keyword: "استارز تلگرام", to: "/products/telegram-stars" },
+  { keyword: "کانوا پرو", to: "/products/canva-pro" },
+  { keyword: "Canva Pro", to: "/products/canva-pro" },
+  { keyword: "پلنر تحصیلی", to: "/products/vaich-study-planner" },
+  { keyword: "پلنر گوگل شیت", to: "/products/vaich-life-planner" },
+];
+
+function renderWithInternalLinks(text: string, linkedSet: Set<string>) {
+  for (const rule of INTERNAL_LINK_RULES) {
+    if (linkedSet.has(rule.to)) continue;
+    const idx = text.indexOf(rule.keyword);
+    if (idx !== -1) {
+      linkedSet.add(rule.to);
+      const before = text.slice(0, idx);
+      const after = text.slice(idx + rule.keyword.length);
+      return (
+        <>
+          {before}
+          <Link
+            to={rule.to as any}
+            className="text-primary font-semibold underline decoration-primary/40 underline-offset-4 hover:decoration-primary transition-colors"
+          >
+            {rule.keyword}
+          </Link>
+          {after}
+        </>
+      );
+    }
+  }
+  return text;
+}
+
 function BlogPostPage() {
   const { post } = Route.useLoaderData();
   const relatedPosts = getRelatedBlogPosts(post.slug, 3);
   const [copied, setCopied] = useState(false);
   const { inArticleBanner } = useDynamicProducts();
+  const linkedTargets = new Set<string>();
+  const shareUrl = `https://vaich.ir/blog/${post.slug}`;
 
   const handleShare = () => {
     if (typeof window !== "undefined" && navigator.clipboard) {
@@ -219,13 +259,31 @@ function BlogPostPage() {
               </div>
             </div>
 
-            <button
-              onClick={handleShare}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground bg-secondary/60 hover:bg-secondary px-3 py-1.5 rounded-full transition-colors cursor-pointer"
-            >
-              <Share2 className="h-3.5 w-3.5" />
-              <span>{copied ? "لینک کپی شد" : "اشتراک‌گذاری"}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <a
+                href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(post.title)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-sky-600 dark:text-sky-400 bg-sky-500/10 hover:bg-sky-500/20 px-2.5 py-1.5 rounded-full transition-colors"
+              >
+                <span>تلگرام</span>
+              </a>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${post.title}\n${shareUrl}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-1.5 rounded-full transition-colors"
+              >
+                <span>واتساپ</span>
+              </a>
+              <button
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground bg-secondary/60 hover:bg-secondary px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+                <span>{copied ? "لینک کپی شد" : "کپی لینک"}</span>
+              </button>
+            </div>
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-foreground tracking-tight">
@@ -242,6 +300,8 @@ function BlogPostPage() {
           <img
             src={post.coverImage.includes("?") ? post.coverImage : `${post.coverImage}?v=20261113`}
             alt={post.title}
+            width={1200}
+            height={675}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -288,7 +348,7 @@ function BlogPostPage() {
                   key={pIdx}
                   className="leading-8 text-slate-900 dark:text-slate-100 font-normal"
                 >
-                  {p}
+                  {renderWithInternalLinks(p, linkedTargets)}
                 </p>
               ))}
 
@@ -466,7 +526,10 @@ function BlogPostPage() {
                     <img
                       src={rPost.coverImage}
                       alt={rPost.title}
+                      width={400}
+                      height={250}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       onError={(e) => {
                         (e.currentTarget as HTMLElement).style.display = "none";

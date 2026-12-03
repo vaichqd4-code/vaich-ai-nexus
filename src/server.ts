@@ -51,8 +51,23 @@ export default {
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
 
-      // Edge caching on Cloudflare CDN to eliminate cold-start TTFB and accelerate FCP/LCP
+      // Edge caching on Cloudflare CDN / ArvanCloud to eliminate cold-start TTFB and accelerate FCP/LCP
       const url = new URL(request.url);
+      const isStaticAsset =
+        url.pathname.startsWith("/assets/") ||
+        url.pathname.startsWith("/fonts/") ||
+        /\.(webp|woff2|png|jpg|jpeg|svg|ico)$/i.test(url.pathname);
+
+      if (isStaticAsset && request.method === "GET" && normalized.status === 200 && !normalized.headers.has("Cache-Control")) {
+        const assetHeaders = new Headers(normalized.headers);
+        assetHeaders.set("Cache-Control", "public, max-age=31536000, immutable");
+        return new Response(normalized.body, {
+          status: normalized.status,
+          statusText: normalized.statusText,
+          headers: assetHeaders,
+        });
+      }
+
       const isPublicHtml =
         (url.pathname === "/" || url.pathname === "/products" || url.pathname.startsWith("/products/")) &&
         request.method === "GET" &&
