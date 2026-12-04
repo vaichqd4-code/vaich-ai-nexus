@@ -3,9 +3,8 @@ import { useEffect, useRef } from "react";
 /**
  * EmallsBadgeSlot
  * ----------------
- * Paste the official HTML/script snippet from emalls.ir in `OFFICIAL_EMALLS_SNIPPET`
- * below (or set `VITE_EMALLS_BADGE_CODE` in `.env`) once store verification completes.
- * External scripts are executed asynchronously (`defer` / non-blocking) to preserve PageSpeed 95+.
+ * Official Emalls trust badge for vaich.ir (Shop ID: 104263).
+ * Optionally overridable via `VITE_EMALLS_BADGE_CODE` in `.env`.
  */
 const OFFICIAL_EMALLS_SNIPPET = (import.meta.env.VITE_EMALLS_BADGE_CODE as string | undefined) || "";
 
@@ -19,7 +18,6 @@ export function EmallsBadgeSlot() {
     const el = containerRef.current;
     el.innerHTML = snippet;
 
-    // Re-execute any <script> tags asynchronously so external badge scripts never block rendering
     const scripts = Array.from(el.querySelectorAll("script"));
     for (const oldScript of scripts) {
       const s = document.createElement("script");
@@ -46,40 +44,23 @@ export function EmallsBadgeSlot() {
 
   return (
     <a
-      href="https://emalls.ir"
+      href="https://emalls.ir/Shop/104263/"
       target="_blank"
-      rel="noopener noreferrer nofollow"
-      title="فروشگاه تاییدشده در ایمالز (Emalls)"
+      rel="noopener noreferrer"
+      title="نشان اعتباری ایمالز"
       className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
     >
-      <svg
-        width="56"
-        height="56"
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-label="ایمالز (Emalls)"
-        className="h-14 w-14 shrink-0"
-      >
-        <path
-          d="M12 15.5C12 13.8431 13.3431 12.5 15 12.5H25C26.6569 12.5 28 13.8431 28 15.5V25.5C28 27.1569 26.6569 28.5 25 28.5H15C13.3431 28.5 12 27.1569 12 25.5V15.5Z"
-          stroke="#10B981"
-          strokeWidth="2"
-        />
-        <path
-          d="M16.5 16.5V14.5C16.5 12.567 18.067 11 20 11C21.933 11 23.5 12.567 23.5 14.5V16.5"
-          stroke="#10B981"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M16.5 21.5L19 24L24 19"
-          stroke="#10B981"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <img
+        src="https://service.emalls.ir/neshan?id=104263"
+        width={75}
+        height={112}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="origin"
+        alt="نشان اعتباری ایمالز"
+        style={{ margin: "3px" }}
+        className="max-h-[84px] w-auto object-contain block"
+      />
     </a>
   );
 }
