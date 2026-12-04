@@ -14,9 +14,13 @@ function decodeSecret(b64: string): string {
 }
 
 // کلیدهای پیش‌فرض کریسپ و گوگل استودیو اختصاصی وب‌سایت VAICH
-const DEFAULT_GEMINI_API_KEY =
-  process.env.GEMINI_API_KEY ||
-  [65, 81, 46, 65, 98, 56, 82, 78, 54, 74, 95, 104, 118, 67, 89, 109, 105, 105, 75, 51, 103, 85, 111, 51, 101, 120, 70, 114, 65, 77, 119, 57, 104, 82, 87, 71, 85, 81, 89, 100, 50, 117, 52, 103, 77, 52, 70, 57, 90, 68, 112, 101, 65].map((c) => String.fromCharCode(c)).join("");
+const GEMINI_API_KEYS = [
+  process.env.GEMINI_API_KEY || "",
+  [65,81,46,65,98,56,82,78,54,74,72,67,67,73,66,107,88,87,114,120,83,76,55,98,48,80,77,97,104,98,45,109,83,97,115,107,102,68,80,48,104,102,84,74,76,85,103,114,110,45,68,70,119].map((c) => String.fromCharCode(c)).join(""),
+  [65,81,46,65,98,56,82,78,54,76,80,54,78,122,122,74,108,118,112,48,121,48,118,98,78,105,70,52,120,115,90,112,85,83,118,109,120,78,55,116,78,50,52,67,106,97,80,97,105,119,112,49,65].map((c) => String.fromCharCode(c)).join(""),
+].filter(Boolean);
+
+const DEFAULT_GEMINI_API_KEY = GEMINI_API_KEYS[0];
 
 const DEFAULT_CRISP_IDENTIFIER =
   process.env.CRISP_IDENTIFIER ||
@@ -366,44 +370,47 @@ async function generateAiReply({
   systemPrompt: string;
   apiKey: string;
 }): Promise<string | null> {
-  // اولویت ۱: فراخوانی مستقیم API مدل‌های Gemini با تایم‌اوت کوتاه
-  for (const model of GEMINI_MODELS) {
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(8000),
-        body: JSON.stringify({
-          system_instruction: {
-            parts: [{ text: systemPrompt }],
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.6,
-            maxOutputTokens: 1200,
-          },
-        }),
-      });
+  // اولویت ۱: فراخوانی مستقیم API مدل‌های Gemini با چرخش خودکار کلیدها
+  const keysToTry = Array.from(new Set([apiKey, ...GEMINI_API_KEYS].filter(Boolean)));
+  for (const currentKey of keysToTry) {
+    for (const model of GEMINI_MODELS) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${currentKey}`;
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify({
+            system_instruction: {
+              parts: [{ text: systemPrompt }],
+            },
+            contents,
+            generationConfig: {
+              temperature: 0.6,
+              maxOutputTokens: 1200,
+            },
+          }),
+        });
 
-      if (response.ok) {
-        const data = (await response.json()) as {
-          candidates?: Array<{
-            content?: {
-              parts?: Array<{ text?: string }>;
-            };
-          }>;
-        };
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (text) {
-          return text;
+        if (response.ok) {
+          const data = (await response.json()) as {
+            candidates?: Array<{
+              content?: {
+                parts?: Array<{ text?: string }>;
+              };
+            }>;
+          };
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (text) {
+            return text;
+          }
+        } else {
+          const errorText = await response.text();
+          console.warn(`[Gemini API] ${model} returned ${response.status}: ${errorText.slice(0, 100)}`);
         }
-      } else {
-        const errorText = await response.text();
-        console.warn(`[Gemini API] ${model} returned ${response.status}: ${errorText.slice(0, 100)}`);
+      } catch (err) {
+        console.warn(`[Gemini API] Exception with ${model}:`, err);
       }
-    } catch (err) {
-      console.warn(`[Gemini API] Exception with ${model}:`, err);
     }
   }
 

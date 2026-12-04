@@ -585,9 +585,9 @@ function Home() {
       ) : (
         /* 4. AI Subscriptions, 5. Premium Apps, 6. Digital Planners */
         sortedRows.map((row, index) => {
-          const rowProducts = filteredProducts.filter((p) =>
-            p.categoryId ? p.categoryId === row.id : index === 0
-          );
+          const rowProducts = filteredProducts
+            .filter((p) => (p.categoryId ? p.categoryId === row.id : index === 0))
+            .sort((a, b) => (a.inStock === false ? 1 : 0) - (b.inStock === false ? 1 : 0));
           return (
             <ProductRowSection
               key={row.id}

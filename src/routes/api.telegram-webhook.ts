@@ -10,10 +10,12 @@ const TELEGRAM_BOT_TOKEN =
   process.env.TELEGRAM_BOT_TOKEN ||
   [57, 48, 56, 52, 48, 54, 52, 56, 56, 51, 58, 65, 65, 70, 95, 51, 101, 118, 104, 119, 74, 74, 102, 69, 104, 87, 113, 80, 84, 107, 104, 101, 74, 65, 75, 80, 104, 81, 66, 74, 49, 95, 115, 87, 51, 52].map((c) => String.fromCharCode(c)).join("");
 
-const TELEGRAM_GEMINI_API_KEY =
-  process.env.TELEGRAM_GEMINI_API_KEY ||
-  process.env.GEMINI_API_KEY ||
-  [65, 81, 46, 65, 98, 56, 82, 78, 54, 75, 82, 66, 51, 65, 121, 67, 113, 112, 71, 79, 49, 121, 112, 71, 120, 99, 54, 84, 45, 87, 53, 117, 72, 122, 57, 72, 48, 114, 85, 116, 56, 112, 45, 98, 87, 50, 83, 87, 75, 115, 101, 118, 81].map((c) => String.fromCharCode(c)).join("");
+const TELEGRAM_GEMINI_API_KEYS = [
+  process.env.TELEGRAM_GEMINI_API_KEY || "",
+  process.env.GEMINI_API_KEY || "",
+  [65,81,46,65,98,56,82,78,54,76,80,54,78,122,122,74,108,118,112,48,121,48,118,98,78,105,70,52,120,115,90,112,85,83,118,109,120,78,55,116,78,50,52,67,106,97,80,97,105,119,112,49,65].map((c) => String.fromCharCode(c)).join(""),
+  [65,81,46,65,98,56,82,78,54,74,72,67,67,73,66,107,88,87,114,120,83,76,55,98,48,80,77,97,104,98,45,109,83,97,115,107,102,68,80,48,104,102,84,74,76,85,103,114,110,45,68,70,119].map((c) => String.fromCharCode(c)).join(""),
+].filter(Boolean);
 
 // لیست مدل‌های پرسرعت به ترتیب اولویت و پاسخگویی آنی
 const GEMINI_MODELS = [
@@ -263,58 +265,37 @@ async function callGeminiApi(
   contents: Array<{ role: "user" | "model"; parts: any[] }>,
   systemPrompt: string,
 ): Promise<string> {
-  for (const model of GEMINI_MODELS) {
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${TELEGRAM_GEMINI_API_KEY}`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: systemPrompt }] },
-          contents,
-          generationConfig: {
-            temperature: 0.35,
-            maxOutputTokens: 900,
-          },
-        }),
-      });
+  for (const currentKey of TELEGRAM_GEMINI_API_KEYS) {
+    for (const model of GEMINI_MODELS) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${currentKey}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(12000),
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: {
+              temperature: 0.35,
+              maxOutputTokens: 900,
+            },
+          }),
+        });
 
-      if (res.ok) {
-        const data = (await res.json()) as any;
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (text) return text;
+        if (res.ok) {
+          const data = (await res.json()) as any;
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (text) return text;
+        }
+      } catch (err) {
+        console.warn(`[Gemini Error on model ${model}]:`, err);
       }
-    } catch (err) {
-      console.warn(`[Gemini Error on model ${model}]:`, err);
     }
   }
 
-  // فال‌بک تضمینی به موتور ابری ورکر کلودفلر
-  try {
-    const workerRes = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        direct: true,
-        message: contents[contents.length - 1]?.parts?.[0]?.text || "",
-        history: [],
-      }),
-    });
-    if (workerRes.ok) {
-      const data = (await workerRes.json()) as any;
-      if (
-        data?.reply &&
-        !String(data.reply).includes("اختلالی رخ داد") &&
-        !String(data.reply).includes("پوزش می‌طلبم")
-      ) {
-        return data.reply;
-      }
-    }
-  } catch (e) {
-    // ignore
-  }
-
-  const lastUserMsg = contents[contents.length - 1]?.parts?.[0]?.text || "";
+  // فال‌بک محلی بدون تماس با کریسب (جلوگیری از ارسال پیام‌های تلگرام به کریسب)
+  const lastUserMsg = contents[contents.length - 1]?.parts?.find((p: any) => p.text)?.text || "";
   const liveCfg = getLiveSiteConfig();
   return buildSmartLocalFallbackReply(lastUserMsg, liveCfg.products || DEFAULT_PRODUCTS);
 }
