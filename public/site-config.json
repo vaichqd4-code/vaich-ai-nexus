@@ -1502,7 +1502,7 @@
           "id": "hf-ultra-9000",
           "option1": "Ultra (۹۰۰۰ کردیت)",
           "option2": "۱ ماهه",
-          "price": 150100000,
+          "price": 150000000,
           "discountPercent": 0,
           "inStock": true,
           "shortNote": "بزرگ‌ترین بسته استودیویی Ultra با ۹۰۰۰ کردیت اختصاصی جهت تولید انبوه ویدیوهای سینمایی."
@@ -1535,7 +1535,11 @@
           "verified": true,
           "status": "approved"
         }
-      ]
+      ],
+      "gallery": [
+        "/higgsfield-logo.jpg"
+      ],
+      "enableFullscreenGallery": false
     },
     {
       "slug": "capcut-pro",
@@ -3730,5 +3734,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-04T17:55:02.216Z"
+  "updatedAt": "2026-12-04T17:55:47.224Z"
 }
