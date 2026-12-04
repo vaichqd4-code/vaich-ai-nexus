@@ -51,14 +51,13 @@ export function EmallsBadgeSlot() {
       className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
     >
       <img
-        src="/emalls-logo.svg"
-        width={75}
+        src="/emalls-logo.png"
+        width={76}
         height={76}
         loading="eager"
         decoding="async"
         alt="نشان اعتباری ایمالز"
-        style={{ margin: "3px" }}
-        className="max-h-[76px] w-auto object-contain block"
+        className="h-[76px] w-[76px] object-contain block"
       />
     </a>
   );
