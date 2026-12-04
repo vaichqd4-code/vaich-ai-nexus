@@ -438,7 +438,7 @@
           "id": "gem60-fam-1m",
           "option1": "فمیلی پرو",
           "option2": "۱ ماهه",
-          "price": 460000,
+          "price": 480000,
           "discountPercent": 0,
           "inStock": true,
           "shortNote": "فعال‌سازی قانونی ۱ ماهه Google AI Pro از طریق عضویت فمیلی؛ مجهز به مدل‌های پرچمدار Gemini 4 Hydrogen و Neon، استدلال عمیق، Google Antigravity و ۵ ترابایت فضا."
@@ -447,7 +447,7 @@
           "id": "gem60-fam-2m",
           "option1": "فمیلی پرو",
           "option2": "۲ ماهه",
-          "price": 600000,
+          "price": 620000,
           "discountPercent": 0,
           "inStock": true,
           "shortNote": "به‌صرفه‌ترین پلن ۲ ماهه کامل Google AI Pro از طریق فمیلی؛ دسترسی نامحدود به مدل‌های Gemini 4 Hydrogen و Neon، محیط توسعه Antigravity، ۱۰۰۰ کردیت Flow و ۵ ترابایت فضا."
@@ -3738,5 +3738,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-04T17:56:38.292Z"
+  "updatedAt": "2026-12-04T17:57:20.565Z"
 }
