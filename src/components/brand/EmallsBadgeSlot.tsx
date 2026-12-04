@@ -51,21 +51,14 @@ export function EmallsBadgeSlot() {
       className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
     >
       <img
-        src="https://service.emalls.ir/neshan?id=104263"
+        src="/emalls-logo.svg"
         width={75}
-        height={112}
+        height={76}
         loading="eager"
         decoding="async"
-        referrerPolicy="origin"
         alt="نشان اعتباری ایمالز"
         style={{ margin: "3px" }}
-        className="max-h-[84px] w-auto object-contain block"
-        onError={(e) => {
-          if (!e.currentTarget.dataset.fallback) {
-            e.currentTarget.dataset.fallback = "1";
-            e.currentTarget.src = "/emalls-logo.svg";
-          }
-        }}
+        className="max-h-[76px] w-auto object-contain block"
       />
     </a>
   );
