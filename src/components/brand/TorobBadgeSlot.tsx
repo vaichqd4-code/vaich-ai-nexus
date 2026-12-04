@@ -15,7 +15,7 @@ export function TorobBadgeSlot() {
         src="/torob-logo.png"
         width={76}
         height={76}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         alt="فروشگاه تاییدشده در ترب"
         className="max-h-[76px] w-auto object-contain block"
