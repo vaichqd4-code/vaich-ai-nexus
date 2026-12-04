@@ -81,14 +81,6 @@ export const Route = createFileRoute("/checkout/$slug")({
 
     const { product } = loaderData;
     const isLifetime = isProductLifetime(product);
-
-  useEffect(() => {
-    trackGaEvent("begin_checkout", {
-      currency: "IRR",
-      value: Math.round((effectivePrice || 0) * 10),
-      items: [{ item_id: product.slug, item_name: product.name }],
-    });
-  }, [product.slug, product.name, effectivePrice]);
     const productCanonicalUrl = `https://vaich.ir/products/${product.slug}`;
     const checkoutPageUrl = `https://vaich.ir/checkout/${product.slug}`;
     const title = isLifetime
@@ -147,6 +139,14 @@ function Checkout() {
     selectedVariant && selectedVariant.inStock !== false && selectedVariant.price > 0
       ? selectedVariant.price
       : product.price;
+
+  useEffect(() => {
+    trackGaEvent("begin_checkout", {
+      currency: "IRR",
+      value: Math.round((effectivePrice || 0) * 10),
+      items: [{ item_id: product.slug, item_name: product.name }],
+    });
+  }, [product.slug, product.name, effectivePrice]);
 
   const effectiveVariantLabel = selectedVariant
     ? [selectedVariant.option1, selectedVariant.option2].filter(Boolean).join(" — ")
