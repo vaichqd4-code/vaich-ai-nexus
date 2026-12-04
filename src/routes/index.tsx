@@ -237,24 +237,36 @@ const QUICK_ORDER_PRIORITY: Record<string, number> = {
   "chatgpt-plus": 1,
   "claude": 2,
   "gemini": 3,
-  "gemini-pro": 4,
-  "telegram-premium": 5,
-  "telegram-stars": 6,
-  "canva-pro": 7,
-  "vaich-life-planner": 8,
-  "vaich-study-planner": 9,
+  "gemini-plus": 4,
+  "super-grok": 5,
+  "higgsfield-ai": 6,
+  "gemini-pro": 7,
+  "telegram-premium": 8,
+  "telegram-stars": 9,
+  "canva-pro": 10,
+  "capcut-pro": 11,
+  "netflix": 12,
+  "spotify": 13,
+  "vaich-life-planner": 14,
+  "vaich-study-planner": 15,
 };
 
 function getQuickAccessName(p: Product): string {
   if (p.slug === "vaich-life-planner") return "پلنر لایفاستایل";
   if (p.slug === "vaich-study-planner") return "پلنر تحصیلی";
   if (p.slug === "gemini") return "جمنای دوماهه";
+  if (p.slug === "gemini-plus") return "Gemini Plus";
   if (p.slug === "gemini-pro") return "جمنای ۱۸ ماهه";
   if (p.slug === "chatgpt-plus") return "ChatGPT Plus";
   if (p.slug === "claude") return "Claude Pro";
+  if (p.slug === "super-grok") return "Super Grok";
+  if (p.slug === "higgsfield-ai") return "Higgsfield AI";
   if (p.slug === "telegram-premium") return "تلگرام پرمیوم";
   if (p.slug === "telegram-stars") return "استارز تلگرام";
   if (p.slug === "canva-pro") return "کانوا پرو";
+  if (p.slug === "capcut-pro") return "CapCut Pro";
+  if (p.slug === "netflix") return "Netflix";
+  if (p.slug === "spotify") return "Spotify";
   return p.name.replace(/^اشتراک\s+/i, "");
 }
 

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DEFAULT_PRODUCTS, DEFAULT_CATEGORY_ROWS } from "@/lib/products";
 import { BLOG_POSTS } from "@/lib/blog-data";
+import { buildSmartLocalFallbackReply } from "@/lib/ai-fallback";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -301,13 +302,21 @@ async function callGeminiApi(
     });
     if (workerRes.ok) {
       const data = (await workerRes.json()) as any;
-      if (data?.reply) return data.reply;
+      if (
+        data?.reply &&
+        !String(data.reply).includes("اختلالی رخ داد") &&
+        !String(data.reply).includes("پوزش می‌طلبم")
+      ) {
+        return data.reply;
+      }
     }
   } catch (e) {
     // ignore
   }
 
-  return "پوزش می‌طلبم، در ارتباط با موتور هوش مصنوعی لحظه‌ای اختلال رخ داد. لطفاً پیام خود را تکرار فرمایید یا مستقیماً به آیدی مدیریت (@youneshayati) پیام دهید.";
+  const lastUserMsg = contents[contents.length - 1]?.parts?.[0]?.text || "";
+  const liveCfg = getLiveSiteConfig();
+  return buildSmartLocalFallbackReply(lastUserMsg, liveCfg.products || DEFAULT_PRODUCTS);
 }
 
 /**

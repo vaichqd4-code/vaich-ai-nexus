@@ -1463,6 +1463,481 @@ export const DEFAULT_PRODUCTS: Product[] = [
       }
     ]
   }
+,
+{
+  "slug": "super-grok",
+  "name": "اشتراک Super Grok سوپر گروک",
+  "price": 2500000,
+  "discountPercent": 0,
+  "duration": "۱ ماهه",
+  "description": "خرید اشتراک قانونی Super Grok (سوپر گروک xAI) با دسترسی کامل به پیشرفته‌ترین مدل استدلالی Grok، جستجوی عمیق و زنده DeepSearch در وب و شبکه X، تولید تصویر بدون محدودیت، سقف پیام و پردازش بسیار بالاتر نسبت به نسخه رایگان و فعال‌سازی قانونی همراه با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.",
+  "isLifetime": false,
+  "featured": false,
+  "badgeColor": "purple",
+  "categoryId": "ai",
+  "variantOption1Label": "نوع فعال‌سازی",
+  "variantOption2Label": "مدت زمان",
+  "requiredFieldLabel": "جیمیل یا ایمیل اکانت شخصی (در صورت انتخاب فعال‌سازی روی ایمیل)",
+  "requiredFieldPlaceholder": "example@gmail.com",
+  "variants": [
+    {
+      "id": "grok-ready-1m",
+      "option1": "اکانت آماده قانونی",
+      "option2": "۱ ماهه",
+      "price": 2500000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اکانت آماده قانونی ۱ ماهه Super Grok با دسترسی کامل، تحویل سریع و ضمانت کامل تا پایان دوره."
+    },
+    {
+      "id": "grok-personal-1m",
+      "option1": "فعال‌سازی روی جیمیل شخصی",
+      "option2": "۱ ماهه",
+      "price": 3400000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "فعال‌سازی قانونی ۱ ماهه Super Grok مستقیماً روی جیمیل شخصی شما با حفظ کامل تاریخچه گفتگوها و ضمانت کامل."
+    }
+  ],
+  "features": [
+    "دسترسی کامل به پیشرفته‌ترین مدل‌های استدلالی و کدنویسی xAI (Super Grok & Grok Think)",
+    "ابزار قدرتمند DeepSearch برای پژوهش عمیق و تحلیل لحظه‌ای اخبار، داده‌های وب و شبکه اجتماعی X",
+    "سقف مصرف بسیار بالاتر برای چت، تحلیل فایل و تولید تصاویر خلاقانه با محدودیت‌های بسیار کمتر",
+    "پاسخ‌گویی فوق‌سریع و بدون سانسورهای مرسوم همراه با درک دقیق زبان فارسی",
+    "ارائه راهنمای اختصاصی استفاده ایمن بدون بن شدن و پشتیبانی مستقیم تا آخرین روز اشتراک"
+  ],
+  "purchaseInfo": [
+    "فعال‌سازی به صورت کاملاً قانونی و بدون ریسک مسدودی انجام می‌شود.",
+    "تحویل سریع و پشتیبانی مستقیم در تلگرام (@youneshayati) و چت آنلاین سایت.",
+    "ضمانت کامل پایداری تا پایان دوره اشتراک ۳۰ روزه."
+  ],
+  "iconUrl": "/grok-logo.jpg",
+  "imageFit": "contain",
+  "inStock": true,
+  "rating": 4.9,
+  "reviewCount": 6,
+  "reviews": [
+    {
+      "id": "rev-grok-1",
+      "author": "امیرحسین م.",
+      "rating": 5,
+      "comment": "سرعت و دقت DeepSearch عالیه، روی جیمیل خودم سریع فعال شد.",
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "verified": true,
+      "status": "approved"
+    },
+    {
+      "id": "rev-grok-2",
+      "author": "سارا ک.",
+      "rating": 5,
+      "comment": "تحویل خیلی سریع بود و پشتیبانی راهنمای اتصال رو کامل توضیح داد.",
+      "createdAt": "2026-12-02T14:20:00.000Z",
+      "verified": true,
+      "status": "approved"
+    }
+  ]
+},
+{
+  "slug": "gemini-plus",
+  "name": "اشتراک اختصاصی Gemini Plus جمنای پلاس",
+  "price": 1150000,
+  "discountPercent": 0,
+  "duration": "۶ ماهه",
+  "description": "خرید اشتراک اختصاصی ۶ ماهه Google Gemini Plus (جمنای پلاس) روی اکانت شخصی شما؛ همراه با دسترسی رسمی به مدل‌های پیشرفته Gemini، محیط هوشمند Workspace، امکان افزودن تا ۵ کاربر (فمیلی) و ضمانت کامل پایداری و پشتیبانی مستقیم در فروشگاه وایچ.",
+  "isLifetime": false,
+  "featured": false,
+  "badgeColor": "blue",
+  "categoryId": "ai",
+  "variantOption1Label": "نوع اکانت",
+  "variantOption2Label": "مدت زمان",
+  "requiredFieldLabel": "جیمیل شخصی شما (Gmail)",
+  "requiredFieldPlaceholder": "yourname@gmail.com",
+  "variants": [
+    {
+      "id": "gem-plus-6m",
+      "option1": "اکانت شخصی اختصاصی (امکان افزودن ۵ کاربر)",
+      "option2": "۶ ماهه",
+      "price": 1150000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک اختصاصی ۶ ماهه Gemini Plus با امکان دعوت ۵ کاربر در فمیلی و ضمانت کامل تا پایان دوره."
+    }
+  ],
+  "features": [
+    "اشتراک اقتصادی و بلندمدت ۶ ماهه Google Gemini Plus با فعال‌سازی قانونی و مطمئن",
+    "امکان اضافه کردن تا ۵ کاربر دیگر (Family Group) برای استفاده اشتراکی و خانوادگی",
+    "دسترسی به مدل‌های قدرتمند Gemini برای تولید متن، خلاصه‌سازی، کدنویسی و تحلیل اسناد",
+    "یکپارچگی کامل با سرویس‌های گوگل و عملکرد روان روی موبایل، دسکتاپ و وب",
+    "تحویل سریع همراه با آموزش گام‌به‌گام استفاده ایمن بدون بن شدن و پشتیبانی مستقیم"
+  ],
+  "purchaseInfo": [
+    "تحویل سریع و پشتیبانی مستقیم در تلگرام پس از ثبت سفارش.",
+    "ضمانت کامل اصالت و پایداری اشتراک تا پایان دوره ۶ ماهه.",
+    "همراه با راهنمای تنظیمات IP ثابت و استفاده ایمن."
+  ],
+  "iconUrl": "/gemini-plus-logo.jpg",
+  "imageFit": "contain",
+  "inStock": true,
+  "rating": 4.8,
+  "reviewCount": 5,
+  "reviews": [
+    {
+      "id": "rev-gplus-1",
+      "author": "کیانوش ر.",
+      "rating": 5,
+      "comment": "۶ ماهه با قابلیت اضافه کردن ۵ نفر واقعا به‌صرفه‌ست.",
+      "createdAt": "2026-12-01T12:30:00.000Z",
+      "verified": true,
+      "status": "approved"
+    }
+  ]
+},
+{
+  "slug": "higgsfield-ai",
+  "name": "اشتراک Higgsfield AI ساخت ویدیو سینمایی",
+  "price": 4350000,
+  "discountPercent": 0,
+  "duration": "۱ ماهه",
+  "description": "خرید اشتراک قانونی Higgsfield AI برای تولید ویدیوهای سینمایی و تصاویر حرفه‌ای با هوش مصنوعی؛ شامل کنترل حرکت دوربین (Camera Control)، همگام‌سازی لب (Lip-Sync)، افکت‌های VFX هالیوودی، خروجی بدون واترمارک و انتخاب بسته‌های کردیت Starter، Plus و Ultra با تحویل سریع و ضمانت کامل در وایچ.",
+  "isLifetime": false,
+  "featured": false,
+  "badgeColor": "emerald",
+  "categoryId": "ai",
+  "variantOption1Label": "بسته و سطح اشتراک",
+  "variantOption2Label": "مدت زمان",
+  "requiredFieldLabel": "ایمیل اکانت جهت تحویل",
+  "requiredFieldPlaceholder": "example@gmail.com",
+  "variants": [
+    {
+      "id": "hf-starter-270",
+      "option1": "Starter (۲۷۰ کردیت)",
+      "option2": "۱ ماهه",
+      "price": 4350000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "پلن Starter ماهانه با ۲۷۰ کردیت اختصاصی؛ مناسب تولید ویدیوهای تبلیغاتی و ریلز بدون واترمارک."
+    },
+    {
+      "id": "hf-plus-1200",
+      "option1": "Plus (۱۲۰۰ کردیت)",
+      "option2": "۱ ماهه",
+      "price": 22500000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "پلن Plus ماهانه با ۱۲۰۰ کردیت؛ مناسب تولیدکنندگان محتوای حرفه‌ای و آژانس‌های خلاقیت."
+    },
+    {
+      "id": "hf-ultra-3000",
+      "option1": "Ultra (۳۰۰۰ کردیت)",
+      "option2": "۱ ماهه",
+      "price": 54600000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "پلن Ultra ماهانه با ۳۰۰۰ کردیت و اولویت رندرینگ بالا برای پروژه‌های ویدیویی سنگین."
+    },
+    {
+      "id": "hf-ultra-9000",
+      "option1": "Ultra (۹۰۰۰ کردیت)",
+      "option2": "۱ ماهه",
+      "price": 150100000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "بزرگ‌ترین بسته استودیویی Ultra با ۹۰۰۰ کردیت اختصاصی جهت تولید انبوه ویدیوهای سینمایی."
+    }
+  ],
+  "features": [
+    "کنترل دقیق حرکات دوربین سینمایی (Dolly, Pan, Zoom, Crash Zoom) روی تصاویر و ویدیوها",
+    "دسترسی به جدیدترین موتورهای تولید ویدیو و تصویر هوش مصنوعی با کیفیت فوق‌العاده بالا",
+    "قابلیت Lip-Sync حرفه‌ای و کاراکتر ثابت (Character Consistency) برای ساخت تیزر و موشن",
+    "خروجی کاملاً بدون واترمارک با مجوز استفاده تجاری و سرعت رندر بالا",
+    "تضمین اصالت، تحویل سریع و پشتیبانی کامل تیم وایچ تا پایان دوره اشتراک"
+  ],
+  "purchaseInfo": [
+    "تمامی پلن‌ها به صورت قانونی فعال‌سازی و تحویل داده می‌شوند.",
+    "امکان انتخاب دقیق سطح کردیت مورد نیاز از منوی کشویی بالا.",
+    "پشتیبانی مستقیم برای راهنمایی استفاده بهینه از کردیت‌ها."
+  ],
+  "iconUrl": "/higgsfield-logo.jpg",
+  "imageFit": "contain",
+  "inStock": true,
+  "rating": 4.9,
+  "reviewCount": 4,
+  "reviews": [
+    {
+      "id": "rev-hf-1",
+      "author": "پویا ت.",
+      "rating": 5,
+      "comment": "کیفیت حرکت دوربین‌های هیگزفیلد برای تیزرهای اینستاگرام بی‌نظیره.",
+      "createdAt": "2026-12-02T09:15:00.000Z",
+      "verified": true,
+      "status": "approved"
+    }
+  ]
+},
+{
+  "slug": "capcut-pro",
+  "name": "اکانت کپ‌کات پرو CapCut Pro",
+  "price": 800000,
+  "discountPercent": 0,
+  "duration": "۱ تا ۱۲ ماهه",
+  "description": "خرید اکانت قانونی کپ‌کات پرو (CapCut Pro) با ضمانت کامل؛ دسترسی نامحدود به تمام افکت‌های هوش مصنوعی، حذف خودکار پس‌زمینه ویدیو، تولید زیرنویس خودکار (Auto Captions)، قالب‌های آماده ترند و خروجی 4K بدون واترمارک در موبایل (اندروید و آیفون) و دسکتاپ.",
+  "isLifetime": false,
+  "featured": false,
+  "badgeColor": "purple",
+  "categoryId": "premium-apps",
+  "variantOption1Label": "نوع اکانت",
+  "variantOption2Label": "مدت زمان",
+  "requiredFieldLabel": "ایمیل یا آیدی تلگرام جهت تحویل",
+  "requiredFieldPlaceholder": "@username یا example@gmail.com",
+  "variants": [
+    {
+      "id": "cc-pro-1m",
+      "option1": "اکانت آماده قانونی با ضمانت",
+      "option2": "۱ ماهه",
+      "price": 800000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۱ ماهه CapCut Pro آماده و قانونی؛ قابل استفاده همزمان در موبایل و دسکتاپ با ضمانت کامل."
+    },
+    {
+      "id": "cc-pro-3m",
+      "option1": "اکانت آماده قانونی با ضمانت",
+      "option2": "۳ ماهه",
+      "price": 2400000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۳ ماهه CapCut Pro با دسترسی کامل به ابزارهای هوش مصنوعی، افکت‌های پرو و خروجی 4K."
+    },
+    {
+      "id": "cc-pro-6m",
+      "option1": "اکانت آماده قانونی با ضمانت",
+      "option2": "۶ ماهه",
+      "price": 4800000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۶ ماهه CapCut Pro با صرفه اقتصادی بالا و ضمانت کامل تا آخرین روز اشتراک."
+    },
+    {
+      "id": "cc-pro-12m",
+      "option1": "اکانت آماده قانونی با ضمانت",
+      "option2": "۱ ساله",
+      "price": 23400000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۱ ساله کامل CapCut Pro ویژه تدوینگران حرفه‌ای و آژانس‌های تولید محتوا."
+    }
+  ],
+  "features": [
+    "خروجی باکیفیت تا رزولوشن 4K و 60fps کاملاً بدون واترمارک",
+    "حذف هوشمند و دقیق پس‌زمینه ویدیو بدون نیاز به پرده سبز (AI Background Removal)",
+    "تولید زیرنویس خودکار، افکت‌های ترند تیک‌تاک و اینستاگرام، ترنزیشن‌ها و فونت‌های پرمیوم",
+    "سازگار با ویندوز، مک، اندروید و iOS همراه با فضای ابری اختصاصی پروژه",
+    "تحویل سریع، ضمانت کامل تا پایان اشتراک و راهنمای استفاده بدون محدودیت"
+  ],
+  "purchaseInfo": [
+    "اکانت قانونی و تست‌شده بلافاصله پس از ثبت سفارش ارسال می‌شود.",
+    "دارای ضمانت کامل پایداری در طول تمام مدت اشتراک خریداری‌شده.",
+    "پشتیبانی مستقیم در تلگرام برای نصب و اتصال در موبایل و کامپیوتر."
+  ],
+  "iconUrl": "/capcut-logo.jpg",
+  "imageFit": "contain",
+  "inStock": true,
+  "rating": 4.9,
+  "reviewCount": 7,
+  "reviews": [
+    {
+      "id": "rev-cc-1",
+      "author": "نگار ف.",
+      "rating": 5,
+      "comment": "هم روی آیفون هم روی لپ‌تاپ راحت وارد شد، همه افکت‌های پرو بازه.",
+      "createdAt": "2026-12-01T16:45:00.000Z",
+      "verified": true,
+      "status": "approved"
+    }
+  ]
+},
+{
+  "slug": "netflix",
+  "name": "اشتراک پرمیوم نتفلیکس Netflix",
+  "price": 650000,
+  "discountPercent": 0,
+  "duration": "۱ تا ۱۲ ماهه",
+  "description": "خرید اشتراک پرمیوم قانونی نتفلیکس (Netflix Ultra HD 4K) با بالاترین کیفیت تصویر 4K + HDR، صدای فراگیر Dolby Atmos، قابلیت دانلود آفلاین فیلم و سریال، پشتیبانی از تلویزیون هوشمند، موبایل، لپ‌تاپ و کنسول به همراه ضمانت کامل تا پایان اشتراک در وایچ.",
+  "isLifetime": false,
+  "featured": false,
+  "badgeColor": "fire",
+  "categoryId": "premium-apps",
+  "variantOption1Label": "نوع اشتراک",
+  "variantOption2Label": "مدت زمان",
+  "requiredFieldLabel": "ایمیل یا آیدی تلگرام جهت تحویل",
+  "requiredFieldPlaceholder": "@username یا example@gmail.com",
+  "variants": [
+    {
+      "id": "nf-1m",
+      "option1": "پروفایل اختصاصی 4K Ultra HD",
+      "option2": "۱ ماهه",
+      "price": 650000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۱ ماهه پرمیوم نتفلیکس با کیفیت 4K HDR، پروفایل اختصاصی و ضمانت کامل."
+    },
+    {
+      "id": "nf-3m",
+      "option1": "پروفایل اختصاصی 4K Ultra HD",
+      "option2": "۳ ماهه",
+      "price": 4500000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۳ ماهه پرمیوم نتفلیکس با پروفایل اختصاصی و دانلود آفلاین نامحدود."
+    },
+    {
+      "id": "nf-6m",
+      "option1": "پروفایل اختصاصی 4K Ultra HD",
+      "option2": "۶ ماهه",
+      "price": 3400000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۶ ماهه پرمیوم نتفلیکس با کیفیت 4K Ultra HD و پشتیبانی کامل."
+    },
+    {
+      "id": "nf-12m",
+      "option1": "پروفایل اختصاصی 4K Ultra HD",
+      "option2": "۱۲ ماهه (۱ ساله)",
+      "price": 6100000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۱ ساله کامل نتفلیکس پرمیوم با بالاترین کیفیت پخش و ضمانت ۱۲ ماهه."
+    }
+  ],
+  "features": [
+    "بالاترین سطح کیفیت پخش نتفلیکس: 4K Ultra HD + Dolby Vision HDR و صدای Dolby Atmos",
+    "دسترسی به آرشیو کامل فیلم‌ها، سریال‌ها و مستندهای اورجینال Netflix بدون تبلیغات",
+    "امکان دانلود فیلم‌ها و سریال‌ها برای تماشای آفلاین در موبایل و تبلت",
+    "سازگار با تلویزیون‌های هوشمند (Smart TV)، آیفون، اندروید، لپ‌تاپ و کنسول‌های بازی",
+    "پروفایل اختصاصی با سابقه تماشای جداگانه و ضمانت کامل تا پایان دوره"
+  ],
+  "purchaseInfo": [
+    "تحویل سریع مشخصات اکانت قانونی و پروفایل اختصاصی پس از ثبت سفارش.",
+    "ضمانت کامل عدم قطعی و پشتیبانی مستقیم در صورت بروز هرگونه سوال.",
+    "راهنمای اتصال ایمن و زیرنویس فارسی در تلگرام ارائه می‌شود."
+  ],
+  "iconUrl": "/netflix-logo.jpg",
+  "imageFit": "contain",
+  "inStock": true,
+  "rating": 4.8,
+  "reviewCount": 8,
+  "reviews": [
+    {
+      "id": "rev-nf-1",
+      "author": "رامتین ص.",
+      "rating": 5,
+      "comment": "کیفیت 4K روی تلویزیون عالی پخش میشه و بدون قطعی بوده.",
+      "createdAt": "2026-12-01T20:10:00.000Z",
+      "verified": true,
+      "status": "approved"
+    }
+  ]
+},
+{
+  "slug": "spotify",
+  "name": "اشتراک اسپاتیفای پرمیوم Spotify Premium",
+  "price": 350000,
+  "discountPercent": 0,
+  "duration": "۱ تا ۱۲ ماهه",
+  "description": "خرید قانونی اکانت اسپاتیفای پرمیوم (Spotify Premium) روی ایمیل شخصی شما؛ پخش نامحدود موسیقی و پادکست با بالاترین کیفیت 320kbps بدون تبلیغات، دانلود آفلاین و اسکیپ نامحدود در گوشی، کامپیوتر و خودرو با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.",
+  "isLifetime": false,
+  "featured": false,
+  "badgeColor": "emerald",
+  "categoryId": "premium-apps",
+  "variantOption1Label": "نوع پلن",
+  "variantOption2Label": "مدت زمان",
+  "requiredFieldLabel": "ایمیل اکانت اسپاتیفای شما",
+  "requiredFieldPlaceholder": "example@gmail.com",
+  "variants": [
+    {
+      "id": "sp-fam-member",
+      "option1": "عضو فمیلی (روی ایمیل شخصی)",
+      "option2": "۱ ماهه",
+      "price": 350000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اقتصادی‌ترین پلن پرمیوم؛ دعوت به خانواده قانونی اسپاتیفای روی ایمیل شخصی شما با حفظ تمام پلی‌لیست‌ها."
+    },
+    {
+      "id": "sp-ind-1m",
+      "option1": "اختصاصی (Individual)",
+      "option2": "۱ ماهه",
+      "price": 1100000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۱ ماهه اختصاصی Spotify Premium روی اکانت شخصی شما با ضمانت کامل."
+    },
+    {
+      "id": "sp-ind-3m",
+      "option1": "اختصاصی (Individual)",
+      "option2": "۳ ماهه",
+      "price": 800000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۳ ماهه Spotify Premium با قیمت اقتصادی و فعال‌سازی قانونی روی ایمیل شما."
+    },
+    {
+      "id": "sp-ind-6m",
+      "option1": "اختصاصی (Individual)",
+      "option2": "۶ ماهه",
+      "price": 1350000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۶ ماهه Spotify Premium روی اکانت شخصی بدون حذف پلی‌لیست‌های قبلی."
+    },
+    {
+      "id": "sp-ind-12m",
+      "option1": "اختصاصی (Individual)",
+      "option2": "۱ ساله",
+      "price": 2050000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "اشتراک ۱ ساله کامل Spotify Premium با یک بار پرداخت و ضمانت ۱۲ ماهه."
+    },
+    {
+      "id": "sp-fam-full",
+      "option1": "فمیلی کامل (۶ کاربر)",
+      "option2": "۱ ماهه",
+      "price": 2050000,
+      "discountPercent": 0,
+      "inStock": true,
+      "shortNote": "پنل کامل Spotify Family با امکان افزودن ۵ عضو دیگر توسط شما."
+    }
+  ],
+  "features": [
+    "پخش موسیقی با حداکثر کیفیت صوتی (320kbps Very High) بدون تبلیغات مزاحم",
+    "دانلود نامحدود آهنگ‌ها، آلبوم‌ها و پادکست‌ها برای گوش دادن آفلاین بدون اینترنت",
+    "امکان تغییر نامحدود ترک‌ها (Unlimited Skips) و پخش انتخابی در موبایل و دسکتاپ",
+    "فعال‌سازی کاملاً قانونی روی اکانت شخصی شما بدون نیاز به تعویض حساب و با حفظ پلی‌لیست‌ها",
+    "ضمانت کامل تا آخرین روز اشتراک و پشتیبانی سریع در تلگرام"
+  ],
+  "purchaseInfo": [
+    "فعال‌سازی مستقیم روی ایمیل شخصی اسپاتیفای شما در کوتاه‌ترین زمان.",
+    "تمامی پلی‌لیست‌ها، لایک‌ها و تاریخچه قبلی شما دست‌نخورده باقی می‌ماند.",
+    "دارای ضمانت کامل پایداری تا پایان دوره خریداری‌شده."
+  ],
+  "iconUrl": "/spotify-logo.jpg",
+  "imageFit": "contain",
+  "inStock": true,
+  "rating": 4.9,
+  "reviewCount": 9,
+  "reviews": [
+    {
+      "id": "rev-sp-1",
+      "author": "دانیال ح.",
+      "rating": 5,
+      "comment": "روی ایمیل خودم سریع فعال شد و پلی‌لیست‌هام هم سر جاش موند.",
+      "createdAt": "2026-12-02T11:20:00.000Z",
+      "verified": true,
+      "status": "approved"
+    }
+  ]
+}
 ];
 
 export const products = DEFAULT_PRODUCTS;
@@ -2574,6 +3049,9 @@ export function getProduct(slug: string): Product | undefined {
     if (s === "claude-pro" || s === "claude-3-5-sonnet") {
       return "claude";
     }
+    if (s === "grok") return "super-grok";
+    if (s === "higgsfield") return "higgsfield-ai";
+    if (s === "capcut") return "capcut-pro";
     if (s === "gemini-pro-18") {
       return "gemini-pro";
     }

@@ -168,13 +168,23 @@ export const Route = createFileRoute("/products/$slug")({
       ? "OpenAI"
       : product.slug.includes("claude")
         ? "Anthropic"
-        : product.slug.includes("gemini")
-          ? "Google"
-          : product.slug.includes("telegram")
-            ? "Telegram"
-            : product.slug.includes("canva")
-              ? "Canva"
-              : "VAICH";
+        : product.slug.includes("grok")
+          ? "xAI"
+          : product.slug.includes("higgsfield")
+            ? "Higgsfield AI"
+            : product.slug.includes("capcut")
+              ? "CapCut"
+              : product.slug.includes("netflix")
+                ? "Netflix"
+                : product.slug.includes("spotify")
+                  ? "Spotify"
+                  : product.slug.includes("gemini")
+                    ? "Google"
+                    : product.slug.includes("telegram")
+                      ? "Telegram"
+                      : product.slug.includes("canva")
+                        ? "Canva"
+                        : "VAICH";
 
     const approvedReviews = Array.isArray(product.reviews)
       ? product.reviews.filter((r) => r.status !== "pending")
@@ -972,15 +982,15 @@ function ProductDetail() {
                   <>
                     <div className="flex items-center gap-2">
                       <span className="text-emerald-500 font-bold">✓</span>
-                      <span>فعال‌سازی قانونی با ضمانت تحویل سالم</span>
+                      <span className="text-foreground font-semibold">تحویل سریع و پشتیبانی مستقیم</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-emerald-500 font-bold">✓</span>
-                      <span>تحویل و فعال‌سازی در اولین فرصت پس از تأیید رسید</span>
+                      <span>ضمانت کامل تا پایان اشتراک</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-emerald-500 font-bold">✓</span>
-                      <span>پشتیبانی و راهنمای استفاده ایمن در طول دوره</span>
+                      <span>راهنمای استفاده بدون بن شدن و پشتیبانی در طول دوره</span>
                     </div>
                   </>
                 )}
