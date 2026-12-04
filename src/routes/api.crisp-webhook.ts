@@ -370,7 +370,36 @@ async function generateAiReply({
   systemPrompt: string;
   apiKey: string;
 }): Promise<string | null> {
-  // اولویت ۱: فراخوانی مستقیم API مدل‌های Gemini با چرخش خودکار کلیدها
+  // اولویت ۱: ورکر کلودفلر (خارج از ایران، بدون تحریم جمنای، پاسخ سریع و واقعی)
+  try {
+    const workerRes = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(12000),
+      body: JSON.stringify({
+        direct: true,
+        message: contents[contents.length - 1]?.parts?.[0]?.text || "",
+        history: contents.slice(0, -1).map((c) => ({
+          role: c.role,
+          text: c.parts?.[0]?.text || "",
+        })),
+      }),
+    });
+    if (workerRes.ok) {
+      const workerData = (await workerRes.json()) as any;
+      if (
+        workerData?.reply &&
+        !String(workerData.reply).includes("اختلالی رخ داد") &&
+        !String(workerData.reply).includes("پوزش می‌طلبم")
+      ) {
+        return workerData.reply;
+      }
+    }
+  } catch (err) {
+    console.warn("[Cloudflare Worker Cloud Engine Error]:", err);
+  }
+
+  // اولویت ۲: فراخوانی مستقیم API مدل‌های Gemini با چرخش خودکار کلیدها
   const keysToTry = Array.from(new Set([apiKey, ...GEMINI_API_KEYS].filter(Boolean)));
   for (const currentKey of keysToTry) {
     for (const model of GEMINI_MODELS) {
@@ -412,35 +441,6 @@ async function generateAiReply({
         console.warn(`[Gemini API] Exception with ${model}:`, err);
       }
     }
-  }
-
-  // اولویت ۲: فال‌بک به ورکر کلودفلر (فقط اگر پاسخ واقعی بدهد و پیام خطای پیش‌فرض نباشد)
-  try {
-    const workerRes = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(7000),
-      body: JSON.stringify({
-        direct: true,
-        message: contents[contents.length - 1]?.parts?.[0]?.text || "",
-        history: contents.slice(0, -1).map((c) => ({
-          role: c.role,
-          text: c.parts?.[0]?.text || "",
-        })),
-      }),
-    });
-    if (workerRes.ok) {
-      const workerData = (await workerRes.json()) as any;
-      if (
-        workerData?.reply &&
-        !String(workerData.reply).includes("اختلالی رخ داد") &&
-        !String(workerData.reply).includes("پوزش می‌طلبم")
-      ) {
-        return workerData.reply;
-      }
-    }
-  } catch (err) {
-    console.warn("[Cloudflare Worker Cloud Engine Error]:", err);
   }
 
   // اولویت ۳: پاسخ هوشمند و دقیق بر اساس کاتالوگ زنده سایت
