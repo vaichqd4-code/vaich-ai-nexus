@@ -39,7 +39,7 @@ export function EmallsBadgeSlot() {
     return (
       <div
         ref={containerRef}
-        className="flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md transition-all min-h-[112px] w-full"
+        className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
       />
     );
   }
@@ -50,18 +50,17 @@ export function EmallsBadgeSlot() {
       target="_blank"
       rel="noopener noreferrer nofollow"
       title="فروشگاه تاییدشده در ایمالز (Emalls)"
-      className="group flex flex-col items-center justify-center gap-2 rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-md transition-all min-h-[112px] w-full text-center"
+      className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
     >
       <svg
-        width="40"
-        height="40"
+        width="56"
+        height="56"
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="h-10 w-10 shrink-0 transition-transform duration-200 group-hover:scale-105"
+        aria-label="ایمالز (Emalls)"
+        className="h-14 w-14 shrink-0"
       >
-        <rect width="40" height="40" rx="12" fill="#10B981" fillOpacity="0.12" />
         <path
           d="M12 15.5C12 13.8431 13.3431 12.5 15 12.5H25C26.6569 12.5 28 13.8431 28 15.5V25.5C28 27.1569 26.6569 28.5 25 28.5H15C13.3431 28.5 12 27.1569 12 25.5V15.5Z"
           stroke="#10B981"
@@ -81,10 +80,6 @@ export function EmallsBadgeSlot() {
           strokeLinejoin="round"
         />
       </svg>
-      <div className="leading-tight">
-        <div className="text-[11px] font-black text-foreground">ایمالز (Emalls)</div>
-        <div className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">فروشگاه تاییدشده</div>
-      </div>
     </a>
   );
 }

@@ -9,7 +9,7 @@ export function TorobBadgeSlot() {
       target="_blank"
       rel="noopener noreferrer"
       title="فروشگاه تاییدشده در ترب (Torob)"
-      className="flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md transition-all min-h-[112px] w-full"
+      className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
     >
       <img
         src="/torob-logo.png"

@@ -187,50 +187,21 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Trust Badges Grid: Enamad + Emalls + Torob + Zibal */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch">
-              {/* 1. Enamad Trust Seal */}
+            {/* Borderless Trust Logos: Enamad + Torob + Emalls */}
+            <div className="flex flex-wrap items-center justify-center md:justify-end gap-6">
+              {/* 1. Enamad Trust Seal (borderless) */}
               <div
-                className="flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md transition-all min-h-[112px] w-full"
+                className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
                 dangerouslySetInnerHTML={{
-                  __html: `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8384738&Code=uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP' title='نماد اعتماد الکترونیکی (اینماد)'><img referrerpolicy='origin' src='/enamad-logo.png' width='76' height='76' loading='lazy' decoding='async' alt='نماد اعتماد الکترونیکی (اینماد)' style='cursor:pointer; max-height: 76px; width: auto; display: block; margin: 0 auto;' code='uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP'></a>`,
+                  __html: `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8384738&Code=uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP' title='نماد اعتماد الکترونیکی (اینماد)'><img referrerpolicy='origin' src='/enamad-logo.png' width='76' height='76' loading='lazy' decoding='async' alt='نماد اعتماد الکترونیکی (اینماد)' style='cursor:pointer; max-height: 76px; width: auto; display: block;' code='uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP'></a>`,
                 }}
               />
 
-              {/* 2. Emalls Trust Badge Slot */}
-              <EmallsBadgeSlot />
-
-              {/* 3. Torob Verified Store Badge */}
+              {/* 2. Torob Verified Store Logo (borderless) */}
               <TorobBadgeSlot />
 
-              {/* 4. Zibal Secure Payment Badge */}
-              <div
-                title="درگاه پرداخت امن زیبال"
-                className="group flex flex-col items-center justify-center gap-2 rounded-2xl border border-border/80 bg-white dark:bg-card p-3 shadow-xs hover:-translate-y-0.5 hover:border-blue-500/50 hover:shadow-md transition-all min-h-[112px] w-full text-center"
-              >
-                <svg
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                  className="h-10 w-10 shrink-0 transition-transform duration-200 group-hover:scale-105"
-                >
-                  <rect width="40" height="40" rx="12" fill="#2563EB" fillOpacity="0.12" />
-                  <path
-                    d="M13 15.5H27M13 20H27M13 24.5H21"
-                    stroke="#2563EB"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="25.5" cy="24.5" r="2.5" fill="#10B981" />
-                </svg>
-                <div className="leading-tight">
-                  <div className="text-[11px] font-black text-foreground">زیبال (Zibal)</div>
-                  <div className="text-[10px] font-medium text-blue-600 dark:text-blue-400">پرداخت امن</div>
-                </div>
-              </div>
+              {/* 3. Emalls Trust Badge Slot (borderless) */}
+              <EmallsBadgeSlot />
             </div>
           </div>
         </div>
