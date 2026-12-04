@@ -1308,7 +1308,7 @@
     {
       "slug": "super-grok",
       "name": "اشتراک Super Grok سوپر گروک",
-      "price": 2500000,
+      "price": 3000000,
       "discountPercent": 0,
       "duration": "۱ ماهه",
       "description": "خرید اشتراک قانونی Super Grok (سوپر گروک xAI) با دسترسی کامل به پیشرفته‌ترین مدل استدلالی Grok، جستجوی عمیق و زنده DeepSearch در وب و شبکه X، تولید تصویر بدون محدودیت، سقف پیام و پردازش بسیار بالاتر نسبت به نسخه رایگان و فعال‌سازی قانونی همراه با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.",
@@ -1325,7 +1325,7 @@
           "id": "grok-ready-1m",
           "option1": "اکانت آماده قانونی",
           "option2": "۱ ماهه",
-          "price": 2500000,
+          "price": 3000000,
           "discountPercent": 0,
           "inStock": true,
           "shortNote": "اکانت آماده قانونی ۱ ماهه Super Grok با دسترسی کامل، تحویل سریع و ضمانت کامل تا پایان دوره."
@@ -1334,7 +1334,7 @@
           "id": "grok-personal-1m",
           "option1": "فعال‌سازی روی جیمیل شخصی",
           "option2": "۱ ماهه",
-          "price": 3400000,
+          "price": 3900000,
           "discountPercent": 0,
           "inStock": true,
           "shortNote": "فعال‌سازی قانونی ۱ ماهه Super Grok مستقیماً روی جیمیل شخصی شما با حفظ کامل تاریخچه گفتگوها و ضمانت کامل."
@@ -1376,7 +1376,11 @@
           "verified": true,
           "status": "approved"
         }
-      ]
+      ],
+      "gallery": [
+        "/grok-logo.jpg"
+      ],
+      "enableFullscreenGallery": false
     },
     {
       "slug": "gemini-plus",
@@ -3726,5 +3730,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-04T17:53:43.713Z"
+  "updatedAt": "2026-12-04T17:55:02.216Z"
 }
