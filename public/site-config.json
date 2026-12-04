@@ -1387,7 +1387,7 @@
       "name": "خرید اشتراک جمنای پلاس (Gemini Plus)",
       "price": 250000,
       "discountPercent": 0,
-      "duration": "۱ ماهه و ۲ ماهه",
+      "duration": "۲ ماهه",
       "description": "خرید اشتراک جمنای پلاس (Gemini Plus) با فعال‌سازی قانونی فمیلی روی ایمیل شخصی شما؛ دسترسی رسمی به مدل‌های پیشرفته Gemini و محیط هوشمند Workspace با تحویل سریع و پشتیبانی مستقیم در فروشگاه وایچ.",
       "isLifetime": false,
       "featured": false,
@@ -1453,7 +1453,11 @@
           "verified": true,
           "status": "approved"
         }
-      ]
+      ],
+      "gallery": [
+        "/gemini-plus-logo.jpg"
+      ],
+      "enableFullscreenGallery": false
     },
     {
       "slug": "higgsfield-ai",
@@ -3734,5 +3738,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-04T17:55:47.224Z"
+  "updatedAt": "2026-12-04T17:56:38.292Z"
 }
