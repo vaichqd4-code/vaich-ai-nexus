@@ -1,7 +1,6 @@
 import { ShoppingBag, BookOpen, ShieldCheck, Headphones, ExternalLink, ShieldAlert, CheckCircle2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/brand/Logo";
-import { EmallsBadgeSlot } from "@/components/brand/EmallsBadgeSlot";
 import { TorobBadgeSlot } from "@/components/brand/TorobBadgeSlot";
 import {
   CONTACT_INSTAGRAM_URL,
@@ -200,8 +199,7 @@ export function Footer() {
               {/* 2. Torob Verified Store Logo (borderless) */}
               <TorobBadgeSlot />
 
-              {/* 3. Emalls Trust Badge Slot (borderless) */}
-              <EmallsBadgeSlot />
+              {/* 3. Emalls Trust Badge Slot temporarily hidden until Emalls activates badge */}
             </div>
           </div>
         </div>
