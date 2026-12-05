@@ -132,7 +132,7 @@ function logUserActivity(entry: Omit<UserActivityEntry, "id" | "time" | "timesta
  */
 function getLiveSiteConfig(): { products: any[]; blogPosts: any[]; categoryRows?: any[] } {
   const now = Date.now();
-  if (cachedLiveConfig && now - lastLiveConfigReadTime < 15000) {
+  if (cachedLiveConfig && now - lastLiveConfigReadTime < 5000) {
     return cachedLiveConfig;
   }
 
