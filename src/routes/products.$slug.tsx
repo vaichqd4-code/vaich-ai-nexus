@@ -1,3 +1,4 @@
+import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
 import { ProductRichContent } from "@/components/product/ProductRichContent";
 import { ProductCard } from "@/components/product/ProductCard";
 import { createFileRoute, notFound, Link, redirect } from "@tanstack/react-router";
@@ -1285,6 +1286,7 @@ function ProductDetail() {
               </section>
             );
           })()}
+          <RelatedLinksModule currentPath={`/products/${slug}`} />
         </div>
       </Section>
 

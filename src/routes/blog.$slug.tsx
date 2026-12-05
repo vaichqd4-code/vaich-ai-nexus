@@ -1,3 +1,4 @@
+import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { getBlogPostBySlug, getRelatedBlogPosts, type BlogPost } from "@/lib/blog-data";
 import { BlogCoverGraphic } from "@/components/blog/BlogCoverGraphic";
@@ -462,6 +463,7 @@ function BlogPostPage() {
           <div className="mt-8 pt-4 border-t border-border/50 text-[12px] text-slate-500 dark:text-slate-400 font-medium text-center sm:text-right">
             نویسنده: یونس حیاتی
           </div>
+          <RelatedLinksModule currentPath={`/blog/${post.slug}`} />
         </article>
 
         {/* Bottom CTA Banner (Shown only when Bot Banner isn't already displayed at the end) */}
