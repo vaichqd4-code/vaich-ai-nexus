@@ -4,6 +4,9 @@
   "main": ".output/server/index.mjs",
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    "tslib": "tslib/tslib.es6.js"
+  },
   "assets": {
     "directory": ".output/public",
     "binding": "ASSETS"
