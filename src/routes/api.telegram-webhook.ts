@@ -154,6 +154,27 @@ function getLiveSiteConfig(): { products: any[]; blogPosts: any[]; categoryRows?
   return { products: DEFAULT_PRODUCTS, blogPosts: [], categoryRows: DEFAULT_CATEGORY_ROWS };
 }
 
+async function ensureLiveSiteConfig(): Promise<void> {
+  const now = Date.now();
+  if (cachedLiveConfig && now - lastLiveConfigReadTime < 5000) return;
+  getLiveSiteConfig();
+  if (cachedLiveConfig && now - lastLiveConfigReadTime < 5000) return;
+  try {
+    const res = await fetch(`https://vaich.ir/site-config.json?t=${now}`, {
+      signal: AbortSignal.timeout(4000),
+    });
+    if (res.ok) {
+      const parsed = (await res.json()) as any;
+      if (Array.isArray(parsed?.products) && parsed.products.length > 0) {
+        cachedLiveConfig = parsed;
+        lastLiveConfigReadTime = now;
+      }
+    }
+  } catch (err) {
+    console.warn("[Telegram Webhook: remote site-config fetch error]:", err);
+  }
+}
+
 /**
  * ساخت کاتالوگ زنده فروشگاه و اطلاعات وضعیت اشتراک‌ها
  */
@@ -445,6 +466,8 @@ export const Route = createFileRoute("/api/telegram-webhook")({
           if (!update) {
             return Response.json({ ok: true });
           }
+
+          await ensureLiveSiteConfig();
 
           const message = update.message || update.edited_message;
           if (!message || !message.chat) {
