@@ -114,7 +114,7 @@ function Hero({ promoBanner }: { promoBanner?: PromoBannerConfig }) {
 
   return (
     <section className="aurora relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-8 pb-6 sm:px-6 sm:pt-14 sm:pb-8 lg:grid-cols-2 lg:pt-16 lg:pb-10">
+      <div className="mx-auto grid max-w-6xl items-center gap-4 sm:gap-7 px-4 pt-3 pb-3 sm:px-6 sm:pt-8 sm:pb-5 lg:grid-cols-2 lg:pt-10 lg:pb-6">
         <div>
           {/* Subtle status capsule */}
           <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-secondary/70 px-3.5 py-1 text-xs font-semibold text-foreground shadow-xs">
