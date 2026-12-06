@@ -192,6 +192,43 @@ export const Route = createFileRoute("/products/$slug")({
       : [];
     const schemaReviewCount = Math.max(product.reviewCount || 0, approvedReviews.length);
 
+    const merchantReturnPolicy = {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "IR",
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 7,
+      returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/FreeReturn",
+    };
+
+    const digitalShippingDetails = {
+      "@type": "OfferShippingDetails",
+      shippingRate: {
+        "@type": "MonetaryAmount",
+        value: "0",
+        currency: "IRR",
+      },
+      shippingDestination: {
+        "@type": "DefinedRegion",
+        addressCountry: "IR",
+      },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: {
+          "@type": "QuantitativeValue",
+          minValue: 0,
+          maxValue: 0,
+          unitCode: "DAY",
+        },
+        transitTime: {
+          "@type": "QuantitativeValue",
+          minValue: 0,
+          maxValue: 1,
+          unitCode: "DAY",
+        },
+      },
+    };
+
     const productLd: Record<string, any> = {
       "@context": "https://schema.org",
       "@type": "Product",
@@ -213,6 +250,8 @@ export const Route = createFileRoute("/products/$slug")({
             availability: pricing.isOutOfStock
               ? "https://schema.org/OutOfStock"
               : "https://schema.org/InStock",
+            hasMerchantReturnPolicy: merchantReturnPolicy,
+            shippingDetails: digitalShippingDetails,
           }
         : {
             "@type": "Offer",
@@ -225,6 +264,8 @@ export const Route = createFileRoute("/products/$slug")({
               ? "https://schema.org/OutOfStock"
               : "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
+            hasMerchantReturnPolicy: merchantReturnPolicy,
+            shippingDetails: digitalShippingDetails,
           },
     };
 
