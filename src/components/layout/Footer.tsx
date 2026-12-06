@@ -45,7 +45,7 @@ const navigationColumns = [
     links: [
       { to: "/terms", label: "قوانین و ضمانت فعال‌سازی" },
       { to: "/terms#refund", label: "رویه بازگشت وجه (مواد ۳۷ و ۳۸)" },
-      { to: "/support#complaints", label: "ثبت و پیگیری شکایات (پاسخ < ۴۸ ساعت)" },
+      { to: "/support#complaints", label: "ثبت و پیگیری شکایات (پاسخ زیر ۴۸ ساعت)" },
       { to: "/privacy", label: "حفظ حریم خصوصی کاربران" },
     ],
   },
@@ -86,9 +86,20 @@ export function Footer() {
     {
       label: "تلگرام",
       href: CONTACT_TELEGRAM_URL,
+      title: "پشتیبانی تلگرام (@youneshayati)",
       icon: (
         <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
           <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+        </svg>
+      ),
+    },
+    {
+      label: "واتساپ",
+      href: "https://wa.me/989193872172",
+      title: "پشتیبانی واتساپ: 09193872172",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.141.266.109 1.703.797 2 .953.297.156.484.219.563.344.078.125.078.734-.172 1.438z" />
         </svg>
       ),
     },
@@ -111,8 +122,8 @@ export function Footer() {
             </p>
             <p>
               <span className="font-semibold text-foreground">ایمیل سازمانی:</span>{" "}
-              <a href="mailto:support@vaich.ir" className="hover:text-foreground transition-colors" dir="ltr">
-                support@vaich.ir
+              <a href="mailto:vaichstudio@gmail.com" className="hover:text-foreground transition-colors" dir="ltr">
+                vaichstudio@gmail.com
               </a>
             </p>
             <p className="text-[11px] text-muted-foreground/80 leading-5">
@@ -126,6 +137,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  title={(s as any).title || s.label}
                   className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/40 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-neon-blue/50 hover:text-foreground"
                 >
                   {s.icon}

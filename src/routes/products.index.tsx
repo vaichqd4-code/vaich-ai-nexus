@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { SupportCta } from "@/components/sections/SupportCta";
 import { DEFAULT_PRODUCTS, useDynamicProducts } from "@/lib/products";
+import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 
 type ProductsSearch = {
   q?: string;
@@ -69,14 +70,16 @@ export const Route = createFileRoute("/products/")({
       },
     ],
   }),
+  loader: async () => await getLiveSiteConfigFn(),
   component: ProductsPage,
 });
 
 function ProductsPage() {
+  const initialConfig = Route.useLoaderData();
   const { q, category } = Route.useSearch();
   const [search, setSearch] = useState(q || "");
   const [selectedCategory, setSelectedCategory] = useState<string>(category || "all");
-  const { products } = useDynamicProducts();
+  const { products } = useDynamicProducts(initialConfig);
 
   useEffect(() => {
     if (q !== undefined) setSearch(q);
@@ -192,9 +195,9 @@ function ProductsPage() {
 
         {/* Products */}
         {filteredProducts.length > 0 ? (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 justify-items-center">
-            {filteredProducts.map((product) => (
-              <ProductCard key={product.slug} product={product} className="w-full max-w-[340px]" />
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {filteredProducts.map((product, idx) => (
+              <ProductCard key={product.slug} product={product} eager={idx < 4} />
             ))}
           </div>
         ) : (

@@ -163,6 +163,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "/fonts/vazirmatn-arabic.woff2",
         crossOrigin: "anonymous",
       },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/fonts/vazirmatn-latin.woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "stylesheet", href: appCss },
       {
         rel: "alternate",
@@ -191,6 +198,29 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="fa" dir="rtl" data-theme="light">
       <head>
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              @font-face {
+                font-family: 'Vazirmatn Fallback';
+                src: local('Tahoma'), local('Arial');
+                size-adjust: 102%;
+                ascent-override: 95%;
+                descent-override: 28%;
+                line-gap-override: 0%;
+              }
+              @font-face {
+                font-family: 'Vazirmatn';
+                font-style: normal;
+                font-weight: 100 900;
+                font-display: swap;
+                src: url('/fonts/vazirmatn-arabic.woff2') format('woff2');
+                unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+              }
+              html { font-family: 'Vazirmatn', 'Vazirmatn Fallback', system-ui, sans-serif; }
+            `,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('vaich-theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`,
@@ -226,6 +256,7 @@ function RootShell({ children }: { children: ReactNode }) {
                   "image": "https://vaich.ir/vaich-logo.png",
                   "description": "فروشگاه تخصصی خرید قانونی و مستقیم اشتراک‌های هوش مصنوعی ChatGPT Plus، Gemini Pro، Claude Pro، تلگرام پرمیوم، استارز تلگرام، کانوا پرو و پلنر هوشمند با تحویل سریع و ضمانت پایداری.",
                   "telephone": "+989193872172",
+                  "email": "vaichstudio@gmail.com",
                   "priceRange": "IRR",
                   "currenciesAccepted": "IRR",
                   "paymentAccepted": "کارت‌به‌کارت",

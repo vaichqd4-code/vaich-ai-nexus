@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/NeonButton";
 import { CONTACT_TELEGRAM_ID } from "@/components/brand/ContactLinks";
 import { formatPrice, formatRtlSafeTitle, getProduct, isProductLifetime, type ProductVariant } from "@/lib/products";
+import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import {
   buildOrderMessage,
   CARD_HOLDER,
@@ -42,16 +43,11 @@ export const Route = createFileRoute("/checkout/$slug")({
 
     let product: any = undefined;
 
-    if (typeof window !== "undefined") {
-      try {
-        const res = await fetch(`/site-config.json?v=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const config = await res.json();
-          product = config.products?.find((p: any) => p.slug === params.slug);
-        }
-      } catch {
-        // network error fallback
-      }
+    try {
+      const config = await getLiveSiteConfigFn();
+      product = config.products?.find((p: any) => p.slug === params.slug);
+    } catch {
+      // fallback below
     }
 
     if (!product) {

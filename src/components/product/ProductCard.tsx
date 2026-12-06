@@ -52,9 +52,11 @@ function getProductCardSubtitle(p: Product, isLifetime: boolean): string {
 export function ProductCard({
   product,
   className,
+  eager = false,
 }: {
   product: Product;
   className?: string;
+  eager?: boolean;
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0, active: false });
@@ -140,7 +142,7 @@ export function ProductCard({
           : "transform 0.4s ease-out, box-shadow 0.3s ease",
       }}
       className={cn(
-        "group relative flex w-[188px] xs:w-[215px] sm:w-[285px] shrink-0 snap-start flex-col gap-2.5 sm:gap-3 overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-2.5 sm:p-3.5 shadow-xs hover:border-primary/50 hover:shadow-2xl transition-all select-none touch-manipulation",
+        "group relative flex w-full flex-col gap-2 sm:gap-3 overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-card p-2.5 sm:p-3.5 shadow-xs hover:border-primary/50 hover:shadow-xl dark:border-white/10 dark:bg-[#0f1526]/95 dark:hover:border-primary/60 transition-all select-none touch-manipulation",
         className,
       )}
     >
@@ -161,8 +163,8 @@ export function ProductCard({
         {/* Top Image Banner */}
         <div
           className={cn(
-            "relative w-full aspect-16/10 xs:aspect-4/3 sm:aspect-16/10 rounded-xl sm:rounded-2xl overflow-hidden bg-linear-to-b from-secondary/70 via-secondary/35 to-background/60 flex items-center justify-center border border-border/50 group-hover:border-primary/40 transition-colors",
-            product.imageFit === "cover" ? "p-0" : "p-1.5 sm:p-2"
+            "relative w-full h-24 xs:h-28 sm:h-36 rounded-xl sm:rounded-2xl overflow-hidden bg-linear-to-b from-secondary/80 via-secondary/40 to-background/60 dark:from-[#161f35] dark:via-[#0f172a] dark:to-[#090d18] flex items-center justify-center border border-border/60 dark:border-white/10 group-hover:border-primary/40 transition-colors",
+            product.imageFit === "cover" ? "p-0" : "p-2 sm:p-2.5"
           )}
         >
           <div
@@ -179,7 +181,8 @@ export function ProductCard({
                 height={175}
                 decoding="async"
                 className="h-full w-full object-cover object-center rounded-xl sm:rounded-2xl group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
+                loading={eager ? "eager" : "lazy"}
+                fetchPriority={eager ? "high" : "auto"}
               />
             ) : (
               <span className="text-2xl sm:text-3xl font-black text-primary">
@@ -217,7 +220,8 @@ export function ProductCard({
                       maskImage: "radial-gradient(white, black)",
                       transform: "translateZ(0)",
                     }}
-                    loading="lazy"
+                    loading={eager ? "eager" : "lazy"}
+                    fetchPriority={eager ? "high" : "auto"}
                   />
                 </div>
               ) : (
@@ -262,59 +266,58 @@ export function ProductCard({
           <h3
             dir="rtl"
             style={{ unicodeBidi: "isolate" }}
-            className="line-clamp-2 min-h-[2.5rem] text-xs sm:text-sm font-black tracking-tight text-foreground group-hover/link:text-primary transition-colors leading-5"
+            className="line-clamp-2 min-h-[2.25rem] sm:min-h-[2.5rem] text-[12px] sm:text-sm font-black tracking-tight text-foreground group-hover/link:text-primary transition-colors leading-4.5 sm:leading-5"
             title={product.name}
           >
             {safeTitle}
           </h3>
-          <p className="line-clamp-2 min-h-[2.25rem] text-[11px] sm:text-xs text-muted-foreground/90 leading-4.5">
+          <p className="hidden sm:line-clamp-2 min-h-[2.25rem] text-xs text-muted-foreground/90 leading-4.5">
             {getProductCardSubtitle(product, isLifetime)}
           </p>
 
           {product.rating ? (
-            <div className="mt-0.5 flex items-center gap-1.5 text-[11px] sm:text-xs">
-              <span className="text-amber-400 font-bold inline-flex items-center gap-1">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+            <div className="mt-0.5 flex items-center gap-1 text-[10px] sm:text-xs">
+              <span className="text-amber-500 dark:text-amber-400 font-bold inline-flex items-center gap-0.5">
+                <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-amber-400 text-amber-400" />
                 <span>{toPersianDigits(product.rating.toFixed(1))}</span>
               </span>
               {totalReviewsCount > 0 ? (
-                <span className="text-muted-foreground text-[10px]">
-                  ({toPersianDigits(totalReviewsCount)} نظر ثبت‌شده)
+                <span className="text-muted-foreground text-[9.5px] sm:text-[10px] truncate">
+                  ({toPersianDigits(totalReviewsCount)} نظر)
                 </span>
               ) : null}
             </div>
           ) : (
-            <div className="min-h-[1.25rem]" />
+            <div className="min-h-[1rem] sm:min-h-[1.25rem]" />
           )}
         </div>
       </Link>
 
       {/* Pricing Block: Dynamic Range vs Single Price vs Out of Stock */}
-      <div className="rounded-xl sm:rounded-2xl border border-border/70 bg-secondary/35 p-2.5 sm:p-3 mt-auto flex flex-col justify-between gap-1">
-        <div className="flex items-center justify-between gap-1">
-          <span className="text-[11px] sm:text-xs font-medium text-muted-foreground">
-            {pricing.isRange ? "بازه قیمت:" : "قیمت:"}
+      <div className="rounded-xl sm:rounded-2xl border border-border/70 dark:border-white/10 bg-secondary/50 dark:bg-white/[0.03] p-2 sm:p-3 mt-auto flex flex-col justify-between gap-1">
+        <div className="flex items-center justify-between gap-1 flex-wrap">
+          <span className="text-[10px] sm:text-xs font-medium text-muted-foreground">
+            {pricing.isRange ? "شروع از:" : "قیمت:"}
           </span>
           <div className="flex items-center gap-1">
             {!isOutOfStock && !pricing.isRange && pricing.singleOriginalPrice ? (
-              <span className="text-[11px] sm:text-xs text-muted-foreground/80 line-through">
+              <span className="text-[10px] sm:text-xs text-muted-foreground/80 line-through">
                 {formatPrice(pricing.singleOriginalPrice)}
               </span>
             ) : null}
             {!isOutOfStock && pricing.maxDiscountPercent > 0 ? (
               <span
-                className="inline-flex items-center gap-0.5 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-500 dark:text-rose-400 font-sans text-[10px] sm:text-xs font-black px-1.5 py-0.5 shadow-xs"
+                className="inline-flex items-center gap-0.5 rounded-md sm:rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-sans text-[9.5px] sm:text-xs font-black px-1.5 py-0.5 shadow-xs"
               >
-                <span>{pricing.isRange ? "تا" : ""}</span>
-                <span dir="ltr">%{toPersianDigits(pricing.maxDiscountPercent)}</span>
+                <span dir="ltr">-{toPersianDigits(pricing.maxDiscountPercent)}%</span>
               </span>
             ) : null}
             {isLifetime ? (
-              <span className="rounded-md bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold truncate">
+              <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold truncate">
                 دسترسی دائمی
               </span>
             ) : product.duration ? (
-              <span className="rounded-md bg-secondary border border-border/80 px-1.5 py-0.5 text-[10px] text-muted-foreground font-semibold truncate">
+              <span className="hidden sm:inline-block rounded-md bg-secondary border border-border/80 px-1.5 py-0.5 text-[10px] text-muted-foreground font-semibold truncate">
                 {product.duration}
               </span>
             ) : null}
@@ -329,19 +332,20 @@ export function ProductCard({
           ) : pricing.isRange ? (
             <p
               dir="rtl"
-              className="gradient-text text-xs xs:text-[13px] sm:text-[15px] font-black tracking-tight leading-snug"
+              className="gradient-text text-[12px] sm:text-[15px] font-black tracking-tight leading-snug"
             >
-              از {formatPriceNumber(pricing.minPrice)} تا {formatPrice(pricing.maxPrice)}
+              {formatPrice(pricing.minPrice)}
+              <span className="hidden sm:inline text-xs font-bold text-muted-foreground"> تا {formatPrice(pricing.maxPrice)}</span>
             </p>
           ) : (
-            <p className="gradient-text text-sm sm:text-base font-black tracking-tight">
+            <p className="gradient-text text-[12.5px] sm:text-base font-black tracking-tight">
               {formatPrice(pricing.minPrice)}
             </p>
           )}
         </div>
       </div>
 
-      {/* Unified Modern CTA Button (min-h-[44px] for standard mobile touch target) */}
+      {/* Unified Modern CTA Button (min-h-[40px] on mobile 2-col, 44px on desktop) */}
       <Link
         to="/products/$slug"
         params={{ slug: product.slug }}
@@ -354,7 +358,7 @@ export function ProductCard({
               : `مشاهده و خرید ${product.name}`
         }
         className={cn(
-          "group/cta w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl py-2.5 px-3.5 text-xs sm:text-sm font-black transition-all duration-200 touch-manipulation cursor-pointer active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-primary",
+          "group/cta w-full min-h-[40px] sm:min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl sm:rounded-2xl py-2 px-2.5 sm:py-2.5 sm:px-3.5 text-[11px] sm:text-sm font-black transition-all duration-200 touch-manipulation cursor-pointer active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-primary",
           isOutOfStock
             ? "bg-secondary/90 text-muted-foreground border border-border hover:border-primary/40 hover:text-foreground"
             : "bg-linear-to-r from-primary via-purple-600 to-indigo-600 text-white shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/40 hover:brightness-110"
@@ -367,7 +371,7 @@ export function ProductCard({
               ? "انتخاب پلن و خرید"
               : "مشاهده و خرید"}
         </span>
-        <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover/cta:-translate-x-1" />
+        <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover/cta:-translate-x-1" />
       </Link>
     </article>
   );

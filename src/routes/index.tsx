@@ -6,6 +6,7 @@ import { NeonLink } from "@/components/ui/NeonButton";
 import { getProductLogo } from "@/components/brand/ServiceIcon";
 import { cn } from "@/lib/utils";
 import { useDynamicProducts, type LayoutMode, type ProductCategoryRow, type Product, type PromoBannerConfig } from "@/lib/products";
+import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import { ArrowLeft, Sparkles, CheckCircle2, ShieldCheck, Zap, Headphones, Layers, LayoutGrid, Calendar } from "lucide-react";
 
 // Code splitting below-the-fold landing page sections for high Lighthouse Performance
@@ -51,6 +52,7 @@ export const Route = createFileRoute("/")({
       { rel: "canonical", href: "https://vaich.ir" },
     ],
   }),
+  loader: async () => await getLiveSiteConfigFn(),
   component: Home,
 });
 
@@ -114,85 +116,81 @@ function Hero({ promoBanner }: { promoBanner?: PromoBannerConfig }) {
 
   return (
     <section className="aurora relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-4 sm:gap-7 px-4 pt-3 pb-3 sm:px-6 sm:pt-8 sm:pb-5 lg:grid-cols-2 lg:pt-10 lg:pb-6">
+      <div className="mx-auto grid max-w-6xl items-center gap-3 sm:gap-6 px-3.5 pt-2.5 pb-2 sm:px-6 sm:pt-5 sm:pb-4 lg:grid-cols-[1.15fr_0.85fr] lg:pt-6 lg:pb-5">
         <div>
-          {/* Subtle status capsule */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-secondary/70 px-3.5 py-1 text-xs font-semibold text-foreground shadow-xs">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>مرجع تخصصی خدمات دیجیتالی و اشتراک‌های هوش مصنوعی</span>
+          {/* Subtle status capsule (compact on mobile) */}
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 dark:bg-white/[0.04] px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-semibold text-foreground shadow-xs">
+            <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>فروشگاه رسمی اشتراک‌های هوش مصنوعی و ابزارهای دیجیتال</span>
           </div>
 
-          {/* Shorter, balanced H1 title */}
-          <h1 className="mt-3.5 text-2xl font-black sm:text-4xl lg:text-[2.65rem] leading-[1.35] sm:leading-[1.3] text-foreground tracking-tight">
-            <span>خرید مستقیم و مطمئن اشتراک‌های </span>
-            <span className="text-primary font-black">
-              هوش مصنوعی
-            </span>
-            <span className="text-foreground"> و </span>
-            <span className="text-primary font-black">
-              ابزارهای دیجیتال
-            </span>
+          {/* Balanced H1 title — compact on mobile so products appear above the fold */}
+          <h1 className="mt-2 sm:mt-3 text-lg font-black sm:text-3xl lg:text-[2.35rem] leading-[1.35] sm:leading-[1.28] text-foreground tracking-tight">
+            <span>خرید مستقیم و قانونی </span>
+            <span className="text-primary font-black">هوش مصنوعی</span>
+            <span> و </span>
+            <span className="text-primary font-black">ابزارهای پرمیوم</span>
           </h1>
 
-          {/* Max 2-line subtitle for quick reading */}
-          <p className="mt-3 max-w-lg text-xs sm:text-sm leading-6 sm:leading-7 text-muted-foreground/90 font-medium line-clamp-2">
-            دسترسی سریع و قانونی به اشتراک‌های هوش مصنوعی (ChatGPT، Claude، Gemini)، تلگرام پرمیوم، استارز و ابزارهای پربازده با ضمانت فعال‌سازی سالم و پشتیبانی اختصاصی.
+          {/* Subtitle hidden on tiny screens to keep mobile hero under 160px */}
+          <p className="hidden sm:block mt-2.5 max-w-lg text-sm leading-7 text-muted-foreground/90 font-medium line-clamp-2">
+            دسترسی سریع و قانونی به اشتراک‌های ChatGPT Plus، Claude Pro، Gemini، تلگرام پرمیوم، استارز و پلنرهای هوشمند با ضمانت فعال‌سازی.
           </p>
 
-          {/* Primary CTA and clearly secondary Ghost CTA */}
-          <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 max-w-lg">
+          {/* Desktop CTAs (on mobile, users immediately see products below) */}
+          <div className="hidden sm:flex mt-4 items-center gap-3 max-w-lg">
             <NeonLink
               to="/products"
               size="md"
-              className="h-12 sm:h-13 px-5 sm:px-6 text-sm sm:text-base font-bold justify-center rounded-2xl sm:rounded-full shrink-0 shadow-lg shadow-primary/20"
+              className="h-11 px-5 text-sm font-bold justify-center rounded-full shrink-0 shadow-lg shadow-primary/20"
             >
-              <span>مشاهده محصولات و خدمات</span>
+              <span>مشاهده همه محصولات</span>
               <ArrowLeft className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-x-1" />
             </NeonLink>
             <NeonLink
               to="/support"
               variant="outline"
               size="md"
-              className="h-12 sm:h-13 px-5 sm:px-6 text-sm sm:text-base font-semibold justify-center rounded-2xl sm:rounded-full border-border/80 bg-secondary/50 hover:bg-secondary/80 text-foreground shrink-0 backdrop-blur-xs"
+              className="h-11 px-5 text-sm font-semibold justify-center rounded-full border-border/80 bg-card/70 hover:bg-secondary/80 text-foreground shrink-0 backdrop-blur-xs"
             >
-              <span>پشتیبانی و مشاوره آنلاین</span>
+              <span>پشتیبانی و مشاوره</span>
             </NeonLink>
           </div>
 
-          {/* 3 Trust Badges in ONE unified row (3 equal columns on mobile & desktop) */}
-          <div className="mt-5 sm:mt-6 grid grid-cols-3 gap-2 sm:gap-3">
-            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-2 rounded-2xl border border-sky-500/25 bg-secondary/60 p-2 sm:px-3 sm:py-2 text-center sm:text-right backdrop-blur-md">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xl bg-linear-to-r from-blue-600 to-cyan-500 text-white shadow-xs">
-                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          {/* 3 Compact Trust Badges in ONE unified row */}
+          <div className="mt-2.5 sm:mt-4 grid grid-cols-3 gap-1.5 sm:gap-2.5 max-w-lg">
+            <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2 rounded-xl sm:rounded-2xl border border-sky-500/25 bg-card/80 dark:bg-white/[0.04] px-1.5 py-1.5 sm:px-3 sm:py-2 backdrop-blur-md">
+              <span className="flex h-4 w-4 sm:h-5 sm:w-5 shrink-0 items-center justify-center rounded-lg bg-linear-to-r from-blue-600 to-cyan-500 text-white">
+                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" />
                 </svg>
               </span>
-              <span className="text-[11px] sm:text-xs font-bold text-foreground">تحویل سریع</span>
+              <span className="text-[10px] sm:text-xs font-bold text-foreground truncate">تحویل سریع</span>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-2 rounded-2xl border border-emerald-500/25 bg-secondary/60 p-2 sm:px-3 sm:py-2 text-center sm:text-right backdrop-blur-md">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-xs">
-                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2 rounded-xl sm:rounded-2xl border border-emerald-500/25 bg-card/80 dark:bg-white/[0.04] px-1.5 py-1.5 sm:px-3 sm:py-2 backdrop-blur-md">
+              <span className="flex h-4 w-4 sm:h-5 sm:w-5 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-white">
+                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </span>
-              <span className="text-[11px] sm:text-xs font-bold text-foreground">ضمانت قانونی</span>
+              <span className="text-[10px] sm:text-xs font-bold text-foreground truncate">ضمانت قانونی</span>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-2 rounded-2xl border border-purple-500/25 bg-secondary/60 p-2 sm:px-3 sm:py-2 text-center sm:text-right backdrop-blur-md">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xl bg-linear-to-r from-purple-600 to-indigo-500 text-white shadow-xs">
-                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2 rounded-xl sm:rounded-2xl border border-purple-500/25 bg-card/80 dark:bg-white/[0.04] px-1.5 py-1.5 sm:px-3 sm:py-2 backdrop-blur-md">
+              <span className="flex h-4 w-4 sm:h-5 sm:w-5 shrink-0 items-center justify-center rounded-lg bg-linear-to-r from-purple-600 to-indigo-500 text-white">
+                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
                   <path d="M21 16v2a3 3 0 0 1-3 3h-5" />
                 </svg>
               </span>
-              <span className="text-[11px] sm:text-xs font-bold text-foreground">پشتیبانی ۲۴ساعته</span>
+              <span className="text-[10px] sm:text-xs font-bold text-foreground truncate">پشتیبانی ۲۴ساعته</span>
             </div>
           </div>
         </div>
 
-        {/* Visual Showcase (Desktop) */}
-        <div className="relative">
+        {/* Visual Showcase (Desktop only so mobile shows products immediately above the fold) */}
+        <div className="relative hidden lg:block">
           {bannerLink ? (
             isExternal ? (
               <a
@@ -446,56 +444,30 @@ function ProductRowSection({
       </div>
 
       <div className="relative">
-        {/* 1-Row Carousel with mobile peek */}
-        {layout === "1-row" && (
-          <div
-            ref={carouselRef}
-            dir="rtl"
-            onPointerDown={markInteracted}
-            onTouchStart={markInteracted}
-            onWheel={markInteracted}
-            style={{ overflowAnchor: "none", WebkitOverflowScrolling: "touch" }}
-            className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-proximity py-2 scrollbar-none overscroll-x-contain"
-          >
-            {products.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        )}
-
-        {/* 2-Row Carousel */}
-        {layout === "2-row" && (
-          <div
-            ref={carouselRef}
-            dir="rtl"
-            onPointerDown={markInteracted}
-            onTouchStart={markInteracted}
-            onWheel={markInteracted}
-            style={{ overflowAnchor: "none", WebkitOverflowScrolling: "touch" }}
-            className="grid grid-rows-2 grid-flow-col auto-cols-[185px] xs:auto-cols-[210px] sm:auto-cols-[285px] gap-3 sm:gap-5 overflow-x-auto snap-x snap-proximity py-2 scrollbar-none overscroll-x-contain"
-          >
-            {products.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        )}
-
-        {/* Grid View */}
-        {layout === "grid" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 py-2 justify-items-center">
-            {products.map((p) => (
-              <ProductCard key={p.slug} product={p} className="w-full max-w-[320px]" />
-            ))}
-          </div>
-        )}
+        {/* Crisp 2-Column Mobile Grid + 3/4-Column Desktop Grid (or 1-row/2-row desktop if chosen in admin) */}
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 py-1 sm:py-2">
+          {products.map((p, idx) => (
+            <ProductCard key={p.slug} product={p} eager={idx < 4 && !deferPaint} />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
+const HOME_FILTER_TABS = [
+  { id: "all", label: "همه محصولات" },
+  { id: "ai", label: "هوش مصنوعی" },
+  { id: "telegram", label: "تلگرام و استارز" },
+  { id: "creative", label: "طراحی و سرگرمی" },
+  { id: "planner", label: "پلنر هوشمند" },
+];
+
 function Home() {
+  const initialConfig = Route.useLoaderData();
   const [searchQuery, setSearchQuery] = useState("");
-  const { products, rows, layout, promoBanner } = useDynamicProducts();
+  const [activeTab, setActiveTab] = useState("all");
+  const { products, rows, layout, promoBanner } = useDynamicProducts(initialConfig);
 
   // Search listener from header
   useEffect(() => {
@@ -552,16 +524,61 @@ function Home() {
 
   const isSearching = Boolean(searchQuery.trim());
 
+  const tabFilteredProducts = useMemo(() => {
+    if (activeTab === "all") return filteredProducts;
+    return filteredProducts
+      .filter((p) => {
+        const s = (p.slug + " " + (p.categoryId || "") + " " + p.name).toLowerCase();
+        if (activeTab === "ai") return p.categoryId === "ai";
+        if (activeTab === "telegram") return s.includes("telegram");
+        if (activeTab === "creative") {
+          return (
+            s.includes("canva") ||
+            s.includes("capcut") ||
+            s.includes("netflix") ||
+            s.includes("spotify") ||
+            s.includes("higgsfield")
+          );
+        }
+        if (activeTab === "planner") return s.includes("planner") || p.categoryId === "row-mvampt3r";
+        return true;
+      })
+      .sort((a, b) => (a.inStock === false ? 1 : 0) - (b.inStock === false ? 1 : 0));
+  }, [filteredProducts, activeTab]);
+
   return (
     <>
       {/* 1. Header (Sticky in layout) */}
-      {/* 2. Hero Section (Compact & High Impact) */}
+      {/* 2. Hero Section (Compact & High Impact — products visible above the fold on mobile) */}
       <Hero promoBanner={promoBanner} />
 
-      {/* 3. Quick Access Bar (نوار دسترسی سریع - جدید و پویا) */}
-      {!isSearching && <QuickAccessBar products={products} />}
+      {/* 3. Instant Category Filter Pills (Mobile + Desktop Storefront Tabs) */}
+      {!isSearching && (
+        <div className="mx-auto max-w-6xl px-3.5 sm:px-6 pt-1 pb-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
+            {HOME_FILTER_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    "shrink-0 rounded-full px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold transition-all cursor-pointer border",
+                    isActive
+                      ? "bg-primary text-primary-foreground border-primary shadow-sm shadow-primary/25"
+                      : "bg-card/80 dark:bg-white/[0.04] text-muted-foreground border-border/80 dark:border-white/10 hover:text-foreground hover:border-primary/40",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
-      {/* Product Rows / Search Results */}
+      {/* Product Rows / Search Results / Filtered Tab Grid */}
       {isSearching ? (
         <Section
           id="search-results"
@@ -569,9 +586,9 @@ function Home() {
           subtitle={`نمایش اشتراک‌های مربوط به «${searchQuery}»`}
         >
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 py-4 justify-items-center">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5 py-4">
               {filteredProducts.map((p) => (
-                <ProductCard key={p.slug} product={p} className="w-full max-w-[320px]" />
+                <ProductCard key={p.slug} product={p} />
               ))}
             </div>
           ) : (
@@ -582,6 +599,14 @@ function Home() {
             </div>
           )}
         </Section>
+      ) : activeTab !== "all" ? (
+        <section className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {tabFilteredProducts.map((p, idx) => (
+              <ProductCard key={p.slug} product={p} eager={idx < 4} />
+            ))}
+          </div>
+        </section>
       ) : (
         /* 4. AI Subscriptions, 5. Premium Apps, 6. Digital Planners */
         sortedRows.map((row, index) => {
@@ -599,6 +624,9 @@ function Home() {
           );
         })
       )}
+
+      {/* Compact Quick Access Bar below product grid */}
+      {!isSearching && <QuickAccessBar products={products} />}
 
       {/* 4. Magazine & Articles (مجله و مقالات تخصصی - بلافاصله زیر ردیف‌های محصولات) */}
       <Suspense fallback={<div className="h-16 py-4" />}>

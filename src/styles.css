@@ -7,6 +7,15 @@
    SELF-HOSTED VAZIRMATN VARIABLE FONT (ZERO-FLASH / ULTRA-FAST EDGE DELIVERY)
    ========================================================================== */
 @font-face {
+  font-family: 'Vazirmatn Fallback';
+  src: local('Tahoma'), local('Arial');
+  size-adjust: 102%;
+  ascent-override: 95%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 100 900;
@@ -63,7 +72,7 @@
   --color-neon-purple: var(--neon-purple);
   --color-neon-green: var(--neon-green);
 
-  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Vazirmatn", "Vazirmatn Fallback", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* =========================
@@ -74,36 +83,36 @@
 [data-theme="light"] {
   --radius: 1rem;
 
-  --background: oklch(0.985 0.005 255);
-  --foreground: oklch(0.16 0.03 265);
+  --background: #f5f7fb;
+  --foreground: #0f172a;
 
-  --surface: oklch(1 0 0);
+  --surface: #ffffff;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0.03 265);
+  --card: #ffffff;
+  --card-foreground: #0f172a;
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0.03 265);
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
 
   /* هویت برند: آبی الکتریک و بنفش نئونی با کنتراست بی‌نقص روی زمینه روشن */
-  --primary: oklch(0.52 0.25 285);
-  --primary-foreground: oklch(0.99 0 0);
+  --primary: #5b21b6;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.955 0.012 265);
-  --secondary-foreground: oklch(0.20 0.03 265);
+  --secondary: #eef2f7;
+  --secondary-foreground: #1e293b;
 
-  --muted: oklch(0.955 0.01 265);
-  --muted-foreground: oklch(0.42 0.025 265);
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
 
-  --accent: oklch(0.55 0.22 250);
-  --accent-foreground: oklch(0.99 0 0);
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
 
-  --destructive: oklch(0.58 0.22 22);
-  --destructive-foreground: oklch(0.99 0 0);
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.89 0.015 265);
-  --input: oklch(0.92 0.012 265);
-  --ring: oklch(0.52 0.25 285);
+  --border: #dfe6f0;
+  --input: #e2e8f0;
+  --ring: #5b21b6;
 
   --neon-blue: oklch(0.55 0.22 250);
   --neon-purple: oklch(0.52 0.25 285);
@@ -133,28 +142,28 @@
 .dark {
   --radius: 1rem;
 
-  --background: oklch(0.12 0.025 265);
-  --foreground: oklch(0.97 0.005 265);
+  --background: #070a12;
+  --foreground: #f8fafc;
 
-  --surface: oklch(0.16 0.03 265);
+  --surface: #0d1220;
 
-  --card: oklch(0.165 0.032 265);
-  --card-foreground: oklch(0.97 0.005 265);
+  --card: #0f1526;
+  --card-foreground: #f8fafc;
 
-  --popover: oklch(0.15 0.03 265);
-  --popover-foreground: oklch(0.97 0.005 265);
+  --popover: #0d1220;
+  --popover-foreground: #f8fafc;
 
-  --primary: oklch(0.64 0.24 290);
-  --primary-foreground: oklch(0.99 0 0);
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.22 0.035 265);
-  --secondary-foreground: oklch(0.97 0.005 265);
+  --secondary: #161f33;
+  --secondary-foreground: #f1f5f9;
 
-  --muted: oklch(0.22 0.03 265);
-  --muted-foreground: oklch(0.70 0.02 265);
+  --muted: #161f33;
+  --muted-foreground: #94a3b8;
 
-  --accent: oklch(0.68 0.19 250);
-  --accent-foreground: oklch(0.99 0 0);
+  --accent: #38bdf8;
+  --accent-foreground: #070a12;
 
   --destructive: oklch(0.62 0.22 22);
   --destructive-foreground: oklch(0.99 0 0);

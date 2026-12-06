@@ -2748,44 +2748,55 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
   return inFlightSiteConfigSync;
 }
 
-export function useDynamicProducts() {
-  // Match SSR initial state identically to prevent React hydration mismatch (#418);
-  // localStorage values are hydrated immediately in useEffect below.
-  const [items, setItems] = useState<Product[]>(DEFAULT_PRODUCTS);
-  const [rows, setRowsState] = useState<ProductCategoryRow[]>(DEFAULT_CATEGORY_ROWS);
-  const [layout, setLayoutState] = useState<LayoutMode>("1-row");
+export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
+  // Initialize directly with SSR-loaded live site-config.json when provided so prices/order match on the very first frame (zero flicker).
+  const [items, setItems] = useState<Product[]>(
+    initialConfig?.products && initialConfig.products.length > 0 ? initialConfig.products : DEFAULT_PRODUCTS,
+  );
+  const [rows, setRowsState] = useState<ProductCategoryRow[]>(
+    initialConfig?.categoryRows && initialConfig.categoryRows.length > 0 ? initialConfig.categoryRows : DEFAULT_CATEGORY_ROWS,
+  );
+  const [layout, setLayoutState] = useState<LayoutMode>(initialConfig?.layout || "grid");
   const [adminUsers, setAdminUsersState] = useState<AdminUser[]>(DEFAULT_ADMIN_USERS);
   const [masterPin, setMasterPinState] = useState<string>(DEFAULT_ADMIN_PIN);
-  const [promoBanner, setPromoBannerState] = useState<PromoBannerConfig>(DEFAULT_PROMO_BANNER);
-  const [instagramUrl, setInstagramUrlState] = useState<string>(DEFAULT_INSTAGRAM_URL);
-  const [inArticleBanner, setInArticleBannerState] = useState<InArticleBannerConfig>(DEFAULT_IN_ARTICLE_BANNER);
+  const [promoBanner, setPromoBannerState] = useState<PromoBannerConfig>(
+    initialConfig?.promoBanner || DEFAULT_PROMO_BANNER,
+  );
+  const [instagramUrl, setInstagramUrlState] = useState<string>(
+    initialConfig?.instagramUrl || DEFAULT_INSTAGRAM_URL,
+  );
+  const [inArticleBanner, setInArticleBannerState] = useState<InArticleBannerConfig>(
+    initialConfig?.inArticleBanner || DEFAULT_IN_ARTICLE_BANNER,
+  );
   const [isCloudSyncing, setIsCloudSyncing] = useState(false);
-  const [lastCloudSync, setLastCloudSync] = useState<string | null>(null);
+  const [lastCloudSync, setLastCloudSync] = useState<string | null>(initialConfig?.updatedAt || null);
 
   useEffect(() => {
-    // Client-side hydration of stored products / rows / layout
-    // Safe from React SSR hydration mismatch
+    if (!initialConfig?.products) {
+      try {
+        const storedItems = getStoredProducts();
+        if (storedItems && storedItems.length > 0) setItems(storedItems);
+        const storedRows = getStoredCategoryRows();
+        if (storedRows && storedRows.length > 0) setRowsState(storedRows);
+        const storedLayout = getStoredLayout();
+        if (storedLayout) setLayoutState(storedLayout);
+        const storedBanner = getStoredPromoBanner();
+        if (storedBanner) setPromoBannerState(storedBanner);
+        const storedArticleBanner = getStoredInArticleBanner();
+        if (storedArticleBanner) setInArticleBannerState(storedArticleBanner);
+        const storedIg = getStoredInstagramUrl();
+        if (storedIg) setInstagramUrlState(storedIg);
+        setLastCloudSync(localStorage.getItem("vaich_config_updated_at"));
+      } catch {
+        // Ignore client read errors
+      }
+    }
     try {
-      const storedItems = getStoredProducts();
-      if (storedItems && storedItems.length > 0) setItems(storedItems);
-      const storedRows = getStoredCategoryRows();
-      if (storedRows && storedRows.length > 0) setRowsState(storedRows);
-      const storedLayout = getStoredLayout();
-      if (storedLayout) setLayoutState(storedLayout);
       const storedUsers = getStoredAdminUsers();
       if (storedUsers && storedUsers.length > 0) setAdminUsersState(storedUsers);
       const storedPin = getStoredMasterPin();
       if (storedPin) setMasterPinState(storedPin);
-      const storedBanner = getStoredPromoBanner();
-      if (storedBanner) setPromoBannerState(storedBanner);
-      const storedArticleBanner = getStoredInArticleBanner();
-      if (storedArticleBanner) setInArticleBannerState(storedArticleBanner);
-      const storedIg = getStoredInstagramUrl();
-      if (storedIg) setInstagramUrlState(storedIg);
-      setLastCloudSync(localStorage.getItem("vaich_config_updated_at"));
-    } catch {
-      // Ignore client read errors
-    }
+    } catch {}
 
     // Defer cloud sync to idle time so FCP, LCP and TBT execute with zero main-thread contention
     const scheduleCloudSync = () => {

@@ -28,6 +28,7 @@ import {
 } from "@/lib/products";
 import { cn } from "@/lib/utils";
 import { trackGaEvent } from "@/lib/ga-events";
+import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import {
   Star,
   MessageSquarePlus,
@@ -62,17 +63,16 @@ export const Route = createFileRoute("/products/$slug")({
     if (raw === "planners" || raw === "planner" || raw.includes("پلنر")) {
       throw redirect({ to: "/" });
     }
-    let product = getProduct(params.slug);
-    if (!product && typeof window !== "undefined") {
-      try {
-        const res = await fetch("/site-config.json");
-        if (res.ok) {
-          const config = await res.json();
-          product = config.products?.find((p: any) => p.slug === params.slug);
-        }
-      } catch {
-        // network error fallback
-      }
+    let liveConfig: any = undefined;
+    let product: any = undefined;
+    try {
+      liveConfig = await getLiveSiteConfigFn();
+      product = liveConfig?.products?.find((p: any) => p.slug === params.slug);
+    } catch {
+      // fallback below
+    }
+    if (!product) {
+      product = getProduct(params.slug);
     }
     if (!product) throw notFound();
 
@@ -81,7 +81,7 @@ export const Route = createFileRoute("/products/$slug")({
       throw redirect({ to: `/products/${product.slug}`, statusCode: 301 });
     }
 
-    return { product };
+    return { product, liveConfig };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -386,8 +386,8 @@ function formatReviewDate(dateStr: string): string {
 }
 
 function ProductDetail() {
-  const { product: loaderProduct } = Route.useLoaderData();
-  const { products: liveProducts } = useDynamicProducts();
+  const { product: loaderProduct, liveConfig } = Route.useLoaderData();
+  const { products: liveProducts } = useDynamicProducts(liveConfig);
 
   // همگام‌سازی زنده با آخرین نسخه کاتالوگ (پنل ادمین / کلاد)
   const product: Product = useMemo(() => {
