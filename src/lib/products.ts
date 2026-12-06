@@ -2114,6 +2114,65 @@ export interface PromoBannerConfig {
   altText?: string;
 }
 
+export interface HeroSlide {
+  id: string;
+  title: string;
+  subtitle?: string;
+  badgeText?: string;
+  priceText?: string;
+  ctaLabel?: string;
+  imageUrl: string;
+  linkUrl?: string;
+  active?: boolean;
+}
+
+export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "slide-planner",
+    title: "پلنر هوشمند مدیریت زندگی وایچ",
+    subtitle: "مدیریت عادات، ماتریس آیزنهاور و بودجه مالی در Google Sheets • بدون اشتراک ماهانه",
+    badgeText: "پرفروش‌ترین محصول دائمی",
+    priceText: "فقط ۲۹۹,۰۰۰ تومان",
+    ctaLabel: "مشاهده و خرید",
+    imageUrl: "/promo-banner.webp",
+    linkUrl: "/products/vaich-life-planner",
+    active: true,
+  },
+  {
+    id: "slide-ai-2026",
+    title: "اشتراک‌های قانونی هوش مصنوعی ۲۰۲۶",
+    subtitle: "ChatGPT Plus، Claude Pro، Gemini Pro و Super Grok روی ایمیل شخصی با تحویل فوری",
+    badgeText: "ضمانت قانونی و پایداری",
+    priceText: "شروع از ۲۵۰,۰۰۰ تومان",
+    ctaLabel: "مشاهده اشتراک‌ها",
+    imageUrl: "/hero-ai.webp",
+    linkUrl: "/products",
+    active: true,
+  },
+];
+
+export function getStoredHeroSlides(): HeroSlide[] {
+  if (typeof window === "undefined") return DEFAULT_HERO_SLIDES;
+  try {
+    const raw = localStorage.getItem("vaich_hero_slides");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch {}
+  return DEFAULT_HERO_SLIDES;
+}
+
+export function saveStoredHeroSlides(slides: HeroSlide[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem("vaich_hero_slides", JSON.stringify(slides));
+    window.dispatchEvent(new CustomEvent("vaich_hero_slides_updated", { detail: slides }));
+  } catch {}
+}
+
 export const DEFAULT_PROMO_BANNER: PromoBannerConfig = {
   imageUrl: "/promo-banner.webp",
   altText: "خرید پلنر برنامه‌ریزی هوشمند و ردیاب عادات روزانه VAICH",
@@ -2231,6 +2290,7 @@ export type SiteConfig = {
   masterPin?: string;
   adminUsers?: AdminUser[];
   promoBanner?: PromoBannerConfig;
+  heroSlides?: HeroSlide[];
   inArticleBanner?: InArticleBannerConfig;
   instagramUrl?: string;
   blogPosts?: any[];
@@ -2711,6 +2771,10 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
           localStorage.setItem("vaich_promo_banner", JSON.stringify(fetchedData.promoBanner));
           window.dispatchEvent(new CustomEvent("vaich_promo_banner_updated", { detail: fetchedData.promoBanner }));
         }
+        if (Array.isArray(fetchedData.heroSlides) && fetchedData.heroSlides.length > 0) {
+          localStorage.setItem("vaich_hero_slides", JSON.stringify(fetchedData.heroSlides));
+          window.dispatchEvent(new CustomEvent("vaich_hero_slides_updated", { detail: fetchedData.heroSlides }));
+        }
         if (fetchedData.instagramUrl) {
           localStorage.setItem("vaich_instagram_url", fetchedData.instagramUrl);
           window.dispatchEvent(new CustomEvent("vaich_instagram_url_updated", { detail: fetchedData.instagramUrl }));
@@ -2762,6 +2826,11 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
   const [promoBanner, setPromoBannerState] = useState<PromoBannerConfig>(
     initialConfig?.promoBanner || DEFAULT_PROMO_BANNER,
   );
+  const [heroSlides, setHeroSlidesState] = useState<HeroSlide[]>(
+    initialConfig?.heroSlides && initialConfig.heroSlides.length > 0
+      ? initialConfig.heroSlides
+      : DEFAULT_HERO_SLIDES,
+  );
   const [instagramUrl, setInstagramUrlState] = useState<string>(
     initialConfig?.instagramUrl || DEFAULT_INSTAGRAM_URL,
   );
@@ -2782,6 +2851,8 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
         if (storedLayout) setLayoutState(storedLayout);
         const storedBanner = getStoredPromoBanner();
         if (storedBanner) setPromoBannerState(storedBanner);
+        const storedSlides = getStoredHeroSlides();
+        if (storedSlides && storedSlides.length > 0) setHeroSlidesState(storedSlides);
         const storedArticleBanner = getStoredInArticleBanner();
         if (storedArticleBanner) setInArticleBannerState(storedArticleBanner);
         const storedIg = getStoredInstagramUrl();
@@ -2808,6 +2879,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
         if (cfg?.adminUsers) setAdminUsersState(cfg.adminUsers);
         if (cfg?.masterPin) setMasterPinState(cfg.masterPin);
         if (cfg?.promoBanner) setPromoBannerState(cfg.promoBanner);
+        if (Array.isArray(cfg?.heroSlides) && cfg.heroSlides.length > 0) setHeroSlidesState(cfg.heroSlides);
         if (cfg?.inArticleBanner) setInArticleBannerState(cfg.inArticleBanner);
         if (cfg?.instagramUrl) setInstagramUrlState(cfg.instagramUrl);
       });
@@ -2827,6 +2899,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
     const handleAdminUsers = () => setAdminUsersState(getStoredAdminUsers());
     const handleMasterPin = () => setMasterPinState(getStoredMasterPin());
     const handlePromoBanner = () => setPromoBannerState(getStoredPromoBanner());
+    const handleHeroSlides = () => setHeroSlidesState(getStoredHeroSlides());
     const handleInstagramUrl = () => setInstagramUrlState(getStoredInstagramUrl());
 
     window.addEventListener("vaich_products_updated", handleProducts);
@@ -2835,6 +2908,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
     window.addEventListener("vaich_admin_users_updated", handleAdminUsers);
     window.addEventListener("vaich_admin_pin_updated", handleMasterPin);
     window.addEventListener("vaich_promo_banner_updated", handlePromoBanner);
+    window.addEventListener("vaich_hero_slides_updated", handleHeroSlides);
     window.addEventListener("vaich_instagram_url_updated", handleInstagramUrl);
     const handleInArticleBanner = () => setInArticleBannerState(getStoredInArticleBanner());
     window.addEventListener("vaich_in_article_banner_updated", handleInArticleBanner);
@@ -2845,6 +2919,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
         if (cfg?.adminUsers) setAdminUsersState(cfg.adminUsers);
         if (cfg?.masterPin) setMasterPinState(cfg.masterPin);
         if (cfg?.promoBanner) setPromoBannerState(cfg.promoBanner);
+        if (Array.isArray(cfg?.heroSlides) && cfg.heroSlides.length > 0) setHeroSlidesState(cfg.heroSlides);
         if (cfg?.inArticleBanner) setInArticleBannerState(cfg.inArticleBanner);
         if (cfg?.instagramUrl) setInstagramUrlState(cfg.instagramUrl);
       });
@@ -2859,6 +2934,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
       window.removeEventListener("vaich_admin_users_updated", handleAdminUsers);
       window.removeEventListener("vaich_admin_pin_updated", handleMasterPin);
       window.removeEventListener("vaich_promo_banner_updated", handlePromoBanner);
+      window.removeEventListener("vaich_hero_slides_updated", handleHeroSlides);
       window.removeEventListener("vaich_instagram_url_updated", handleInstagramUrl);
       window.removeEventListener("vaich_in_article_banner_updated", handleInArticleBanner);
       window.removeEventListener("focus", handleFocus);
@@ -2896,6 +2972,11 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
     saveStoredPromoBanner(newBanner);
   };
 
+  const updateHeroSlides = (newSlides: HeroSlide[]) => {
+    setHeroSlidesState(newSlides);
+    saveStoredHeroSlides(newSlides);
+  };
+
   const updateInArticleBanner = (newBanner: InArticleBannerConfig) => {
     setInArticleBannerState(newBanner);
     saveStoredInArticleBanner(newBanner);
@@ -2913,6 +2994,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
     masterPin?: string;
     adminUsers?: AdminUser[];
     promoBanner?: PromoBannerConfig;
+    heroSlides?: HeroSlide[];
     inArticleBanner?: InArticleBannerConfig;
     instagramUrl?: string;
     blogPosts?: any[];
@@ -2940,6 +3022,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
         const currentMasterPin = override?.masterPin ?? (typeof window !== "undefined" ? getStoredMasterPin() : masterPin);
         const currentAdminUsers = override?.adminUsers ?? (typeof window !== "undefined" ? getStoredAdminUsers() : adminUsers);
         const currentPromoBanner = override?.promoBanner ?? (typeof window !== "undefined" ? getStoredPromoBanner() : promoBanner);
+        const currentHeroSlides = override?.heroSlides ?? (typeof window !== "undefined" ? getStoredHeroSlides() : heroSlides);
         const currentInArticleBanner = override?.inArticleBanner ?? (typeof window !== "undefined" ? getStoredInArticleBanner() : inArticleBanner);
         const currentInstagramUrl = override?.instagramUrl ?? (typeof window !== "undefined" ? getStoredInstagramUrl() : instagramUrl);
         const currentBlogPosts = override?.blogPosts ?? (typeof window !== "undefined" ? JSON.parse(localStorage.getItem("vaich_blog_posts") || "null") : null);
@@ -2951,6 +3034,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
           masterPin: currentMasterPin,
           adminUsers: currentAdminUsers,
           promoBanner: currentPromoBanner,
+          heroSlides: currentHeroSlides,
           inArticleBanner: currentInArticleBanner,
           instagramUrl: currentInstagramUrl,
           blogPosts: currentBlogPosts || undefined,
@@ -2963,6 +3047,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
         saveStoredMasterPin(currentMasterPin);
         saveStoredAdminUsers(currentAdminUsers);
         saveStoredPromoBanner(currentPromoBanner);
+        saveStoredHeroSlides(currentHeroSlides);
         saveStoredInArticleBanner(currentInArticleBanner);
         saveStoredInstagramUrl(currentInstagramUrl);
 
@@ -3010,6 +3095,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
     adminUsers,
     masterPin,
     promoBanner,
+    heroSlides,
     inArticleBanner,
     instagramUrl,
     setLayout: changeLayout,
@@ -3018,6 +3104,7 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
     setAdminUsers: updateAdminUsers,
     setMasterPin: updateMasterPin,
     setPromoBanner: updatePromoBanner,
+    setHeroSlides: updateHeroSlides,
     setInArticleBanner: updateInArticleBanner,
     setInstagramUrl: updateInstagramUrl,
     resetToDefault: resetProductsToDefault,

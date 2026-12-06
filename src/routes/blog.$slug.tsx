@@ -549,6 +549,9 @@ function BlogPostPage() {
                   <h4 className="text-xs sm:text-sm font-bold text-foreground mt-1 line-clamp-2 leading-snug group-hover:text-primary transition-colors">
                     {rPost.title}
                   </h4>
+                  <p className="mt-1.5 text-[11px] text-muted-foreground line-clamp-2 leading-5">
+                    {rPost.excerpt}
+                  </p>
                   <div className="mt-2 flex items-center gap-1 text-[11px] text-muted-foreground">
                     <Clock className="h-3 w-3" />
                     <span>{rPost.readTime}</span>

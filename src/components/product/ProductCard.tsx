@@ -53,10 +53,12 @@ export function ProductCard({
   product,
   className,
   eager = false,
+  variant = "grid",
 }: {
   product: Product;
   className?: string;
   eager?: boolean;
+  variant?: "carousel" | "grid";
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0, active: false });
@@ -142,7 +144,10 @@ export function ProductCard({
           : "transform 0.4s ease-out, box-shadow 0.3s ease",
       }}
       className={cn(
-        "group relative flex w-full flex-col gap-2 sm:gap-3 overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-card p-2.5 sm:p-3.5 shadow-xs hover:border-primary/50 hover:shadow-xl dark:border-white/10 dark:bg-[#0f1526]/95 dark:hover:border-primary/60 transition-all select-none touch-manipulation",
+        "vaich-light-sweep group relative flex flex-col gap-2 sm:gap-2.5 overflow-hidden rounded-2xl border border-border bg-card p-2.5 sm:p-3.5 shadow-xs hover:border-primary/50 hover:shadow-xl dark:border-white/10 dark:bg-[#0f1526]/95 dark:hover:border-primary/60 transition-all select-none touch-manipulation",
+        variant === "carousel"
+          ? "w-[43vw] min-w-[158px] max-w-[188px] sm:w-[235px] sm:max-w-none lg:w-[calc((100%-60px)/4)] shrink-0 snap-start"
+          : "w-full",
         className,
       )}
     >
@@ -163,7 +168,7 @@ export function ProductCard({
         {/* Top Image Banner */}
         <div
           className={cn(
-            "relative w-full h-24 xs:h-28 sm:h-36 rounded-xl sm:rounded-2xl overflow-hidden bg-linear-to-b from-secondary/80 via-secondary/40 to-background/60 dark:from-[#161f35] dark:via-[#0f172a] dark:to-[#090d18] flex items-center justify-center border border-border/60 dark:border-white/10 group-hover:border-primary/40 transition-colors",
+            "relative w-full h-24 sm:h-32 rounded-xl overflow-hidden bg-linear-to-b from-secondary/80 via-secondary/40 to-background/60 dark:from-[#161f35] dark:via-[#0f172a] dark:to-[#090d18] flex items-center justify-center border border-border/60 dark:border-white/10 group-hover:border-primary/40 transition-colors",
             product.imageFit === "cover" ? "p-0" : "p-2 sm:p-2.5"
           )}
         >
@@ -293,32 +298,33 @@ export function ProductCard({
         </div>
       </Link>
 
-      {/* Pricing Block: Dynamic Range vs Single Price vs Out of Stock */}
-      <div className="rounded-xl sm:rounded-2xl border border-border/70 dark:border-white/10 bg-secondary/50 dark:bg-white/[0.03] p-2 sm:p-3 mt-auto flex flex-col justify-between gap-1">
+      {/* Pricing Block: bodocp-style Plan Count + Starting Price Pill */}
+      <div className="rounded-xl border border-border/70 dark:border-white/10 bg-secondary/50 dark:bg-white/[0.03] p-2 sm:p-2.5 mt-auto flex flex-col justify-between gap-1">
         <div className="flex items-center justify-between gap-1 flex-wrap">
-          <span className="text-[10px] sm:text-xs font-medium text-muted-foreground">
-            {pricing.isRange ? "شروع از:" : "قیمت:"}
+          <span className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground">
+            {hasVariants && pricing.activeVariantsCount > 1
+              ? `${toPersianDigits(pricing.activeVariantsCount)} پلن • شروع از`
+              : isLifetime
+                ? "دسترسی دائمی"
+                : product.duration
+                  ? `${product.duration} •`
+                  : "تحویل آنی"}
           </span>
           <div className="flex items-center gap-1">
             {!isOutOfStock && !pricing.isRange && pricing.singleOriginalPrice ? (
-              <span className="text-[10px] sm:text-xs text-muted-foreground/80 line-through">
+              <span className="text-[10px] text-muted-foreground/80 line-through">
                 {formatPrice(pricing.singleOriginalPrice)}
               </span>
             ) : null}
             {!isOutOfStock && pricing.maxDiscountPercent > 0 ? (
               <span
-                className="inline-flex items-center gap-0.5 rounded-md sm:rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-sans text-[9.5px] sm:text-xs font-black px-1.5 py-0.5 shadow-xs"
+                className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-sans text-[9.5px] sm:text-[11px] font-black px-1.5 py-0.5"
               >
                 <span dir="ltr">-{toPersianDigits(pricing.maxDiscountPercent)}%</span>
               </span>
-            ) : null}
-            {isLifetime ? (
-              <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold truncate">
-                دسترسی دائمی
-              </span>
-            ) : product.duration ? (
-              <span className="hidden sm:inline-block rounded-md bg-secondary border border-border/80 px-1.5 py-0.5 text-[10px] text-muted-foreground font-semibold truncate">
-                {product.duration}
+            ) : !isOutOfStock ? (
+              <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
+                تحویل آنی
               </span>
             ) : null}
           </div>
@@ -329,16 +335,8 @@ export function ProductCard({
             <p className="text-xs sm:text-sm font-black text-rose-500 dark:text-rose-400">
               ناموجود
             </p>
-          ) : pricing.isRange ? (
-            <p
-              dir="rtl"
-              className="gradient-text text-[12px] sm:text-[15px] font-black tracking-tight leading-snug"
-            >
-              {formatPrice(pricing.minPrice)}
-              <span className="hidden sm:inline text-xs font-bold text-muted-foreground"> تا {formatPrice(pricing.maxPrice)}</span>
-            </p>
           ) : (
-            <p className="gradient-text text-[12.5px] sm:text-base font-black tracking-tight">
+            <p className="gradient-text text-[12.5px] sm:text-[15px] font-black tracking-tight">
               {formatPrice(pricing.minPrice)}
             </p>
           )}

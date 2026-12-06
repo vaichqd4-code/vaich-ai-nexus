@@ -13,6 +13,7 @@ import {
   MASTER_ADMIN_EMAIL,
   DEFAULT_CATEGORY_ROWS,
   DEFAULT_PROMO_BANNER,
+  DEFAULT_HERO_SLIDES,
   DEFAULT_IN_ARTICLE_BANNER,
   DEFAULT_INSTAGRAM_URL,
   type Product,
@@ -22,6 +23,7 @@ import {
   type LayoutMode,
   type AdminUser,
   type PromoBannerConfig,
+  type HeroSlide,
   type InArticleBannerConfig,
   fetchRemoteHistory,
   fetchSnapshotConfig,
@@ -126,6 +128,7 @@ export function AdminPage() {
     adminUsers,
     masterPin,
     promoBanner,
+    heroSlides,
     inArticleBanner,
     instagramUrl,
     setLayout,
@@ -134,6 +137,7 @@ export function AdminPage() {
     setAdminUsers,
     setMasterPin,
     setPromoBanner,
+    setHeroSlides,
     setInArticleBanner,
     setInstagramUrl,
     resetToDefault,
@@ -171,6 +175,7 @@ export function AdminPage() {
 
   // Promo Banner State
   const [bannerConfig, setBannerConfig] = useState<PromoBannerConfig>(promoBanner || DEFAULT_PROMO_BANNER);
+  const [slidesConfig, setSlidesConfig] = useState<HeroSlide[]>(heroSlides || DEFAULT_HERO_SLIDES);
   const [isCompressingBanner, setIsCompressingBanner] = useState(false);
   const [bannerUploadError, setBannerUploadError] = useState("");
   const [bannerSaveMsg, setBannerSaveMsg] = useState("");
@@ -190,6 +195,10 @@ export function AdminPage() {
   useEffect(() => {
     if (promoBanner) setBannerConfig(promoBanner);
   }, [promoBanner]);
+
+  useEffect(() => {
+    if (Array.isArray(heroSlides) && heroSlides.length > 0) setSlidesConfig(heroSlides);
+  }, [heroSlides]);
 
   useEffect(() => {
     if (inArticleBanner) setInArticleConfig(inArticleBanner);
@@ -391,10 +400,11 @@ export function AdminPage() {
 
   const handleSaveBanner = async () => {
     setPromoBanner(bannerConfig);
-    setBannerSaveMsg("در حال ذخیره و انتشار بنر...");
-    const res = await publishToCloud({ promoBanner: bannerConfig });
+    setHeroSlides(slidesConfig);
+    setBannerSaveMsg("در حال ذخیره و انتشار بنرها...");
+    const res = await publishToCloud({ promoBanner: bannerConfig, heroSlides: slidesConfig });
     if (res.success) {
-      setBannerSaveMsg("بنر تبلیغاتی با موفقیت در سراسر سایت و کلودفلر منتشر شد! ✓");
+      setBannerSaveMsg("بنرهای تبلیغاتی با موفقیت در سراسر سایت منتشر شدند! ✓");
       setTimeout(() => setBannerSaveMsg(""), 4000);
     } else {
       setBannerSaveMsg(`خطا در ذخیره ابری: ${res.error || "نامشخص"}`);
@@ -403,10 +413,13 @@ export function AdminPage() {
 
   const handleResetBanner = async () => {
     const defaultBanner: PromoBannerConfig = DEFAULT_PROMO_BANNER;
+    const defaultSlides: HeroSlide[] = DEFAULT_HERO_SLIDES;
     setBannerConfig(defaultBanner);
+    setSlidesConfig(defaultSlides);
     setPromoBanner(defaultBanner);
-    setBannerSaveMsg("در حال بازنشانی به بنر پیش‌فرض...");
-    const res = await publishToCloud({ promoBanner: defaultBanner });
+    setHeroSlides(defaultSlides);
+    setBannerSaveMsg("در حال بازنشانی به بنرهای پیش‌فرض...");
+    const res = await publishToCloud({ promoBanner: defaultBanner, heroSlides: defaultSlides });
     if (res.success) {
       setBannerSaveMsg("بنر پیش‌فرض سیستم بازگردانی و منتشر شد! ✓");
       setTimeout(() => setBannerSaveMsg(""), 4000);
@@ -2592,6 +2605,174 @@ export function AdminPage() {
                       placeholder="توضیح عکس برای موتورهای جستجو"
                       className="w-full rounded-2xl border border-border bg-background/60 px-4 py-2.5 text-xs outline-none focus:border-primary"
                     />
+                  </div>
+
+                  {/* Hero Slides Slider Manager */}
+                  <div className="pt-4 border-t border-border/60 space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-xs sm:text-sm font-black text-foreground">
+                          مدیریت اسلایدهای بنر هیرو (اسلایدر سه‌بعدی صفحه اصلی)
+                        </h4>
+                        <p className="text-[11px] text-muted-foreground">
+                          اسلایدها را ویرایش، جابه‌جا، فعال/غیرفعال یا اضافه کنید.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSlidesConfig((prev) => [
+                            ...prev,
+                            {
+                              id: `slide-${Date.now()}`,
+                              title: "پیشنهاد ویژه وایچ",
+                              subtitle: "توضیحات کوتاه بنر تبلیغاتی",
+                              badgeText: "جدید",
+                              priceText: "تحویل فوری",
+                              ctaLabel: "مشاهده و خرید",
+                              imageUrl: "/hero-ai.webp",
+                              linkUrl: "/products",
+                              active: true,
+                            },
+                          ])
+                        }
+                        className="rounded-xl bg-primary/15 border border-primary/30 px-3 py-1.5 text-[11px] font-bold text-primary hover:bg-primary/25 transition-colors cursor-pointer"
+                      >
+                        + افزودن اسلاید
+                      </button>
+                    </div>
+
+                    <div className="space-y-3">
+                      {slidesConfig.map((slide, sIdx) => (
+                        <div key={slide.id} className="rounded-2xl border border-border/80 bg-background/50 p-3.5 space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-extrabold text-foreground">
+                              اسلاید {sIdx + 1}: {slide.title || "بدون عنوان"}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <label className="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={slide.active !== false}
+                                  onChange={(e) =>
+                                    setSlidesConfig((prev) =>
+                                      prev.map((s, i) => (i === sIdx ? { ...s, active: e.target.checked } : s)),
+                                    )
+                                  }
+                                />
+                                <span>فعال</span>
+                              </label>
+                              {sIdx > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setSlidesConfig((prev) => {
+                                      const next = [...prev];
+                                      [next[sIdx - 1], next[sIdx]] = [next[sIdx], next[sIdx - 1]];
+                                      return next;
+                                    })
+                                  }
+                                  className="rounded-lg border border-border px-2 py-0.5 text-[10px] hover:bg-secondary cursor-pointer"
+                                >
+                                  بالا
+                                </button>
+                              )}
+                              {slidesConfig.length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() => setSlidesConfig((prev) => prev.filter((_, i) => i !== sIdx))}
+                                  className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] text-rose-500 hover:bg-rose-500/20 cursor-pointer"
+                                >
+                                  حذف
+                                </button>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="grid gap-2 sm:grid-cols-2">
+                            <input
+                              type="text"
+                              value={slide.title}
+                              onChange={(e) =>
+                                setSlidesConfig((prev) =>
+                                  prev.map((s, i) => (i === sIdx ? { ...s, title: e.target.value } : s)),
+                                )
+                              }
+                              placeholder="عنوان اسلاید"
+                              className="rounded-xl border border-border bg-background/70 px-3 py-2 text-xs outline-none focus:border-primary"
+                            />
+                            <input
+                              type="text"
+                              value={slide.priceText || ""}
+                              onChange={(e) =>
+                                setSlidesConfig((prev) =>
+                                  prev.map((s, i) => (i === sIdx ? { ...s, priceText: e.target.value } : s)),
+                                )
+                              }
+                              placeholder="قیمت / برچسب قیمت (مثلاً فقط ۲۹۹,۰۰۰ تومان)"
+                              className="rounded-xl border border-border bg-background/70 px-3 py-2 text-xs outline-none focus:border-primary"
+                            />
+                            <input
+                              type="text"
+                              value={slide.subtitle || ""}
+                              onChange={(e) =>
+                                setSlidesConfig((prev) =>
+                                  prev.map((s, i) => (i === sIdx ? { ...s, subtitle: e.target.value } : s)),
+                                )
+                              }
+                              placeholder="زیرعنوان"
+                              className="rounded-xl border border-border bg-background/70 px-3 py-2 text-xs outline-none focus:border-primary sm:col-span-2"
+                            />
+                            <input
+                              type="text"
+                              dir="ltr"
+                              value={slide.imageUrl}
+                              onChange={(e) =>
+                                setSlidesConfig((prev) =>
+                                  prev.map((s, i) => (i === sIdx ? { ...s, imageUrl: e.target.value } : s)),
+                                )
+                              }
+                              placeholder="آدرس تصویر (/promo-banner.webp)"
+                              className="rounded-xl border border-border bg-background/70 px-3 py-2 text-xs outline-none focus:border-primary"
+                            />
+                            <input
+                              type="text"
+                              dir="ltr"
+                              value={slide.linkUrl || ""}
+                              onChange={(e) =>
+                                setSlidesConfig((prev) =>
+                                  prev.map((s, i) => (i === sIdx ? { ...s, linkUrl: e.target.value } : s)),
+                                )
+                              }
+                              placeholder="لینک مقصد (/products/vaich-life-planner)"
+                              className="rounded-xl border border-border bg-background/70 px-3 py-2 text-xs outline-none focus:border-primary"
+                            />
+                            <input
+                              type="text"
+                              value={slide.badgeText || ""}
+                              onChange={(e) =>
+                                setSlidesConfig((prev) =>
+                                  prev.map((s, i) => (i === sIdx ? { ...s, badgeText: e.target.value } : s)),
+                                )
+                              }
+                              placeholder="متن نشان بالا (مثلاً پرفروش)"
+                              className="rounded-xl border border-border bg-background/70 px-3 py-2 text-xs outline-none focus:border-primary"
+                            />
+                            <input
+                              type="text"
+                              value={slide.ctaLabel || ""}
+                              onChange={(e) =>
+                                setSlidesConfig((prev) =>
+                                  prev.map((s, i) => (i === sIdx ? { ...s, ctaLabel: e.target.value } : s)),
+                                )
+                              }
+                              placeholder="متن دکمه (مثلاً مشاهده و خرید)"
+                              className="rounded-xl border border-border bg-background/70 px-3 py-2 text-xs outline-none focus:border-primary"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   {/* دکمه برجسته ذخیره پایین فرم مخصوص کاربران موبایل */}

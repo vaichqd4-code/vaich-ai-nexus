@@ -568,3 +568,67 @@
   will-change: transform, opacity;
 }
 
+/* ==========================================================================
+   GPU-COMPOSITED LIGHT-SWEEP GLEAM & 3D FLOAT (bodocp.com-inspired, 60fps)
+   ========================================================================== */
+@keyframes vaichLightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes vaichFloat3d {
+  0%, 100% {
+    transform: perspective(900px) rotateY(-4deg) rotateX(2deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(900px) rotateY(4deg) rotateX(-2deg) translateY(-6px);
+  }
+}
+
+.vaich-light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.vaich-light-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 85%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  will-change: transform, opacity;
+  animation: vaichLightSweep 6.5s ease-in-out infinite;
+  z-index: 5;
+}
+
+.group:hover.vaich-light-sweep::after,
+.vaich-light-sweep:hover::after {
+  animation: vaichLightSweep 1.15s ease-out 1;
+}
+
+.vaich-float-3d {
+  will-change: transform;
+  animation: vaichFloat3d 5.5s ease-in-out infinite;
+}
+

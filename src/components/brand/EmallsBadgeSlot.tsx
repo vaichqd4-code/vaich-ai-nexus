@@ -52,14 +52,19 @@ export function EmallsBadgeSlot() {
     >
       <img
         src="https://service.emalls.ir/neshan?id=104263"
-        width={75}
-        height={112}
+        width={68}
+        height={68}
         loading="eager"
         decoding="async"
         referrerPolicy="origin"
         alt="نشان اعتباری ایمالز"
-        style={{ margin: "3px" }}
-        className="block"
+        onError={(e) => {
+          const img = e.currentTarget;
+          if (!img.src.endsWith("/emalls-logo.png")) {
+            img.src = "/emalls-logo.png";
+          }
+        }}
+        className="max-h-[68px] w-auto object-contain block"
       />
     </a>
   );

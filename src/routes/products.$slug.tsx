@@ -1319,9 +1319,9 @@ function ProductDetail() {
                     <ArrowLeft className="h-3.5 w-3.5" />
                   </Link>
                 </div>
-                <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-proximity md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible">
+                <div className="flex gap-3 sm:gap-5 overflow-x-auto pb-3 snap-x snap-proximity scrollbar-none lg:grid lg:grid-cols-4 lg:overflow-visible">
                   {relatedProducts.map((rp) => (
-                    <ProductCard key={rp.slug} product={rp} className="md:w-full" />
+                    <ProductCard key={rp.slug} product={rp} variant="carousel" className="lg:w-full" />
                   ))}
                 </div>
               </section>

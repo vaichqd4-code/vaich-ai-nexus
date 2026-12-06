@@ -2,6 +2,7 @@ import { ShoppingBag, BookOpen, ShieldCheck, Headphones, ExternalLink, ShieldAle
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/brand/Logo";
 import { TorobBadgeSlot } from "@/components/brand/TorobBadgeSlot";
+import { EmallsBadgeSlot } from "@/components/brand/EmallsBadgeSlot";
 import {
   CONTACT_INSTAGRAM_URL,
   CONTACT_PHONE,
@@ -203,20 +204,28 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Borderless Trust Logos: Enamad + Torob + Emalls */}
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-6">
-              {/* 1. Enamad Trust Seal (borderless) */}
-              <div
-                className="flex items-center justify-center transition-transform duration-200 hover:scale-105"
-                dangerouslySetInnerHTML={{
-                  __html: `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8384738&Code=uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP' title='نماد اعتماد الکترونیکی (اینماد)'><img referrerpolicy='origin' src='/enamad-logo.png' width='76' height='76' loading='lazy' decoding='async' alt='نماد اعتماد الکترونیکی (اینماد)' style='cursor:pointer; max-height: 76px; width: auto; display: block;' code='uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP'></a>`,
-                }}
-              />
+            {/* Trust Logos Grid: Enamad + Torob + Emalls (Visible on BOTH Desktop & Mobile) */}
+            <div className="flex flex-col items-center md:items-end gap-2.5">
+              <span className="text-[11px] font-bold text-muted-foreground">نمادهای اعتماد</span>
+              <div className="flex flex-wrap items-center justify-center md:justify-end gap-4 sm:gap-5">
+                {/* 1. Enamad Trust Seal */}
+                <div
+                  className="flex h-[84px] w-[84px] items-center justify-center rounded-2xl border border-border/70 bg-background/70 dark:bg-white/[0.04] p-1.5 transition-transform duration-200 hover:scale-105"
+                  dangerouslySetInnerHTML={{
+                    __html: `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8384738&Code=uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP' title='نماد اعتماد الکترونیکی (اینماد)'><img referrerpolicy='origin' src='/enamad-logo.png' width='72' height='72' loading='eager' decoding='async' alt='نماد اعتماد الکترونیکی (اینماد)' style='cursor:pointer; max-height: 72px; width: auto; display: block;' code='uheWuqQQ5oUE4yf9V0AiQ0sdFaLdLhdP'></a>`,
+                  }}
+                />
 
-              {/* 2. Torob Verified Store Logo (borderless) */}
-              <TorobBadgeSlot />
+                {/* 2. Torob Verified Store Logo */}
+                <div className="flex h-[84px] w-[84px] items-center justify-center rounded-2xl border border-border/70 bg-background/70 dark:bg-white/[0.04] p-1.5">
+                  <TorobBadgeSlot />
+                </div>
 
-              {/* 3. Emalls Trust Badge Slot temporarily hidden until Emalls activates badge */}
+                {/* 3. Emalls Verified Store Logo */}
+                <div className="flex h-[84px] w-[84px] items-center justify-center rounded-2xl border border-border/70 bg-background/70 dark:bg-white/[0.04] p-1.5">
+                  <EmallsBadgeSlot />
+                </div>
+              </div>
             </div>
           </div>
         </div>

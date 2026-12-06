@@ -2840,6 +2840,17 @@ export function isMojibakeText(str?: string): boolean {
   return /[\u00C0-\u00FF]{2,}/.test(str);
 }
 
+function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost[] {
+  const map = new Map<string, BlogPost>();
+  for (const b of base) {
+    if (b?.slug) map.set(b.slug, b);
+  }
+  for (const b of incoming) {
+    if (b?.slug) map.set(b.slug, b);
+  }
+  return Array.from(map.values());
+}
+
 export function getStoredBlogPosts(): BlogPost[] {
   if (typeof window === "undefined") return BLOG_POSTS;
   try {
@@ -2851,7 +2862,7 @@ export function getStoredBlogPosts(): BlogPost[] {
           localStorage.removeItem(BLOG_STORAGE_KEY);
           return BLOG_POSTS;
         }
-        return parsed;
+        return mergeBlogPosts(BLOG_POSTS, parsed);
       }
     }
   } catch (e) {
@@ -2882,7 +2893,7 @@ export function useBlogPosts(): BlogPost[] {
 
     syncSiteConfigWithCloud().then((data) => {
       if (data && Array.isArray(data.blogPosts) && data.blogPosts.length > 0 && isMounted) {
-        setPosts(data.blogPosts);
+        setPosts(mergeBlogPosts(BLOG_POSTS, data.blogPosts));
       }
     });
 

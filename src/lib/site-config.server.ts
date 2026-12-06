@@ -2,6 +2,7 @@ import {
   DEFAULT_PRODUCTS,
   DEFAULT_CATEGORY_ROWS,
   DEFAULT_PROMO_BANNER,
+  DEFAULT_HERO_SLIDES,
   DEFAULT_INSTAGRAM_URL,
   DEFAULT_IN_ARTICLE_BANNER,
   type SiteConfig,
@@ -44,6 +45,7 @@ export async function getLiveSiteConfigFn(): Promise<SiteConfig> {
     categoryRows: DEFAULT_CATEGORY_ROWS,
     layout: "grid",
     promoBanner: DEFAULT_PROMO_BANNER,
+    heroSlides: DEFAULT_HERO_SLIDES,
     instagramUrl: DEFAULT_INSTAGRAM_URL,
     inArticleBanner: DEFAULT_IN_ARTICLE_BANNER,
   };
