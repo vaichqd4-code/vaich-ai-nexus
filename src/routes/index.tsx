@@ -126,6 +126,15 @@ function HeroSlider({
 
   const targetHref = activeSlide.linkUrl?.trim() || "/products/vaich-life-planner";
   const isExternal = /^https?:\/\//i.test(targetHref);
+  const isHashTarget = targetHref.startsWith("#");
+
+  const handleHashScroll = () => {
+    const id = targetHref.slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <section
@@ -136,88 +145,93 @@ function HeroSlider({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="vaich-light-sweep relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 dark:border-white/10 bg-linear-to-l from-[#10172a] via-[#131d38] to-[#1e1b4b] dark:from-[#0a0f1e] dark:via-[#111936] dark:to-[#1d1542] text-white shadow-xl">
-        {/* Subtle Ambient Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-primary/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-sky-500/20 blur-3xl"
+      <div className="vaich-light-sweep relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#050814] text-white shadow-2xl min-h-[205px] sm:min-h-[285px] lg:min-h-[325px] flex flex-col justify-between">
+        {/* Full-Bleed 3D Background Artwork (Left-aligned so multi-device planner / 3D pedestals shine) */}
+        <img
+          src={activeSlide.imageUrl || "/promo-banner.webp"}
+          alt={activeSlide.title}
+          width={1600}
+          height={680}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left transition-opacity duration-500"
         />
 
-        <div className="relative z-10 grid grid-cols-[1.25fr_0.75fr] sm:grid-cols-[1.25fr_0.75fr] items-center gap-3 sm:gap-8 px-4 py-4 sm:px-8 sm:py-6 md:min-h-[250px] lg:max-h-[310px]">
-          {/* Text & CTA Side */}
-          <div className="min-w-0 space-y-2 sm:space-y-3 text-right">
+        {/* Sleek Black/Obsidian Directional Fade & Glossy Side Reflection (masks baked text on right & boosts contrast) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-l from-[#050814] via-[#050814]/92 sm:via-[#050814]/88 via-52% sm:via-46% to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/30 to-transparent"
+        />
+
+        {/* Content & Working CTA Layer (z-30, pointer-events-auto) */}
+        <div className="relative z-30 flex-1 flex items-center px-4 pt-5 pb-3 sm:px-9 sm:py-8">
+          <div className="max-w-[72%] sm:max-w-[54%] space-y-2 sm:space-y-3 text-right">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {activeSlide.badgeText && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/12 border border-white/15 px-2.5 py-0.5 text-[10px] sm:text-xs font-bold text-amber-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[9.5px] sm:text-xs font-bold text-amber-300">
                   <Sparkles className="h-3 w-3 shrink-0" />
                   <span>{activeSlide.badgeText}</span>
                 </span>
               )}
               {activeSlide.priceText && (
-                <span className="inline-flex items-center rounded-full bg-emerald-500/20 border border-emerald-400/35 px-2.5 py-0.5 text-[10px] sm:text-xs font-black text-emerald-300">
+                <span className="inline-flex items-center rounded-full bg-emerald-500/25 backdrop-blur-md border border-emerald-400/40 px-2.5 py-0.5 text-[10px] sm:text-xs font-black text-emerald-300">
                   {activeSlide.priceText}
                 </span>
               )}
             </div>
 
-            <h1 className="text-sm xs:text-base sm:text-2xl lg:text-3xl font-black leading-snug text-white tracking-tight line-clamp-2">
+            <h1 className="text-base xs:text-lg sm:text-2xl lg:text-[2rem] font-black leading-snug text-white tracking-tight drop-shadow-md">
               {activeSlide.title}
             </h1>
 
             {activeSlide.subtitle && (
-              <p className="text-[11px] sm:text-sm text-slate-200/90 leading-5 sm:leading-6 line-clamp-2 max-w-xl">
+              <p className="text-[11px] sm:text-sm text-slate-200/95 leading-5 sm:leading-6 line-clamp-2 max-w-lg">
                 {activeSlide.subtitle}
               </p>
             )}
 
-            <div className="pt-1 flex items-center gap-2.5">
+            <div className="pt-1 sm:pt-2 flex items-center gap-2.5">
               {isExternal ? (
                 <a
                   href={targetHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-slate-100 px-3.5 py-2 sm:px-5 sm:py-2.5 text-[11px] sm:text-sm font-black shadow-lg transition-transform active:scale-95"
+                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-slate-100 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
                 >
                   <span>{activeSlide.ctaLabel || "مشاهده و خرید"}</span>
                   <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </a>
+              ) : isHashTarget ? (
+                <button
+                  type="button"
+                  onClick={handleHashScroll}
+                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-slate-100 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
+                >
+                  <span>{activeSlide.ctaLabel || "انتخاب و خرید اشتراک"}</span>
+                  <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </button>
               ) : (
                 <Link
                   to={targetHref as any}
                   preload="intent"
-                  className="inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-slate-100 px-3.5 py-2 sm:px-5 sm:py-2.5 text-[11px] sm:text-sm font-black shadow-lg transition-transform active:scale-95"
+                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-slate-100 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
                 >
-                  <span>{activeSlide.ctaLabel || "مشاهده و خرید"}</span>
+                  <span>{activeSlide.ctaLabel || "مشاهده و خرید پلنر"}</span>
                   <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </Link>
               )}
-            </div>
-          </div>
-
-          {/* 3D Floating Mockup Showcase (Visible on BOTH Mobile & Desktop) */}
-          <div className="flex items-center justify-center">
-            <div className="vaich-float-3d relative w-full max-w-[140px] xs:max-w-[165px] sm:max-w-[270px] lg:max-w-[320px] aspect-[16/10] overflow-hidden rounded-xl sm:rounded-2xl border border-white/20 bg-slate-950/60 shadow-2xl">
-              <img
-                src={activeSlide.imageUrl || "/promo-banner.webp"}
-                alt={activeSlide.title}
-                width={320}
-                height={200}
-                loading="eager"
-                fetchPriority="high"
-                decoding="sync"
-                className="h-full w-full object-cover"
-              />
             </div>
           </div>
         </div>
 
         {/* Slider Navigation Arrows & Pagination Dots */}
         {slides.length > 1 && (
-          <div className="relative z-10 flex items-center justify-between px-4 pb-2.5 sm:px-8 sm:pb-3">
+          <div className="relative z-30 flex items-center justify-between px-4 pb-2.5 sm:px-9 sm:pb-3.5">
             <div className="flex items-center gap-1.5">
               {slides.map((s, idx) => (
                 <button
@@ -230,7 +244,7 @@ function HeroSlider({
                   aria-label={`اسلاید ${idx + 1}`}
                   className={cn(
                     "h-1.5 rounded-full transition-all cursor-pointer",
-                    idx === currentIdx ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70",
+                    idx === currentIdx ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/75",
                   )}
                 />
               ))}
@@ -241,7 +255,7 @@ function HeroSlider({
                 type="button"
                 onClick={goPrev}
                 aria-label="اسلاید قبلی"
-                className="grid h-7 w-7 place-items-center rounded-full bg-white/10 hover:bg-white/25 text-white border border-white/15 transition-colors cursor-pointer"
+                className="grid h-7 w-7 place-items-center rounded-full bg-black/50 backdrop-blur-md hover:bg-white/25 text-white border border-white/20 transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -249,7 +263,7 @@ function HeroSlider({
                 type="button"
                 onClick={goNext}
                 aria-label="اسلاید بعدی"
-                className="grid h-7 w-7 place-items-center rounded-full bg-white/10 hover:bg-white/25 text-white border border-white/15 transition-colors cursor-pointer"
+                className="grid h-7 w-7 place-items-center rounded-full bg-black/50 backdrop-blur-md hover:bg-white/25 text-white border border-white/20 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>

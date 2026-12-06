@@ -2130,23 +2130,23 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     id: "slide-planner",
     title: "پلنر هوشمند مدیریت زندگی وایچ",
-    subtitle: "مدیریت عادات، ماتریس آیزنهاور و بودجه مالی در Google Sheets • بدون اشتراک ماهانه",
-    badgeText: "پرفروش‌ترین محصول دائمی",
+    subtitle: "کامل‌ترین سیستم ردیابی عادت‌ها، اهداف و برنامه‌ریزی مالی و روزانه در Google Sheets",
+    badgeText: "نسخه جدید ۱۴۰۵ • دسترسی همیشگی بدون اشتراک",
     priceText: "فقط ۲۹۹,۰۰۰ تومان",
-    ctaLabel: "مشاهده و خرید",
+    ctaLabel: "مشاهده و خرید پلنر",
     imageUrl: "/promo-banner.webp",
     linkUrl: "/products/vaich-life-planner",
     active: true,
   },
   {
     id: "slide-ai-2026",
-    title: "اشتراک‌های قانونی هوش مصنوعی ۲۰۲۶",
-    subtitle: "ChatGPT Plus، Claude Pro، Gemini Pro و Super Grok روی ایمیل شخصی با تحویل فوری",
-    badgeText: "ضمانت قانونی و پایداری",
+    title: "خرید مستقیم اشتراک‌های هوش مصنوعی",
+    subtitle: "دسترسی کامل به ChatGPT Plus، Claude Pro، Gemini Pro و Super Grok با ضمانت پایداری و پشتیبانی واقعی",
+    badgeText: "تحویل آنی • فعال‌سازی قانونی روی ایمیل شخصی",
     priceText: "شروع از ۲۵۰,۰۰۰ تومان",
-    ctaLabel: "مشاهده اشتراک‌ها",
-    imageUrl: "/hero-ai.webp",
-    linkUrl: "/products",
+    ctaLabel: "انتخاب و خرید اشتراک",
+    imageUrl: "/images/banners/ai-pedestal-hero-3d.webp",
+    linkUrl: "#ai",
     active: true,
   },
 ];
@@ -2721,10 +2721,11 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
         } catch (e) {}
       }
 
-      // 2. Real-time GitHub cloud sync: always check if GitHub has newer changes
+      // 2. Real-time GitHub cloud sync: short timeout so Iran no-VPN users never hang
       try {
         const ghRes = await fetch(
-          `https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/main/${CONFIG_FILE_PATH}?_t=${Date.now()}`
+          `https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/main/${CONFIG_FILE_PATH}?_t=${Date.now()}`,
+          { signal: AbortSignal.timeout(2500) },
         ).catch(() => null);
         if (ghRes && ghRes.ok) {
           const ghJson = await ghRes.json();
