@@ -13,21 +13,27 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WhyRouteImport } from './routes/why'
 import { Route as ApiAnalyticsRouteImport } from './routes/api.analytics'
 import { Route as ApiCreateOrderRouteImport } from './routes/api.create-order'
 import { Route as ApiCrispWebhookRouteImport } from './routes/api.crisp-webhook'
-import { Route as ApiTelegramWebhookRouteImport } from './routes/api.telegram-webhook'
+import { Route as ApiIndexnowRouteImport } from './routes/api.indexnow'
 import { Route as ApiSendReceiptRouteImport } from './routes/api.send-receipt'
+import { Route as ApiSiteConfigRouteImport } from './routes/api.site-config'
+import { Route as ApiTelegramWebhookRouteImport } from './routes/api.telegram-webhook'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CheckoutSlugRouteImport } from './routes/checkout.$slug'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as ApiEmallsProductsRouteImport } from './routes/api.emalls.products'
 import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -50,6 +56,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
+  id: '/feed.xml',
+  path: '/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OverviewRoute = OverviewRouteImport.update({
   id: '/overview',
   path: '/overview',
@@ -58,6 +69,16 @@ const OverviewRoute = OverviewRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SupportRoute = SupportRouteImport.update({
@@ -90,14 +111,24 @@ const ApiCrispWebhookRoute = ApiCrispWebhookRouteImport.update({
   path: '/api/crisp-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTelegramWebhookRoute = ApiTelegramWebhookRouteImport.update({
-  id: '/api/telegram-webhook',
-  path: '/api/telegram-webhook',
+const ApiIndexnowRoute = ApiIndexnowRouteImport.update({
+  id: '/api/indexnow',
+  path: '/api/indexnow',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSendReceiptRoute = ApiSendReceiptRouteImport.update({
   id: '/api/send-receipt',
   path: '/api/send-receipt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSiteConfigRoute = ApiSiteConfigRouteImport.update({
+  id: '/api/site-config',
+  path: '/api/site-config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTelegramWebhookRoute = ApiTelegramWebhookRouteImport.update({
+  id: '/api/telegram-webhook',
+  path: '/api/telegram-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -125,6 +156,11 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
   path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEmallsProductsRoute = ApiEmallsProductsRouteImport.update({
+  id: '/api/emalls/products',
+  path: '/api/emalls/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTelegramWebhookRoute =
   ApiPublicTelegramWebhookRouteImport.update({
     id: '/api/public/telegram/webhook',
@@ -137,21 +173,27 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
   '/faq': typeof FaqRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/overview': typeof OverviewRoute
   '/privacy': typeof PrivacyRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
   '/why': typeof WhyRoute
   '/api/analytics': typeof ApiAnalyticsRoute
   '/api/create-order': typeof ApiCreateOrderRoute
   '/api/crisp-webhook': typeof ApiCrispWebhookRoute
-  '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
+  '/api/indexnow': typeof ApiIndexnowRoute
   '/api/send-receipt': typeof ApiSendReceiptRoute
+  '/api/site-config': typeof ApiSiteConfigRoute
+  '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/api/emalls/products': typeof ApiEmallsProductsRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -159,21 +201,27 @@ export interface FileRoutesByTo {
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
   '/faq': typeof FaqRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/overview': typeof OverviewRoute
   '/privacy': typeof PrivacyRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
   '/why': typeof WhyRoute
   '/api/analytics': typeof ApiAnalyticsRoute
   '/api/create-order': typeof ApiCreateOrderRoute
   '/api/crisp-webhook': typeof ApiCrispWebhookRoute
-  '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
+  '/api/indexnow': typeof ApiIndexnowRoute
   '/api/send-receipt': typeof ApiSendReceiptRoute
+  '/api/site-config': typeof ApiSiteConfigRoute
+  '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/blog': typeof BlogIndexRoute
   '/products': typeof ProductsIndexRoute
+  '/api/emalls/products': typeof ApiEmallsProductsRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesById {
@@ -182,21 +230,27 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
   '/faq': typeof FaqRoute
+  '/feed.xml': typeof FeedDotxmlRoute
   '/overview': typeof OverviewRoute
   '/privacy': typeof PrivacyRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
   '/why': typeof WhyRoute
   '/api/analytics': typeof ApiAnalyticsRoute
   '/api/create-order': typeof ApiCreateOrderRoute
   '/api/crisp-webhook': typeof ApiCrispWebhookRoute
-  '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
+  '/api/indexnow': typeof ApiIndexnowRoute
   '/api/send-receipt': typeof ApiSendReceiptRoute
+  '/api/site-config': typeof ApiSiteConfigRoute
+  '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/$slug': typeof CheckoutSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/api/emalls/products': typeof ApiEmallsProductsRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRouteTypes {
@@ -206,21 +260,27 @@ export interface FileRouteTypes {
     | '/$'
     | '/admin'
     | '/faq'
+    | '/feed.xml'
     | '/overview'
     | '/privacy'
+    | '/rss.xml'
+    | '/sitemap.xml'
     | '/support'
     | '/terms'
     | '/why'
     | '/api/analytics'
     | '/api/create-order'
     | '/api/crisp-webhook'
-    | '/api/telegram-webhook'
+    | '/api/indexnow'
     | '/api/send-receipt'
+    | '/api/site-config'
+    | '/api/telegram-webhook'
     | '/blog/$slug'
     | '/checkout/$slug'
     | '/products/$slug'
     | '/blog/'
     | '/products/'
+    | '/api/emalls/products'
     | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -228,21 +288,27 @@ export interface FileRouteTypes {
     | '/$'
     | '/admin'
     | '/faq'
+    | '/feed.xml'
     | '/overview'
     | '/privacy'
+    | '/rss.xml'
+    | '/sitemap.xml'
     | '/support'
     | '/terms'
     | '/why'
     | '/api/analytics'
     | '/api/create-order'
     | '/api/crisp-webhook'
-    | '/api/telegram-webhook'
+    | '/api/indexnow'
     | '/api/send-receipt'
+    | '/api/site-config'
+    | '/api/telegram-webhook'
     | '/blog/$slug'
     | '/checkout/$slug'
     | '/products/$slug'
     | '/blog'
     | '/products'
+    | '/api/emalls/products'
     | '/api/public/telegram/webhook'
   id:
     | '__root__'
@@ -250,21 +316,27 @@ export interface FileRouteTypes {
     | '/$'
     | '/admin'
     | '/faq'
+    | '/feed.xml'
     | '/overview'
     | '/privacy'
+    | '/rss.xml'
+    | '/sitemap.xml'
     | '/support'
     | '/terms'
     | '/why'
     | '/api/analytics'
     | '/api/create-order'
     | '/api/crisp-webhook'
-    | '/api/telegram-webhook'
+    | '/api/indexnow'
     | '/api/send-receipt'
+    | '/api/site-config'
+    | '/api/telegram-webhook'
     | '/blog/$slug'
     | '/checkout/$slug'
     | '/products/$slug'
     | '/blog/'
     | '/products/'
+    | '/api/emalls/products'
     | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -273,20 +345,27 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   AdminRoute: typeof AdminRoute
   FaqRoute: typeof FaqRoute
+  FeedDotxmlRoute: typeof FeedDotxmlRoute
   OverviewRoute: typeof OverviewRoute
   PrivacyRoute: typeof PrivacyRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
   TermsRoute: typeof TermsRoute
   WhyRoute: typeof WhyRoute
   ApiAnalyticsRoute: typeof ApiAnalyticsRoute
   ApiCreateOrderRoute: typeof ApiCreateOrderRoute
   ApiCrispWebhookRoute: typeof ApiCrispWebhookRoute
+  ApiIndexnowRoute: typeof ApiIndexnowRoute
   ApiSendReceiptRoute: typeof ApiSendReceiptRoute
+  ApiSiteConfigRoute: typeof ApiSiteConfigRoute
+  ApiTelegramWebhookRoute: typeof ApiTelegramWebhookRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CheckoutSlugRoute: typeof CheckoutSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
+  ApiEmallsProductsRoute: typeof ApiEmallsProductsRoute
   ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
 
@@ -320,6 +399,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/feed.xml': {
+      id: '/feed.xml'
+      path: '/feed.xml'
+      fullPath: '/feed.xml'
+      preLoaderRoute: typeof FeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/overview': {
       id: '/overview'
       path: '/overview'
@@ -332,6 +418,20 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/support': {
@@ -376,11 +476,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCrispWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/telegram-webhook': {
-      id: '/api/telegram-webhook'
-      path: '/api/telegram-webhook'
-      fullPath: '/api/telegram-webhook'
-      preLoaderRoute: typeof ApiTelegramWebhookRouteImport
+    '/api/indexnow': {
+      id: '/api/indexnow'
+      path: '/api/indexnow'
+      fullPath: '/api/indexnow'
+      preLoaderRoute: typeof ApiIndexnowRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/send-receipt': {
@@ -388,6 +488,20 @@ declare module '@tanstack/react-router' {
       path: '/api/send-receipt'
       fullPath: '/api/send-receipt'
       preLoaderRoute: typeof ApiSendReceiptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/site-config': {
+      id: '/api/site-config'
+      path: '/api/site-config'
+      fullPath: '/api/site-config'
+      preLoaderRoute: typeof ApiSiteConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/telegram-webhook': {
+      id: '/api/telegram-webhook'
+      path: '/api/telegram-webhook'
+      fullPath: '/api/telegram-webhook'
+      preLoaderRoute: typeof ApiTelegramWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -425,6 +539,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/emalls/products': {
+      id: '/api/emalls/products'
+      path: '/api/emalls/products'
+      fullPath: '/api/emalls/products'
+      preLoaderRoute: typeof ApiEmallsProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/telegram/webhook': {
       id: '/api/public/telegram/webhook'
       path: '/api/public/telegram/webhook'
@@ -440,21 +561,27 @@ const rootRouteChildren: RootRouteChildren = {
   SplatRoute: SplatRoute,
   AdminRoute: AdminRoute,
   FaqRoute: FaqRoute,
+  FeedDotxmlRoute: FeedDotxmlRoute,
   OverviewRoute: OverviewRoute,
   PrivacyRoute: PrivacyRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,
   TermsRoute: TermsRoute,
   WhyRoute: WhyRoute,
   ApiAnalyticsRoute: ApiAnalyticsRoute,
   ApiCreateOrderRoute: ApiCreateOrderRoute,
   ApiCrispWebhookRoute: ApiCrispWebhookRoute,
-  ApiTelegramWebhookRoute: ApiTelegramWebhookRoute,
+  ApiIndexnowRoute: ApiIndexnowRoute,
   ApiSendReceiptRoute: ApiSendReceiptRoute,
+  ApiSiteConfigRoute: ApiSiteConfigRoute,
+  ApiTelegramWebhookRoute: ApiTelegramWebhookRoute,
   BlogSlugRoute: BlogSlugRoute,
   CheckoutSlugRoute: CheckoutSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
+  ApiEmallsProductsRoute: ApiEmallsProductsRoute,
   ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }
 export const routeTree = rootRouteImport

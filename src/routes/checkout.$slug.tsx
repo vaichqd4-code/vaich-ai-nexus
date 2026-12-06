@@ -73,7 +73,7 @@ export const Route = createFileRoute("/checkout/$slug")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "پرداخت کارت به کارت | VAICH" },
+          { title: "پرداخت کارت‌به‌کارت | VAICH" },
           { name: "robots", content: "noindex, nofollow" },
         ],
       };
@@ -87,7 +87,7 @@ export const Route = createFileRoute("/checkout/$slug")({
       ? `پرداخت و دریافت مستقیم ${product.name} | وایچ`
       : `پرداخت و خرید آنلاین اشتراک ${product.name} (${product.duration || "قانونی"}) | وایچ`;
     const description = isLifetime
-      ? `صفحه پرداخت آنلاین و دریافت مستقیم ${product.name} با کارت به کارت، تحویل فوری و ضمانت اصالت در وایچ.`
+      ? `صفحه پرداخت آنلاین و دریافت مستقیم ${product.name} با کارت‌به‌کارت، تحویل فوری و ضمانت اصالت در وایچ.`
       : `صفحه پرداخت مستقیم و فعال‌سازی فوری اشتراک قانونی ${product.name} با پشتیبانی ۲۴ ساعته در وایچ.`;
 
     const ogImg = product.iconUrl
@@ -139,14 +139,6 @@ function Checkout() {
     selectedVariant && selectedVariant.inStock !== false && selectedVariant.price > 0
       ? selectedVariant.price
       : product.price;
-
-  useEffect(() => {
-    trackGaEvent("begin_checkout", {
-      currency: "IRR",
-      value: Math.round((effectivePrice || 0) * 10),
-      items: [{ item_id: product.slug, item_name: product.name }],
-    });
-  }, [product.slug, product.name, effectivePrice]);
 
   const effectiveVariantLabel = selectedVariant
     ? [selectedVariant.option1, selectedVariant.option2].filter(Boolean).join(" — ")
@@ -445,7 +437,9 @@ function Checkout() {
                   <input
                     ref={nameRef}
                     id="fullName"
+                    name="fullName"
                     type="text"
+                    autoComplete="name"
                     value={customer.fullName}
                     onChange={(e) => setField("fullName")(e.target.value)}
                     className={`${fieldClass} ${nameError ? "border-red-500 focus:border-red-500" : ""}`}
@@ -461,8 +455,10 @@ function Checkout() {
                   <input
                     ref={phoneRef}
                     id="phone"
+                    name="phone"
                     type="tel"
                     inputMode="tel"
+                    autoComplete="tel"
                     value={customer.phone}
                     onChange={(e) => setField("phone")(e.target.value)}
                     className={`${fieldClass} ${phoneError ? "border-red-500 focus:border-red-500" : ""}`}
@@ -479,7 +475,9 @@ function Checkout() {
                   <input
                     ref={emailRef}
                     id="email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     value={customer.email}
                     onChange={(e) => setField("email")(e.target.value)}
                     className={`${fieldClass} ${emailError ? "border-red-500 focus:border-red-500" : ""}`}
@@ -579,24 +577,33 @@ function Checkout() {
                       );
 
                       // ۳. ثبت سفارش در بک‌اند سایت
-                      await fetch("/api/create-order", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                          customerName: customer.fullName,
-                          customerPhone: customer.phone,
-                          customerEmail: customer.email,
-                          notes: customer.note,
-                          orderMessage,
-                          product: {
-                            slug: product.slug,
-                            name: effectiveVariantLabel ? `${product.name} (${effectiveVariantLabel})` : product.name,
-                            price: effectivePrice,
-                          },
-                        }),
-                      });
-
-                      
+                      let targetTelegramUrl = "https://t.me/vaich_new_receipt_bot";
+                      try {
+                        const orderRes = await fetch("/api/create-order", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            customerName: customer.fullName,
+                            customerPhone: customer.phone,
+                            customerEmail: customer.email,
+                            notes: customer.note,
+                            orderMessage,
+                            product: {
+                              slug: product.slug,
+                              name: effectiveVariantLabel ? `${product.name} (${effectiveVariantLabel})` : product.name,
+                              price: effectivePrice,
+                            },
+                          }),
+                        });
+                        if (orderRes.ok) {
+                          const orderData = await orderRes.json();
+                          if (orderData?.telegramUrl) {
+                            targetTelegramUrl = orderData.telegramUrl;
+                          }
+                        }
+                      } catch {
+                        // fallback to base bot url
+                      }
 
                       setSubmitted(true);
                       trackGaEvent("purchase", {
@@ -607,7 +614,7 @@ function Checkout() {
 
                       // ۴. هدایت آرام کاربر به ربات جدید تلگرام پس از نمایش پیام
                       setTimeout(() => {
-                        window.location.href = "https://t.me/vaich_new_receipt_bot";
+                        window.location.href = targetTelegramUrl;
                       }, 1800);
                     } catch (err) {
                       console.error("Order redirect error:", err);

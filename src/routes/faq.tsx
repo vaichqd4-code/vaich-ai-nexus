@@ -41,7 +41,7 @@ function FaqPageComponent() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Faq />
+      <Faq titleAs="h1" />
       <SupportCta />
     </>
   );

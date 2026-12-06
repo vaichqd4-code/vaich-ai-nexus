@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { trackGaEvent } from "@/lib/ga-events";
 import {
   Headphones,
   X,
@@ -27,7 +28,7 @@ const INITIAL_WELCOME: ChatMessage = {
 const QUICK_PROMPTS = [
   "خرید استارز و تلگرام پرمیوم",
   "ساخت ربات تلگرام اختصاصی",
-  "چت جی پی تی یا کلود؟",
+  "چت‌جی‌پی‌تی یا کلود؟",
   "تفاوت پلن‌های جمینای",
   "روال ثبت سفارش و رسید",
 ];
@@ -79,6 +80,7 @@ export function AiChatDrawer() {
         setIsClosing(false);
         setIsOpen(true);
         setIsMinimized(false);
+        trackGaEvent("crisp_chat_opened", { source: "programmatic" });
         if (initialText && typeof initialText === "string") {
           setTimeout(() => {
             handleSendMessageRef.current?.(initialText);
@@ -90,6 +92,7 @@ export function AiChatDrawer() {
         setIsClosing(false);
         setIsOpen(true);
         setIsMinimized(false);
+        trackGaEvent("crisp_chat_opened", { source: "event" });
         if (e.detail?.text && typeof e.detail.text === "string") {
           setTimeout(() => {
             handleSendMessageRef.current?.(e.detail.text);
@@ -293,9 +296,11 @@ export function AiChatDrawer() {
     }
   };
 
-  if (!isOpen || !isMounted) {
+  if (!isMounted) {
     return null;
   }
+
+  const showFloatingPill = !isOpen || isMinimized;
 
   // قالب‌بندی مینیمال و تمیز متن پاسخ‌ها با لینک‌های هوشمند
   const renderMessageContent = (text: string) => {
@@ -363,10 +368,20 @@ export function AiChatDrawer() {
       dir="rtl"
       className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[99999] flex flex-col font-sans select-none"
     >
-      {isMinimized ? (
+      {showFloatingPill ? (
         <button
           type="button"
-          onClick={() => setIsMinimized(false)}
+          onClick={() => {
+            if (!isOpen) {
+              setIsClosing(false);
+              setIsOpen(true);
+              setIsMinimized(false);
+              trackGaEvent("crisp_chat_opened", { source: "floating_pill" });
+            } else {
+              setIsMinimized(false);
+            }
+          }}
+          aria-label="باز کردن پشتیبانی آنلاین VAICH"
           className="animate-vaich-pill flex items-center gap-2.5 rounded-full border border-white/20 dark:border-white/10 bg-background/90 dark:bg-[#0b0f19]/90 pl-2.5 pr-3.5 py-2 text-xs font-semibold text-foreground shadow-2xl backdrop-blur-3xl hover:border-primary/50 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer group ring-1 ring-black/5 dark:ring-white/5"
         >
           <span className="relative flex h-2.5 w-2.5">

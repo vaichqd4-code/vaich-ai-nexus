@@ -1452,10 +1452,10 @@ function PlannerDetailContent({
           <div className="space-y-1">
             <h3 className="text-base sm:text-lg font-black text-foreground flex items-center gap-2">
               <Layers className="h-5 w-5 text-cyan-400" />
-              مقایسه پلنر هوشمند گوگل شیت با دفاتر کاغذی و اپلیکیشن‌ها
+              مقایسه پلنر هوشمند گوگل‌شیت با دفاتر کاغذی و اپلیکیشن‌ها
             </h3>
             <p className="text-xs text-muted-foreground">
-              چرا گوگل شیت بهترین بستر برای مدیریت طولانی‌مدت عادات است؟
+              چرا گوگل‌شیت بهترین بستر برای مدیریت طولانی‌مدت عادات است؟
             </p>
           </div>
 

@@ -127,6 +127,7 @@ function SupportPage() {
       <Section
         className="aurora"
         title="پشتیبانی و ارتباط با کارشناسان"
+        titleAs="h1"
         subtitle="سوالی دارید؟ تیم پشتیبانی VAICH آماده پاسخگویی و ارائه خدمات سریع است."
       >
         {/* بنر تعاملی گفت‌وگوی آنلاین اختصاصی */}
@@ -179,6 +180,8 @@ function SupportPage() {
             </label>
             <input
               id="name"
+              name="name"
+              autoComplete="name"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -192,6 +195,8 @@ function SupportPage() {
             </label>
             <input
               id="contact"
+              name="contact"
+              autoComplete="tel"
               required
               dir="ltr"
               value={contact}
@@ -206,6 +211,7 @@ function SupportPage() {
             </label>
             <textarea
               id="message"
+              name="message"
               required
               rows={5}
               value={message}
@@ -256,8 +262,11 @@ function SupportPage() {
             <form onSubmit={handleComplaintSubmit} className="space-y-4 pt-2">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-foreground">نام و نام خانوادگی شاکی *</label>
+                  <label htmlFor="comp-name" className="mb-1.5 block text-xs font-semibold text-foreground">نام و نام خانوادگی شاکی *</label>
                   <input
+                    id="comp-name"
+                    name="compName"
+                    autoComplete="name"
                     required
                     value={compName}
                     onChange={(e) => setCompName(e.target.value)}
@@ -266,8 +275,11 @@ function SupportPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-foreground">شماره تماس یا ایمیل پیگیری *</label>
+                  <label htmlFor="comp-contact" className="mb-1.5 block text-xs font-semibold text-foreground">شماره تماس یا ایمیل پیگیری *</label>
                   <input
+                    id="comp-contact"
+                    name="compContact"
+                    autoComplete="tel"
                     required
                     dir="ltr"
                     value={compContact}
@@ -280,8 +292,10 @@ function SupportPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-foreground">شماره یا کد سفارش (در صورت وجود)</label>
+                  <label htmlFor="comp-order" className="mb-1.5 block text-xs font-semibold text-foreground">شماره یا کد سفارش (در صورت وجود)</label>
                   <input
+                    id="comp-order"
+                    name="compOrderNumber"
                     value={compOrderNumber}
                     onChange={(e) => setCompOrderNumber(e.target.value)}
                     className={fieldClass}
@@ -289,8 +303,10 @@ function SupportPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-foreground">موضوع شکایت *</label>
+                  <label htmlFor="comp-subject" className="mb-1.5 block text-xs font-semibold text-foreground">موضوع شکایت *</label>
                   <select
+                    id="comp-subject"
+                    name="compSubject"
                     value={compSubject}
                     onChange={(e) => setCompSubject(e.target.value)}
                     className={fieldClass}
@@ -306,14 +322,16 @@ function SupportPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-foreground">شرح کامل موضوع شکایت یا مغایرت *</label>
+                <label htmlFor="comp-text" className="mb-1.5 block text-xs font-semibold text-foreground">شرح کامل موضوع شکایت یا مغایرت *</label>
                 <textarea
+                  id="comp-text"
+                  name="compText"
                   required
                   rows={4}
                   value={compText}
                   onChange={(e) => setCompText(e.target.value)}
                   className={fieldClass}
-                  placeholder="لطفاً جزییات دقیق مورد، تاریخ و شرح مشکل را با ذکر مستندات وارد نمایید..."
+                  placeholder="لطفاً جزئیات دقیق مورد، تاریخ و شرح مشکل را با ذکر مستندات وارد نمایید..."
                 />
               </div>
 
@@ -335,7 +353,10 @@ function SupportPage() {
                 <span>پیگیری وضعیت شکایت قبلی</span>
               </h3>
               <form onSubmit={handleLookup} className="flex flex-col sm:flex-row gap-2">
+                <label htmlFor="lookup-ticket" className="sr-only">کد پیگیری شکایت</label>
                 <input
+                  id="lookup-ticket"
+                  name="lookupTicket"
                   value={lookupTicket}
                   onChange={(e) => setLookupTicket(e.target.value)}
                   placeholder="کد پیگیری شکایت (مثلاً VCH-CMP-123456)"

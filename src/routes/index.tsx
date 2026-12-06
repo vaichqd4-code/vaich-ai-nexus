@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
       {
         name: "keywords",
         content:
-          "خرید تلگرام پرمیوم, خرید استارز تلگرام, خرید کانوا پرو, خرید اکانت ChatGPT Plus قانونی, خرید اکانت Claude Pro, خرید اشتراک Gemini Pro, خرید پلنر دیجیتال, پلنر برنامه ریزی گوگل شیت, خرید هوش مصنوعی, وایچ",
+          "خرید تلگرام پرمیوم, خرید استارز تلگرام, خرید کانوا پرو, خرید اکانت ChatGPT Plus قانونی, خرید اکانت Claude Pro, خرید اشتراک Gemini Pro, خرید پلنر دیجیتال, پلنر برنامه‌ریزی گوگل‌شیت, خرید هوش مصنوعی, وایچ",
       },
       { property: "og:title", content: "VAICH | مرجع اشتراک‌های هوش مصنوعی، تلگرام پرمیوم، استارز و کانوا پرو" },
       {
@@ -252,7 +252,7 @@ const QUICK_ORDER_PRIORITY: Record<string, number> = {
 };
 
 function getQuickAccessName(p: Product): string {
-  if (p.slug === "vaich-life-planner") return "پلنر لایفاستایل";
+  if (p.slug === "vaich-life-planner") return "پلنر لایف‌استایل";
   if (p.slug === "vaich-study-planner") return "پلنر تحصیلی";
   if (p.slug === "gemini") return "جمنای دوماهه";
   if (p.slug === "gemini-plus") return "Gemini Plus";

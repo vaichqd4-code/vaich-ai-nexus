@@ -12,6 +12,7 @@ import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { initScrollDepthTracking } from "../lib/ga-events";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
@@ -129,7 +130,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "خرید آنلاین، قانونی و فوری اشتراک‌های هوش مصنوعی (ChatGPT، Gemini، Claude)، اشتراک تلگرام پرمیوم، استارز تلگرام، کانوا پرو و پلنرهای هوشمند گوگل‌شیت در فروشگاه VAICH.",
       },
-      { name: "keywords", content: "خرید تلگرام پرمیوم, خرید استارز تلگرام, خرید کانوا پرو, خرید اشتراک Canva Pro, خرید اکانت chatgpt plus, خرید اشتراک gemini pro, خرید اکانت claude pro, خرید پلنر دیجیتال, پلنر برنامه ریزی گوگل شیت, خرید هوش مصنوعی, vaich, وایچ" },
+      { name: "keywords", content: "خرید تلگرام پرمیوم, خرید استارز تلگرام, خرید کانوا پرو, خرید اشتراک Canva Pro, خرید اکانت chatgpt plus, خرید اشتراک gemini pro, خرید اکانت claude pro, خرید پلنر دیجیتال, پلنر برنامه‌ریزی گوگل‌شیت, خرید هوش مصنوعی, vaich, وایچ" },
       { name: "author", content: "VAICH" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       ...(import.meta.env.VITE_GSC_VERIFICATION
@@ -227,7 +228,7 @@ function RootShell({ children }: { children: ReactNode }) {
                   "telephone": "+989193872172",
                   "priceRange": "IRR",
                   "currenciesAccepted": "IRR",
-                  "paymentAccepted": "کارت به کارت",
+                  "paymentAccepted": "کارت‌به‌کارت",
                   "sameAs": [
                     "https://t.me/vaich_ir",
                     "https://instagram.com/vaich_ir"
@@ -327,9 +328,10 @@ function DeferredAiChat() {
 function DeferredAnalytics() {
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const stopScrollTracking = initScrollDepthTracking();
     const gaId = import.meta.env.VITE_GA4_ID as string | undefined;
     const clarityId = import.meta.env.VITE_CLARITY_ID as string | undefined;
-    if (!gaId && !clarityId) return;
+    if (!gaId && !clarityId) return () => stopScrollTracking();
 
     const loadScripts = () => {
       if (gaId && !document.getElementById("vaich-ga4-script")) {
@@ -365,10 +367,16 @@ function DeferredAnalytics() {
 
     if ("requestIdleCallback" in window) {
       const id = (window as any).requestIdleCallback(loadScripts, { timeout: 3500 });
-      return () => (window as any).cancelIdleCallback?.(id);
+      return () => {
+        stopScrollTracking();
+        (window as any).cancelIdleCallback?.(id);
+      };
     }
     const timer = setTimeout(loadScripts, 2500);
-    return () => clearTimeout(timer);
+    return () => {
+      stopScrollTracking();
+      clearTimeout(timer);
+    };
   }, []);
 
   return null;

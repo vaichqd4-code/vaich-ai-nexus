@@ -28,7 +28,7 @@ export const faqItems = [
   },
 ];
 
-export function Faq({ withSection = true }: { withSection?: boolean }) {
+export function Faq({ withSection = true, titleAs = "h2" }: { withSection?: boolean; titleAs?: "h1" | "h2" }) {
   const list = (
     <div className="space-y-3">
       {faqItems.map((item) => (
@@ -61,6 +61,7 @@ export function Faq({ withSection = true }: { withSection?: boolean }) {
     <Section
       id="faq"
       title="سوالات متداول"
+      titleAs={titleAs}
       subtitle="پاسخ به پرتکرارترین پرسش‌های خریداران درباره فعال‌سازی، ضمانت و پشتیبانی وایچ."
     >
       {list}

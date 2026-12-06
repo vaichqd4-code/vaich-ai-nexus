@@ -175,7 +175,7 @@ const INTERNAL_LINK_RULES: Array<{ keyword: string; to: string }> = [
   { keyword: "کانوا پرو", to: "/products/canva-pro" },
   { keyword: "Canva Pro", to: "/products/canva-pro" },
   { keyword: "پلنر تحصیلی", to: "/products/vaich-study-planner" },
-  { keyword: "پلنر گوگل شیت", to: "/products/vaich-life-planner" },
+  { keyword: "پلنر گوگل‌شیت", to: "/products/vaich-life-planner" },
 ];
 
 function renderWithInternalLinks(text: string, linkedSet: Set<string>) {
@@ -478,7 +478,7 @@ function BlogPostPage() {
                       <div className="relative w-full sm:w-32 aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-border/60 bg-secondary/40">
                         <img
                           src="/images/lifestyle-planner-thumb.webp"
-                          alt="پلنر لایفاستایل سه‌بعدی وایچ"
+                          alt="پلنر لایف‌استایل سه‌بعدی وایچ"
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                         />
@@ -488,7 +488,7 @@ function BlogPostPage() {
                           پیشنهاد مکمل برای نظم جامع زندگی
                         </span>
                         <h4 className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-purple-500 transition-colors">
-                          پلنر لایفاستایل سه‌بعدی وایچ (مدیریت عادت، مالی و اهداف)
+                          پلنر لایف‌استایل سه‌بعدی وایچ (مدیریت عادت، مالی و اهداف)
                         </h4>
                         <p className="text-xs text-muted-foreground leading-6 line-clamp-2">
                           اگر در کنار برنامه‌ریزی مطالعاتی می‌خواهید امور مالی، روتین‌های روزانه و اهداف زندگی خود را هم در قالب سه‌بعدی و دو‌بعدی مدیریت کنید، این نسخه مکمل ایده‌آل شماست.
@@ -496,7 +496,7 @@ function BlogPostPage() {
                       </div>
                       <div className="shrink-0">
                         <span className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-purple-500/35 bg-purple-500/10 px-4 py-2 text-xs font-bold text-purple-600 dark:text-purple-400 group-hover:bg-purple-600 group-hover:text-white transition-colors">
-                          <span>مشاهده پلنر لایفاستایل</span>
+                          <span>مشاهده پلنر لایف‌استایل</span>
                           <ArrowLeft className="h-3.5 w-3.5" />
                         </span>
                       </div>

@@ -185,9 +185,14 @@ function BlogArchivePage() {
 
           {/* Search Bar */}
           <form onSubmit={handleSearchSubmit} className="relative z-10 mt-6 max-w-xl">
+            <label htmlFor="blog-search" className="sr-only">
+              جستجو در مقالات
+            </label>
             <div className="relative flex items-center">
               <input
-                type="text"
+                id="blog-search"
+                name="q"
+                type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="جستجو در عنوان یا متن مقالات..."

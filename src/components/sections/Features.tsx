@@ -24,11 +24,12 @@ const features = [
   },
 ];
 
-export function Features() {
+export function Features({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
   return (
     <Section
       id="why"
       title="چرا VAICH؟"
+      titleAs={titleAs}
       subtitle="ارزش‌هایی که خرید خدمات دیجیتال و اشتراک‌های آنلاین را در وایچ متمایز و مطمئن می‌کند."
     >
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">

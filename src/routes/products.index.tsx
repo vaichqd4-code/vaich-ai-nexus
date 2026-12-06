@@ -35,7 +35,7 @@ export const Route = createFileRoute("/products/")({
       {
         name: "keywords",
         content:
-          "خرید استارز تلگرام, خرید تلگرام پرمیوم, خرید کانوا پرو, خرید ChatGPT Plus, خرید Claude Pro, خرید Gemini Pro, پلنر دیجیتال گوگل شیت, فروشگاه وایچ",
+          "خرید استارز تلگرام, خرید تلگرام پرمیوم, خرید کانوا پرو, خرید ChatGPT Plus, خرید Claude Pro, خرید Gemini Pro, پلنر دیجیتال گوگل‌شیت, فروشگاه وایچ",
       },
       { property: "og:title", content: "محصولات و اشتراک‌های رسمی | VAICH" },
       {
@@ -140,6 +140,7 @@ function ProductsPage() {
       <Section
         className="aurora"
         title="محصولات و اشتراک‌های وایچ"
+        titleAs="h1"
         subtitle="سرویس مورد نظر خود را انتخاب کنید، تفاوت پلن‌ها را بررسی کنید و با تحویل فوری سفارش دهید."
       >
         {/* Search & Category Filter Pills */}

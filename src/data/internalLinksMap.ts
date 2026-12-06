@@ -16,7 +16,7 @@ export const INTERNAL_LINKS_MAP: InternalLinkTarget[] = [
     anchorText: "خرید اکانت ChatGPT Plus قانونی و اختصاصی",
     badge: "پرفروش",
     description: "دسترسی کامل به مدل‌های جدید OpenAI، تولید تصویر و کدنویسی بدون محدودیت",
-    keywords: ["chatgpt", "چت جی پی تی", "هوش مصنوعی", "کدنویسی", "ai"],
+    keywords: ["chatgpt", "چت‌جی‌پی‌تی", "هوش مصنوعی", "کدنویسی", "ai"],
   },
   {
     href: "/products/gemini",
@@ -62,13 +62,13 @@ export const INTERNAL_LINKS_MAP: InternalLinkTarget[] = [
     href: "/products/vaich-life-planner",
     anchorText: "خرید پلنر دیجیتال زندگی وایچ (Life Planner)",
     description: "مدیریت زمان، ردیاب عادت و برنامه‌ریزی علمی روزانه و ماهانه",
-    keywords: ["پلنر", "برنامه ریزی", "بهره وری", "عادت", "planner"],
+    keywords: ["پلنر", "برنامه‌ریزی", "بهره وری", "عادت", "planner"],
   },
   {
     href: "/products/vaich-study-planner",
     anchorText: "خرید پلنر تحصیلی و کنکور وایچ (Study Planner)",
     description: "برنامه‌ریزی درسی، مرور زمان‌بندی‌شده و ثبت ساعات مطالعه",
-    keywords: ["مطالعه", "کنکور", "پلنر", "برنامه ریزی", "study"],
+    keywords: ["مطالعه", "کنکور", "پلنر", "برنامه‌ریزی", "study"],
   },
   {
     href: "/products/netflix",
@@ -92,7 +92,7 @@ export const INTERNAL_LINKS_MAP: InternalLinkTarget[] = [
     href: "/blog/scientific-planning-digital-planner-life-study-2026",
     anchorText: "راهنمای برنامه‌ریزی علمی و افزایش تمرکز با پلنر دیجیتال",
     description: "چطور با پلنر دیجیتال اهمال‌کاری را کنار بگذاریم و به اهداف برسیم",
-    keywords: ["پلنر", "برنامه ریزی", "مطالعه", "بهره وری"],
+    keywords: ["پلنر", "برنامه‌ریزی", "مطالعه", "بهره وری"],
   },
 ];
 

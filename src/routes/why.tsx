@@ -22,7 +22,7 @@ export const Route = createFileRoute("/why")({
   }),
   component: () => (
     <>
-      <Features />
+      <Features titleAs="h1" />
       <Trust />
       <HowItWorks />
       <SupportCta />
