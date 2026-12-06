@@ -1,4 +1,3 @@
-import { createServerFn } from "@tanstack/react-start";
 import {
   DEFAULT_PRODUCTS,
   DEFAULT_CATEGORY_ROWS,
@@ -8,20 +7,36 @@ import {
   type SiteConfig,
 } from "@/lib/products";
 
-export const getLiveSiteConfigFn = createServerFn({ method: "GET" }).handler(async (): Promise<SiteConfig> => {
-  try {
-    const fs = await import("node:fs");
-    const path = await import("node:path");
-    const filePath = path.resolve(process.cwd(), "public", "site-config.json");
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, "utf-8");
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
-        return parsed as SiteConfig;
+export async function getLiveSiteConfigFn(): Promise<SiteConfig> {
+  if (typeof window === "undefined") {
+    try {
+      const fsName = "node:" + "fs";
+      const pathName = "node:" + "path";
+      const fs = await import(/* @vite-ignore */ fsName);
+      const path = await import(/* @vite-ignore */ pathName);
+      const filePath = path.resolve(process.cwd(), "public", "site-config.json");
+      if (fs.existsSync(filePath)) {
+        const raw = fs.readFileSync(filePath, "utf-8");
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
+          return parsed as SiteConfig;
+        }
       }
+    } catch (err) {
+      console.warn("[getLiveSiteConfigFn SSR error]:", err);
     }
-  } catch (err) {
-    console.warn("[getLiveSiteConfigFn error]:", err);
+  } else {
+    try {
+      const res = await fetch(`/api/site-config?v=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const parsed = await res.json();
+        if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
+          return parsed as SiteConfig;
+        }
+      }
+    } catch {
+      // fallback below
+    }
   }
 
   return {
@@ -32,4 +47,4 @@ export const getLiveSiteConfigFn = createServerFn({ method: "GET" }).handler(asy
     instagramUrl: DEFAULT_INSTAGRAM_URL,
     inArticleBanner: DEFAULT_IN_ARTICLE_BANNER,
   };
-});
+}
