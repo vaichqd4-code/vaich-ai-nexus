@@ -13,6 +13,39 @@ import {
 } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
+function getMaxDurationBadge(product: Product, isLifetime: boolean): string | undefined {
+  if (isLifetime) return "دائمی";
+  const activeVars = (product.variants || []).filter((v) => v.inStock !== false);
+  if (activeVars.length > 0) {
+    const labels = activeVars.map((v) => (v.option2 || "").trim()).filter(Boolean);
+    if (labels.length > 0) {
+      const parseDurationScore = (lbl: string): number => {
+        const normalized = lbl.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/,/g, "");
+        const numMatch = normalized.match(/\d+/);
+        const num = numMatch ? parseInt(numMatch[0], 10) : 0;
+        if (lbl.includes("سال")) return num * 365;
+        if (lbl.includes("ماه")) return num * 30;
+        return num;
+      };
+      let best = labels[0]!;
+      let bestScore = parseDurationScore(best);
+      for (const lbl of labels) {
+        const s = parseDurationScore(lbl);
+        if (s > bestScore) {
+          bestScore = s;
+          best = lbl;
+        }
+      }
+      const uniqueCount = new Set(labels).size;
+      if (uniqueCount > 1 && !best.startsWith("تا ")) {
+        return `تا ${best}`;
+      }
+      return best;
+    }
+  }
+  return product.duration || undefined;
+}
+
 function getProductCardSubtitle(p: Product, isLifetime: boolean): string {
   if (p.slug === "vaich-study-planner") {
     return "باغچه رشد مطالعه، بودجه‌بندی دروس و تحلیل آزمون • دسترسی دائمی";
@@ -97,6 +130,8 @@ export function ProductCard({
   const logoUrl = getProductLogo(product.slug, product.iconUrl);
   const initial = product.slug ? product.slug.charAt(0).toUpperCase() : "AI";
   const isLifetime = isProductLifetime(product);
+  const isPlanner = product.slug.includes("planner") || product.imageFit === "cover";
+  const maxDurationBadge = getMaxDurationBadge(product, isLifetime);
   const pricing = getProductPricingSummary(product);
   const isOutOfStock = pricing.isOutOfStock;
   const hasVariants = Array.isArray(product.variants) && product.variants.length > 0;
@@ -165,11 +200,13 @@ export function ProductCard({
         aria-label={`مشاهده و خرید ${product.name}`}
         className="group/link flex flex-col gap-2.5 focus:outline-none"
       >
-        {/* Top Image Banner */}
+        {/* Top Image Frame: Rectangular 16:10 for Planners, bodocp.com Square Frame for Standard Products */}
         <div
           className={cn(
-            "relative w-full h-24 sm:h-32 rounded-xl overflow-hidden bg-linear-to-b from-secondary/80 via-secondary/40 to-background/60 dark:from-[#161f35] dark:via-[#0f172a] dark:to-[#090d18] flex items-center justify-center border border-border/60 dark:border-white/10 group-hover:border-primary/40 transition-colors",
-            product.imageFit === "cover" ? "p-0" : "p-2 sm:p-2.5"
+            "relative mx-auto overflow-hidden rounded-2xl bg-linear-to-b from-secondary/80 via-secondary/40 to-background/60 dark:from-[#161f35] dark:via-[#0f172a] dark:to-[#090d18] flex items-center justify-center border border-border/70 dark:border-white/10 group-hover:border-primary/40 transition-colors",
+            isPlanner
+              ? "w-full aspect-[16/10] p-0"
+              : "w-full aspect-square p-3 sm:p-4"
           )}
         >
           <div
@@ -177,7 +214,7 @@ export function ProductCard({
             className="pointer-events-none absolute inset-0 bg-primary/10 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100"
           />
 
-          {product.imageFit === "cover" ? (
+          {isPlanner ? (
             logoUrl ? (
               <img
                 src={logoUrl}
@@ -195,40 +232,21 @@ export function ProductCard({
               </span>
             )
           ) : (
-            /* Standard Product Logo Tile: Unified 3D Rounded Square Squircle Frame (identical to Gemini, Claude & ChatGPT) */
+            /* Full-Frame Square Product Logo Container (bodocp.com proportions) */
             <div
-              className="relative flex items-center justify-center p-1.5 sm:p-2 rounded-2xl sm:rounded-3xl bg-secondary/80 border border-border/90 shadow-md group-hover:border-primary/50 group-hover:shadow-primary/10 group-hover:scale-105 transition-all duration-300 h-[82%] sm:h-[86%] aspect-square overflow-hidden"
-              style={{
-                WebkitMaskImage: "-webkit-radial-gradient(white, black)",
-                maskImage: "radial-gradient(white, black)",
-                transform: "translateZ(0)",
-              }}
+              className="relative flex h-full w-full items-center justify-center rounded-xl sm:rounded-2xl bg-background/75 dark:bg-[#0b1120]/90 border border-border/60 dark:border-white/10 p-2.5 sm:p-3.5 shadow-sm group-hover:scale-[1.03] transition-transform duration-300 overflow-hidden"
             >
               {logoUrl ? (
-                <div
-                  className="w-full h-full rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center"
-                  style={{
-                    WebkitMaskImage: "-webkit-radial-gradient(white, black)",
-                    maskImage: "radial-gradient(white, black)",
-                    transform: "translateZ(0)",
-                  }}
-                >
-                  <img
-                    src={logoUrl}
-                    alt={product.name}
-                    width={128}
-                    height={128}
-                    decoding="async"
-                    className="h-full w-full object-contain object-center rounded-xl sm:rounded-2xl drop-shadow-sm"
-                    style={{
-                      WebkitMaskImage: "-webkit-radial-gradient(white, black)",
-                      maskImage: "radial-gradient(white, black)",
-                      transform: "translateZ(0)",
-                    }}
-                    loading={eager ? "eager" : "lazy"}
-                    fetchPriority={eager ? "high" : "auto"}
-                  />
-                </div>
+                <img
+                  src={logoUrl}
+                  alt={product.name}
+                  width={180}
+                  height={180}
+                  decoding="async"
+                  className="h-full w-full object-contain object-center rounded-xl drop-shadow-sm"
+                  loading={eager ? "eager" : "lazy"}
+                  fetchPriority={eager ? "high" : "auto"}
+                />
               ) : (
                 <span className="text-xl sm:text-2xl font-black text-primary">
                   {initial}
@@ -298,17 +316,11 @@ export function ProductCard({
         </div>
       </Link>
 
-      {/* Pricing Block: bodocp-style Plan Count + Starting Price Pill */}
+      {/* Pricing Block: شروع از [کمترین قیمت] + Highest Duration Pill */}
       <div className="rounded-xl border border-border/70 dark:border-white/10 bg-secondary/50 dark:bg-white/[0.03] p-2 sm:p-2.5 mt-auto flex flex-col justify-between gap-1">
         <div className="flex items-center justify-between gap-1 flex-wrap">
           <span className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground">
-            {hasVariants && pricing.activeVariantsCount > 1
-              ? `${toPersianDigits(pricing.activeVariantsCount)} پلن • شروع از`
-              : isLifetime
-                ? "دسترسی دائمی"
-                : product.duration
-                  ? `${product.duration} •`
-                  : "تحویل آنی"}
+            {pricing.isRange || (hasVariants && pricing.activeVariantsCount > 1) ? "شروع از:" : "قیمت:"}
           </span>
           <div className="flex items-center gap-1">
             {!isOutOfStock && !pricing.isRange && pricing.singleOriginalPrice ? (
@@ -322,9 +334,10 @@ export function ProductCard({
               >
                 <span dir="ltr">-{toPersianDigits(pricing.maxDiscountPercent)}%</span>
               </span>
-            ) : !isOutOfStock ? (
-              <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
-                تحویل آنی
+            ) : null}
+            {maxDurationBadge && !isOutOfStock ? (
+              <span className="rounded-full bg-primary/12 border border-primary/25 px-2 py-0.5 text-[9.5px] sm:text-[10.5px] text-primary font-bold truncate max-w-[92px]">
+                {maxDurationBadge}
               </span>
             ) : null}
           </div>

@@ -206,7 +206,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   {
     "slug": "chatgpt-plus",
     "name": "ChatGPT Plus",
-    "price": 6400000,
+    "price": 4350000,
     "discountPercent": 0,
     "duration": "۱ ماهه",
     "description": "اشتراک قانونی و اختصاصی ChatGPT Plus شرکت OpenAI (پلن رسمی ۲۰ دلاری)؛ مجهز به مدل‌های پرچمدار و جدید GPT-6.1 Sol و GPT-6 Sol، مدل سریع GPT-6 Luna، دسترسی تخصصی GPT-6 Astra در محیط‌های Codex و ChatGPT Work، بوم تعاملی Canvas، فضای کاری Prism، پژوهش عمیق Deep Research و حالت صوتی زنده Advanced Voice Mode.",
@@ -221,21 +221,21 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "variants": [
       {
         "id": "gpt-ded-1m",
-        "option1": "اختصاصی",
+        "option1": "اکانت اختصاصی روی ایمیل شخصی",
         "option2": "۱ ماهه",
-        "price": 6400000,
+        "price": 8200000,
         "discountPercent": 0,
         "inStock": true,
         "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی ایمیل شخصی شما (نسخه ۲۰ دلاری رسمی OpenAI) با حفظ کامل حریم خصوصی گفتگوها و پروژه‌ها."
       },
       {
-        "id": "gpt-fam-1m",
-        "option1": "فمیلی",
+        "id": "gpt-ready-1m",
+        "option1": "اکانت اختصاصی روی ایمیل آماده (تحویل فوری • تک‌کاربره)",
         "option2": "۱ ماهه",
-        "price": 0,
+        "price": 4350000,
         "discountPercent": 0,
-        "inStock": false,
-        "shortNote": "نسخه فمیلی چت‌جی‌پی‌تی در حال حاضر ناموجود است. لطفاً گزینه «اختصاصی» را انتخاب نمایید."
+        "inStock": true,
+        "shortNote": "اکانت اختصاصی، خصوصی و تک‌کاربره از پیش فعال‌شده روی ایمیل آماده (تحویل فوری) با دسترسی کامل به تمام امکانات ChatGPT Plus، حفظ کامل حریم خصوصی و امکان تغییر رمز عبور."
       }
     ],
     "features": [
@@ -2134,7 +2134,7 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
     badgeText: "نسخه جدید ۱۴۰۵ • دسترسی همیشگی بدون اشتراک",
     priceText: "فقط ۲۹۹,۰۰۰ تومان",
     ctaLabel: "مشاهده و خرید پلنر",
-    imageUrl: "/promo-banner.webp",
+    imageUrl: "/images/banners/life-planner-hero-3d.webp",
     linkUrl: "/products/vaich-life-planner",
     active: true,
   },
@@ -2174,7 +2174,7 @@ export function saveStoredHeroSlides(slides: HeroSlide[]): void {
 }
 
 export const DEFAULT_PROMO_BANNER: PromoBannerConfig = {
-  imageUrl: "/promo-banner.webp",
+  imageUrl: "/images/banners/life-planner-hero-3d.webp",
   altText: "خرید پلنر برنامه‌ریزی هوشمند و ردیاب عادات روزانه VAICH",
   linkUrl: "/products/vaich-life-planner",
 };
@@ -2568,23 +2568,40 @@ export async function commitConfigToCloud(config: SiteConfig): Promise<{ success
   const jsonStr = JSON.stringify(config, null, 2);
   const contentB64 = encodeUtf8Base64(jsonStr);
 
-  const maxAttempts = 5;
-  let lastError = "";
+  // 1. Atomic primary write to live server disk (/api/site-config) — guaranteed 1-click persistence
+  let localSaved = false;
+  let localError = "";
+  try {
+    const localRes = await fetch("/api/site-config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: jsonStr,
+    });
+    if (localRes.ok) {
+      localSaved = true;
+    } else {
+      const errJson = await localRes.json().catch(() => null);
+      localError = errJson?.error || `HTTP ${localRes.status}`;
+    }
+  } catch (err: any) {
+    localError = err?.message || "خطا در ارتباط با سرور";
+  }
+
+  // 2. Sync to GitHub repository (for git persistence across container rebuilds)
+  let githubSaved = false;
+  let githubError = "";
+  const maxAttempts = 3;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      // On retry after conflict or error, always force fresh SHA from HEAD ref
-      const forceFresh = attempt > 1;
-      let sha = await fetchLatestConfigSha(forceFresh);
-
-      // Guard: Never send PUT if SHA is missing, because GitHub rejects with 422 ("sha wasn't supplied")
+      const sha = await fetchLatestConfigSha(true);
       if (!sha) {
-        console.warn(`Attempt ${attempt}: SHA could not be fetched from GitHub API, retrying...`);
         if (attempt < maxAttempts) {
-          await new Promise((resolve) => setTimeout(resolve, 500));
+          await new Promise((resolve) => setTimeout(resolve, 350));
           continue;
         }
-        return { success: false, error: "امکان دریافت شناسه فایل از سرور وجود ندارد. لطفاً ارتباط اینترنت خود را بررسی کنید." };
+        githubError = "عدم دریافت SHA از گیت‌هاب";
+        break;
       }
 
       const putRes = await fetch(
@@ -2610,61 +2627,49 @@ export async function commitConfigToCloud(config: SiteConfig): Promise<{ success
         if (putData?.content?.sha) {
           latestKnownSha = putData.content.sha;
         }
-        try {
-          fetch("/api/site-config", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: jsonStr,
-          }).catch(() => {});
-          const changedUrls = [
-            "https://vaich.ir",
-            "https://vaich.ir/products",
-            "https://vaich.ir/blog",
-            ...(config.products || []).slice(0, 15).map((p) => `https://vaich.ir/products/${p.slug}`),
-            ...(config.blogPosts || []).slice(0, 15).map((b: any) => `https://vaich.ir/blog/${b.slug}`),
-          ];
-          fetch("/api/indexnow", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ urls: changedUrls }),
-          }).catch(() => {});
-        } catch {}
-        return { success: true };
+        githubSaved = true;
+        break;
       }
 
       const errBody = await putRes.text();
       console.warn(`Commit attempt ${attempt} failed (${putRes.status}):`, errBody);
-
-      // Invalidate cached SHA since GitHub rejected it
+      githubError = `خطا در ذخیره ابری (${putRes.status})`;
       latestKnownSha = null;
 
-      // If HTTP 409 (Conflict) or HTTP 422 (SHA mismatch / unprocessable), pause with progressive backoff and retry
-      if ((putRes.status === 409 || putRes.status === 422) && attempt < maxAttempts) {
-        const backoffMs = attempt * 700; // 700ms, 1400ms, 2100ms, 2800ms
-        await new Promise((resolve) => setTimeout(resolve, backoffMs));
+      if ((putRes.status === 409 || putRes.status === 422 || putRes.status >= 500) && attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 500));
         continue;
       }
-
-      // If HTTP 403 (secondary rate limit) or 500+ retry once or twice
-      if ((putRes.status === 403 || putRes.status >= 500) && attempt < maxAttempts) {
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-        continue;
-      }
-
-      lastError = `خطا در ذخیره ابری (${putRes.status})`;
-      return { success: false, error: lastError };
+      break;
     } catch (err: any) {
-      console.error(`Commit attempt ${attempt} exception:`, err);
       latestKnownSha = null;
-      lastError = err?.message || "خطای اتصال به سرور";
+      githubError = err?.message || "خطای اتصال به سرور";
       if (attempt < maxAttempts) {
-        await new Promise((resolve) => setTimeout(resolve, attempt * 600));
+        await new Promise((resolve) => setTimeout(resolve, attempt * 400));
         continue;
       }
     }
   }
 
-  return { success: false, error: lastError || "خطا در برقراری ارتباط با سرور ابری" };
+  if (localSaved || githubSaved) {
+    try {
+      const changedUrls = [
+        "https://vaich.ir",
+        "https://vaich.ir/products",
+        "https://vaich.ir/blog",
+        ...(config.products || []).slice(0, 15).map((p) => `https://vaich.ir/products/${p.slug}`),
+        ...(config.blogPosts || []).slice(0, 15).map((b: any) => `https://vaich.ir/blog/${b.slug}`),
+      ];
+      fetch("/api/indexnow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ urls: changedUrls }),
+      }).catch(() => {});
+    } catch {}
+    return { success: true };
+  }
+
+  return { success: false, error: localError || githubError || "خطا در برقراری ارتباط با سرور" };
 }
 
 const SITE_CONFIG_SYNC_COOLDOWN_MS = 60_000;
@@ -2842,7 +2847,26 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
   const [lastCloudSync, setLastCloudSync] = useState<string | null>(initialConfig?.updatedAt || null);
 
   useEffect(() => {
-    if (!initialConfig?.products) {
+    if (initialConfig?.products && initialConfig.products.length > 0) {
+      try {
+        localStorage.setItem("vaich_custom_products", JSON.stringify(initialConfig.products));
+        if (initialConfig.categoryRows) {
+          localStorage.setItem("vaich_category_rows", JSON.stringify(initialConfig.categoryRows));
+        }
+        if (initialConfig.layout) {
+          localStorage.setItem("vaich_layout_config", initialConfig.layout);
+        }
+        if (initialConfig.promoBanner) {
+          localStorage.setItem("vaich_promo_banner", JSON.stringify(initialConfig.promoBanner));
+        }
+        if (Array.isArray(initialConfig.heroSlides) && initialConfig.heroSlides.length > 0) {
+          localStorage.setItem("vaich_hero_slides", JSON.stringify(initialConfig.heroSlides));
+        }
+        if (initialConfig.updatedAt) {
+          localStorage.setItem("vaich_config_updated_at", initialConfig.updatedAt);
+        }
+      } catch {}
+    } else {
       try {
         const storedItems = getStoredProducts();
         if (storedItems && storedItems.length > 0) setItems(storedItems);

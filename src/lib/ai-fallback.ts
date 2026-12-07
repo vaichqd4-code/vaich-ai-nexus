@@ -26,7 +26,7 @@ export function buildSmartLocalFallbackReply(userText: string, products: any[]):
             .join("\n")
         : `قیمت: ${formatToman(p.price)}`;
 
-    return `📦 **${p.name}**\nوضعیت: ${status}\n${priceText || `قیمت: ${formatToman(p.price)}`}\n\n🔗 مشاهده جزئیات و ثبت سفارش آنلاین:\nhttps://vaich.ir/products/${p.slug}\n\n💬 پشتیبانی مستقیم: @youneshayati | 📞 09193872172`;
+    return `📦 **${p.name}**\nوضعیت: ${status}\n${priceText || `قیمت: ${formatToman(p.price)}`}\n\n🔗 مشاهده جزئیات و ثبت سفارش آنلاین:\nhttps://vaich.ir/products/${p.slug}\n\n💬 پشتیبانی انسانی وایچ:\n• واتساپ: https://wa.me/989193872172\n• تلگرام: https://t.me/youneshayati (@youneshayati)\n• تماس مستقیم: 09193872172`;
   };
 
   if (q.includes("chatgpt") || q.includes("چت جی") || q.includes("جي پي") || q.includes("اوپن")) {
@@ -83,8 +83,8 @@ export function buildSmartLocalFallbackReply(userText: string, products: any[]):
       .slice(0, 6)
       .map((p) => `• ${p.name}: ${formatToman(p.price)} (https://vaich.ir/products/${p.slug})`)
       .join("\n");
-    return `سلام! وقتتون بخیر 🌟 به پشتیبانی فروشگاه **وایچ (VAICH.ir)** خوش آمدید.\n\nبرخی از سرویس‌های فعال و آماده تحویل فوری:\n${topList}\n\nبرای ثبت سفارش کافیست وارد صفحه محصول شوید و روی «ادامه جهت پرداخت و فعال‌سازی» کلیک کنید.\n💬 پشتیبانی مستقیم: @youneshayati | 📞 09193872172 (ساعت ۱۴ تا ۲۲)`;
+    return `سلام! وقتتون بخیر 🌟 به پشتیبانی فروشگاه **وایچ (VAICH.ir)** خوش آمدید.\n\nبرخی از سرویس‌های فعال و آماده تحویل فوری:\n${topList}\n\nبرای ثبت سفارش کافیست وارد صفحه محصول شوید و روی «ادامه جهت پرداخت و فعال‌سازی» کلیک کنید.\n💬 پشتیبانی انسانی وایچ:\n• واتساپ: https://wa.me/989193872172\n• تلگرام: https://t.me/youneshayati (@youneshayati)\n• تماس مستقیم: 09193872172`;
   }
 
-  return `سلام! برای بررسی دقیق‌تر درخواست شما و راهنمایی فوری، می‌توانید از صفحه محصولات در https://vaich.ir/products دیدن کنید یا مستقیماً با پشتیبانی انسانی در تلگرام به آیدی @youneshayati و شماره 09193872172 (همه‌روزه ۱۴ تا ۲۲) در ارتباط باشید. 🌟`;
+  return `سلام! برای بررسی دقیق‌تر درخواست شما و راهنمایی فوری، می‌توانید از صفحه محصولات در https://vaich.ir/products دیدن کنید یا با **پشتیبانی انسانی وایچ** در ارتباط باشید:\n• واتساپ: https://wa.me/989193872172\n• تلگرام: https://t.me/youneshayati (@youneshayati)\n• تماس مستقیم: 09193872172 🌟`;
 }

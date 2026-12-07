@@ -113,12 +113,18 @@ export const Route = createFileRoute("/products/$slug")({
         "خرید اشتراک قانونی کانوا پرو (Canva Pro) ۱ تا ۶ ماهه با دعوت تیمی رسمی روی ایمیل شخصی شما، دسترسی کامل به Magic Studio، حذف پس‌زمینه، کیت برند و فونت فارسی در فروشگاه وایچ.";
       keywords =
         "خرید کانوا پرو, خرید اشتراک Canva Pro, اکانت کانوا پرو قانونی, قیمت کانوا پرو, کانوا پرو روی ایمیل شخصی, کانوا پرو فمیلی, ابزار هوش مصنوعی کانوا, وایچ";
-    } else if (product.slug === "vaich-study-planner") {
-      title = "خرید پلنر تحصیلی وایچ | باغچه رشد مطالعه و برنامه‌ریزی هوشمند | VAICH";
+    } else if (product.slug === "vaich-life-planner") {
+      title = "خرید پلنر دیجیتال فارسی وایچ (Life Planner) | پلنر مدیریت زندگی گوگل‌شیت | VAICH";
       description =
-        "خرید پلنر تحصیلی وایچ (نسخه جامع و همه‌کاره مبتنی بر گوگل‌شیت)؛ مجهز به باغچه رشد مطالعه، جدول ۲۰ عادت ۳۱ روزه، بودجه‌بندی دروس، کارنامه تحلیل آزمون و فایل صوتی راهنما با دسترسی دائمی.";
+        "خرید پلنر دیجیتال فارسی وایچ (Life Planner) مبتنی بر گوگل‌شیت؛ برنامه‌ریزی روزانه، ردیاب عادت‌ها، پلنر مالی و هدف‌گذاری با دسترسی دائمی، نسخه‌های دوبعدی و سه‌بعدی بدون اشتراک ماهانه.";
       keywords =
-        "پلنر تحصیلی وایچ, خرید پلنر تحصیلی دیجیتال, پلنر مطالعاتی گوگل‌شیت, باغچه رشد مطالعه, پلنر کنکور و دانشگاه, جدول برنامه‌ریزی مطالعه, وایچ";
+        "خرید پلنر دیجیتال فارسی, پلنر مدیریت زندگی گوگل‌شیت, برنامه‌ریزی روزانه و ردیابی عادت‌ها, پلنر مالی و هدف‌گذاری, پلنر لایف‌استایل وایچ, وایچ";
+    } else if (product.slug === "vaich-study-planner") {
+      title = "خرید پلنر تحصیلی وایچ | باغچه رشد مطالعه و برنامه‌ریزی هوشمند گوگل‌شیت | VAICH";
+      description =
+        "خرید پلنر دیجیتال تحصیلی وایچ (نسخه جامع و همه‌کاره مبتنی بر گوگل‌شیت)؛ مجهز به باغچه رشد مطالعه، جدول ۲۰ عادت ۳۱ روزه، بودجه‌بندی دروس، کارنامه تحلیل آزمون و فایل صوتی راهنما با دسترسی دائمی.";
+      keywords =
+        "خرید پلنر دیجیتال فارسی, پلنر تحصیلی وایچ, پلنر مطالعاتی گوگل‌شیت, باغچه رشد مطالعه, پلنر کنکور و دانشگاه, جدول برنامه‌ریزی مطالعه, وایچ";
     } else if (isLifetime) {
       title = isPlanner
         ? `خرید ${product.name} | پلنر برنامه‌ریزی هوشمند گوگل‌شیت | VAICH`
@@ -879,13 +885,20 @@ function ProductDetail() {
                           className="w-full appearance-none rounded-2xl border border-border bg-background/90 pr-4 pl-10 py-3 text-xs sm:text-sm font-bold text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer"
                         >
                           {option1List.map((opt1) => {
-                            const hasAnyStock = variants.some(
-                              (v) => v.option1 === opt1 && v.inStock !== false
-                            );
+                            const matching = variants.filter((v) => v.option1 === opt1);
+                            const activeMatch =
+                              matching.find((v) => v.option2 === selectedOption2 && v.inStock !== false) ||
+                              matching.find((v) => v.inStock !== false) ||
+                              matching[0];
+                            const hasAnyStock = matching.some((v) => v.inStock !== false);
                             return (
                               <option key={opt1} value={opt1}>
                                 {opt1}
-                                {!hasAnyStock ? " (ناموجود)" : ""}
+                                {!hasAnyStock
+                                  ? " (ناموجود)"
+                                  : !showOption2Dropdown && activeMatch && activeMatch.price > 0
+                                    ? ` — ${formatPrice(activeMatch.price)}`
+                                    : ""}
                               </option>
                             );
                           })}

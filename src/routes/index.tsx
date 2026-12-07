@@ -145,57 +145,53 @@ function HeroSlider({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="vaich-light-sweep relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#050814] text-white shadow-2xl min-h-[205px] sm:min-h-[285px] lg:min-h-[325px] flex flex-col justify-between">
-        {/* Full-Bleed 3D Background Artwork (Left-aligned so multi-device planner / 3D pedestals shine) */}
+      <div className="vaich-light-sweep relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#070b1a] text-white shadow-2xl min-h-[148px] sm:min-h-[255px] lg:min-h-[295px] flex flex-col justify-between">
+        {/* Full-Bleed 3D Background Artwork (Left-aligned, NO dark side overlay needed) */}
         <img
-          src={activeSlide.imageUrl || "/promo-banner.webp"}
+          src={activeSlide.imageUrl || "/images/banners/life-planner-hero-3d.webp"}
           alt={activeSlide.title}
           width={1600}
-          height={680}
+          height={620}
           loading="eager"
           fetchPriority="high"
           decoding="sync"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left transition-opacity duration-500"
         />
 
-        {/* Sleek Black/Obsidian Directional Fade & Glossy Side Reflection (masks baked text on right & boosts contrast) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-l from-[#050814] via-[#050814]/92 sm:via-[#050814]/88 via-52% sm:via-46% to-transparent"
-        />
+        {/* Subtle Top Edge Highlight */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/30 to-transparent"
         />
 
         {/* Content & Working CTA Layer (z-30, pointer-events-auto) */}
-        <div className="relative z-30 flex-1 flex items-center px-4 pt-5 pb-3 sm:px-9 sm:py-8">
-          <div className="max-w-[72%] sm:max-w-[54%] space-y-2 sm:space-y-3 text-right">
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="relative z-30 flex-1 flex items-center px-3.5 pt-3 pb-2 sm:px-9 sm:py-7">
+          <div className="max-w-[60%] sm:max-w-[50%] space-y-1.5 sm:space-y-2.5 text-right">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2">
               {activeSlide.badgeText && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[9.5px] sm:text-xs font-bold text-amber-300">
-                  <Sparkles className="h-3 w-3 shrink-0" />
-                  <span>{activeSlide.badgeText}</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 px-2 py-0.5 text-[9px] sm:text-xs font-bold text-amber-300">
+                  <Sparkles className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" />
+                  <span className="truncate max-w-[155px] sm:max-w-none">{activeSlide.badgeText}</span>
                 </span>
               )}
               {activeSlide.priceText && (
-                <span className="inline-flex items-center rounded-full bg-emerald-500/25 backdrop-blur-md border border-emerald-400/40 px-2.5 py-0.5 text-[10px] sm:text-xs font-black text-emerald-300">
+                <span className="inline-flex items-center rounded-full bg-emerald-500/25 backdrop-blur-md border border-emerald-400/40 px-2 py-0.5 text-[9px] sm:text-xs font-black text-emerald-300">
                   {activeSlide.priceText}
                 </span>
               )}
             </div>
 
-            <h1 className="text-base xs:text-lg sm:text-2xl lg:text-[2rem] font-black leading-snug text-white tracking-tight drop-shadow-md">
+            <h1 className="text-sm xs:text-base sm:text-2xl lg:text-[2rem] font-black leading-tight sm:leading-snug text-white tracking-tight">
               {activeSlide.title}
             </h1>
 
             {activeSlide.subtitle && (
-              <p className="text-[11px] sm:text-sm text-slate-200/95 leading-5 sm:leading-6 line-clamp-2 max-w-lg">
+              <p className="hidden sm:line-clamp-2 text-sm text-slate-200/95 leading-6 max-w-lg">
                 {activeSlide.subtitle}
               </p>
             )}
 
-            <div className="pt-1 sm:pt-2 flex items-center gap-2.5">
+            <div className="pt-0.5 sm:pt-1.5 flex items-center gap-2">
               {isExternal ? (
                 <a
                   href={targetHref}
