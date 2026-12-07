@@ -3,7 +3,7 @@
     {
       "slug": "chatgpt-plus",
       "name": "ChatGPT Plus",
-      "price": 6400000,
+      "price": 8200000,
       "discountPercent": 0,
       "duration": "۱ ماهه",
       "description": "اشتراک قانونی و اختصاصی ChatGPT Plus شرکت OpenAI (پلن رسمی ۲۰ دلاری)؛ مجهز به مدل‌های پرچمدار و جدید GPT-6.1 Sol و GPT-6 Sol، مدل سریع GPT-6 Luna، دسترسی تخصصی GPT-6 Astra در محیط‌های Codex و ChatGPT Work، بوم تعاملی Canvas، فضای کاری Prism، پژوهش عمیق Deep Research و حالت صوتی زنده Advanced Voice Mode.",
@@ -20,7 +20,7 @@
           "id": "gpt-ded-1m",
           "option1": "اختصاصی",
           "option2": "۱ ماهه",
-          "price": 6400000,
+          "price": 8200000,
           "discountPercent": 0,
           "inStock": true,
           "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی ایمیل شخصی شما (نسخه ۲۰ دلاری رسمی OpenAI) با حفظ کامل حریم خصوصی گفتگوها و پروژه‌ها."
@@ -4784,5 +4784,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-07T07:28:36.334Z"
+  "updatedAt": "2026-12-07T07:29:14.889Z"
 }
