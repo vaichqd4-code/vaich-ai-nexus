@@ -1444,7 +1444,7 @@
       ],
       "iconUrl": "/gemini-plus-logo.jpg",
       "imageFit": "contain",
-      "inStock": true,
+      "inStock": false,
       "rating": 4.8,
       "reviewCount": 5,
       "reviews": [
@@ -4784,5 +4784,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-09T11:48:21.000Z"
+  "updatedAt": "2026-12-09T13:38:19.230Z"
 }
