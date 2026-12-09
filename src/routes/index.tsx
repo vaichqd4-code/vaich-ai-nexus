@@ -454,8 +454,8 @@ function ProductRowSection({
   const isPausedRef = useRef(false);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Repeat items so any row (even 2-3 products or newly added admin products) loops seamlessly with zero jump/rewind
-  const repeatCount = products.length <= 1 ? 1 : products.length <= 3 ? 3 : 2;
+  // Only loop & auto-scroll when a row has more than 4 products; <= 4 stays static with exact original cards
+  const repeatCount = products.length > 4 ? 2 : 1;
   const loopedProducts = useMemo(() => {
     if (repeatCount === 1) return products;
     const out: Product[] = [];
