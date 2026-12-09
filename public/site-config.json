@@ -17,22 +17,22 @@
       "requiredFieldPlaceholder": "example@gmail.com",
       "variants": [
         {
-          "id": "gpt-ded-1m",
-          "option1": "اکانت اختصاصی روی ایمیل شخصی",
-          "option2": "۱ ماهه",
-          "price": 8200000,
-          "discountPercent": 0,
-          "inStock": true,
-          "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی ایمیل شخصی شما (نسخه ۲۰ دلاری رسمی OpenAI) با حفظ کامل حریم خصوصی گفتگوها و پروژه‌ها."
-        },
-        {
           "id": "gpt-ready-1m",
-          "option1": "اکانت اختصاصی روی ایمیل پیش ساخته (تحویل فوری)",
+          "option1": "اکانت پیش‌ساخته تحویل فوری",
           "option2": "۱ ماهه",
           "price": 4350000,
           "discountPercent": 0,
           "inStock": true,
-          "shortNote": "اکانت اختصاصی، خصوصی و تک‌کاربره از پیش فعال‌شده روی ایمیل آماده (تحویل فوری) با دسترسی کامل به تمام امکانات ChatGPT Plus، حفظ کامل حریم خصوصی و امکان تغییر رمز عبور."
+          "shortNote": "اکانت پیش‌ساخته تحویل فوری و تک‌کاربره (کاملاً خصوصی) با دسترسی کامل به جدیدترین مدل‌های GPT-6.1 Sol، GPT-6 Sol، GPT-6 Luna، GPT-6 Astra، Codex و تغییر رمز عبور."
+        },
+        {
+          "id": "gpt-ded-1m",
+          "option1": "اکانت اختصاصی جیمیل شخصی",
+          "option2": "۱ ماهه",
+          "price": 8200000,
+          "discountPercent": 0,
+          "inStock": true,
+          "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی جیمیل شخصی شما (نسخه ۲۰ دلاری رسمی OpenAI) با دسترسی کامل به GPT-6.1 Sol، GPT-6 Astra، Codex و حفظ ۱۰۰٪ حریم خصوصی."
         }
       ],
       "features": [
@@ -54,7 +54,7 @@
       "iconUrl": "/chatgpt-logo.svg",
       "imageFit": "contain",
       "inStock": true,
-      "rating": 4.6,
+      "rating": 4.8,
       "reviewCount": 5,
       "reviews": [
         {
@@ -428,7 +428,7 @@
       "price": 250000,
       "discountPercent": 0,
       "duration": "دوماهه",
-      "description": "اشتراک رسمی دوماهه Google AI Pro (Gemini Pro)؛ مجهز به مدل‌های پرچمدار نسل جدید Gemini 4 Hydrogen و Gemini 4 Neon، دسترسی تخصصی به Gemini 4 Argon در Google AI Studio، استدلال عمیق و مدل‌های تصمیم‌گیری Deep Reasoning & Decision، دسترسی به محیط برنامه‌نویسی و توسعه Google Antigravity IDE / CLI، پلتفرم ویدیوسازی Google Flow همراه با ۱۰۰۰ کردیت اختصاصی، ۵ ترابایت فضای ابری عظیم Google One و ادغام کامل با Google Workspace.",
+      "description": "اشتراک رسمی دوماهه Google AI Pro (Gemini Pro)؛ مجهز به جدیدترین مدل‌های نسل جدید گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، استدلال عمیق Deep Reasoning & Decision، محیط برنامه‌نویسی Google Antigravity IDE / CLI، پلتفرم ویدیوسازی Google Flow همراه با ۱۰۰۰ کردیت اختصاصی، ۵ ترابایت فضای ابری Google One و ادغام کامل با Google Workspace.",
       "isLifetime": false,
       "featured": false,
       "badgeColor": "purple",
@@ -494,7 +494,7 @@
         }
       ],
       "features": [
-        "دسترسی رسمی Google AI Pro به مدل پرچمدار Gemini 4 Hydrogen و مدل سریع و چندوجهی Gemini 4 Neon",
+        "دسترسی رسمی Google AI Pro به جدیدترین مدل‌های نسل جدید شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)",
         "دسترسی تخصصی به مدل پژوهشی Gemini 4 Argon در محیط Google AI Studio جهت تحلیل داده و پژوهش‌های سنگین",
         "قابلیت استدلال عمیق و مدل‌های تصمیم‌گیری پیشرفته (Deep Reasoning & Decision Models) برای حل مسائل پیچیده منطقی و برنامه‌نویسی",
         "دسترسی کامل و یکپارچه به پلتفرم توسعه هوش مصنوعی Google AI Studio و محیط برنامه‌نویسی نسل جدید Google Antigravity IDE / CLI",
@@ -674,7 +674,7 @@
       "price": 690000,
       "discountPercent": 0,
       "duration": "۱۸ ماهه",
-      "description": "اشتراک بلندمدت ۱۸ ماهه فوق‌اقتصادی Google AI Pro (Gemini Pro) ویژه دانشجویان، پژوهشگران و برنامه‌نویسان؛ شامل دسترسی به مدل‌های پرچمدار Gemini 4 Hydrogen و Gemini 4 Neon، مدل تخصصی Gemini 4 Argon در Google AI Studio، مدل‌های تصمیم‌گیری و استدلال عمیق (Deep Reasoning & Decision)، دسترسی به Google Antigravity، Google Flow با ۱۰۰۰ کردیت، امکانات کامل Google Workspace و ۵ ترابایت فضای ابری Google One بدون دغدغه تمدید ماهانه. (توجه: در حال حاضر ظرفیت این پلن تکمیل و ناموجود است).",
+      "description": "اشتراک بلندمدت ۱۸ ماهه فوق‌اقتصادی Google AI Pro (Gemini Pro) ویژه دانشجویان، پژوهشگران و برنامه‌نویسان؛ شامل دسترسی به جدیدترین مدل‌های گوگل یعنی نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، مدل‌های تصمیم‌گیری و استدلال عمیق (Deep Reasoning & Decision)، دسترسی به Google Antigravity، Google Flow با ۱۰۰۰ کردیت، امکانات کامل Google Workspace و ۵ ترابایت فضای ابری Google One بدون دغدغه تمدید ماهانه. (توجه: در حال حاضر ظرفیت این پلن تکمیل و ناموجود است).",
       "isLifetime": false,
       "featured": true,
       "badge": "ویژه",
@@ -707,7 +707,7 @@
       "features": [
         "وضعیت فعلی: ناموجود (اتمام موقت ظرفیت - امکان رزرو از طریق تلگرام @youneshayati)",
         "اشتراک بلندمدت ۱۸ ماهه با صرفه اقتصادی فوق‌العاده بالا ویژه دانشجویان و پژوهشگران بدون دغدغه تمدید ماهانه",
-        "دسترسی رسمی Google AI Pro به مدل‌های پرچمدار نسل جدید Gemini 4 Hydrogen و Gemini 4 Neon و دسترسی به Gemini 4 Argon در AI Studio",
+        "دسترسی رسمی Google AI Pro به جدیدترین مدل‌های گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)",
         "دسترسی به پلتفرم توسعه هوش مصنوعی Google AI Studio و محیط برنامه‌نویسی هوشمند Google Antigravity IDE / CLI",
         "دسترسی به پلتفرم ویدیوسازی هوش مصنوعی Google Flow به همراه ۱۰۰۰ کردیت اختصاصی (1000 Flow Credits)",
         "مدل‌های تصمیم‌گیری و استدلال عمیق (Deep Reasoning & Decision Models) برای تحلیل داده‌های سنگین و خودکارسازی فرآیندها",
@@ -1392,7 +1392,7 @@
       "price": 250000,
       "discountPercent": 0,
       "duration": "۲ ماهه",
-      "description": "خرید اشتراک جمنای پلاس (Gemini Plus) با فعال‌سازی قانونی فمیلی روی ایمیل شخصی شما؛ دسترسی رسمی به مدل‌های پیشرفته Gemini و محیط هوشمند Workspace با تحویل سریع و پشتیبانی مستقیم در فروشگاه وایچ.",
+      "description": "خرید اشتراک اختصاصی ۶ ماهه Google Gemini Plus (جمنای پلاس) روی اکانت شخصی شما؛ همراه با دسترسی رسمی به مدل‌های پیشرفته نانو بنانای سه (Nano Banana 3)، نئون (Neon)، هیدروژن (Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، محیط هوشمند Workspace، امکان افزودن تا ۵ کاربر (فمیلی) و ضمانت کامل پایداری و پشتیبانی مستقیم در فروشگاه وایچ.",
       "isLifetime": false,
       "featured": false,
       "badgeColor": "blue",
@@ -4784,5 +4784,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-09T11:02:13.760Z"
+  "updatedAt": "2026-12-09T11:48:21.000Z"
 }
