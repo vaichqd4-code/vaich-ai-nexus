@@ -425,7 +425,7 @@
     {
       "slug": "gemini",
       "name": "جمنای پرو",
-      "price": 250000,
+      "price": 480000,
       "discountPercent": 0,
       "duration": "دوماهه",
       "description": "اشتراک رسمی دوماهه Google AI Pro (Gemini Pro)؛ مجهز به جدیدترین مدل‌های نسل جدید گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، استدلال عمیق Deep Reasoning & Decision، محیط برنامه‌نویسی Google Antigravity IDE / CLI، پلتفرم ویدیوسازی Google Flow همراه با ۱۰۰۰ کردیت اختصاصی، ۵ ترابایت فضای ابری Google One و ادغام کامل با Google Workspace.",
@@ -462,7 +462,7 @@
           "option2": "۱ ماهه",
           "price": 250000,
           "discountPercent": 0,
-          "inStock": true,
+          "inStock": false,
           "shortNote": "فعال‌سازی قانونی ۱ ماهه جمنای پلاس (فمیلی) روی ایمیل شخصی شما."
         },
         {
@@ -471,7 +471,7 @@
           "option2": "۲ ماهه",
           "price": 360000,
           "discountPercent": 0,
-          "inStock": true,
+          "inStock": false,
           "shortNote": "فعال‌سازی قانونی ۲ ماهه جمنای پلاس (فمیلی) روی ایمیل شخصی شما."
         },
         {
@@ -4784,5 +4784,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-09T13:39:18.230Z"
+  "updatedAt": "2026-12-09T13:40:12.970Z"
 }
