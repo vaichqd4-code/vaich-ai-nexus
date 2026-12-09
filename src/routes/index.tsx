@@ -452,6 +452,7 @@ function ProductRowSection({
 }) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const isPausedRef = useRef(false);
+  const posRef = useRef(0);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Only loop & auto-scroll when a row has more than 4 products; <= 4 stays static with exact original cards
@@ -465,34 +466,31 @@ function ProductRowSection({
     return out;
   }, [products, repeatCount]);
 
-  // Continuous 60fps GPU-friendly seamless RTL infinite loop (never stops, never rewinds)
+  // Continuous 60fps GPU-friendly seamless RTL infinite loop using JS float accumulator (immune to HiDPI scrollLeft rounding)
   useEffect(() => {
     if (repeatCount === 1 || typeof window === "undefined") return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
     let lastTime = performance.now();
-    let subPixelAcc = 0;
-    const speedPxPerSec = 34; // Balanced, luxury store pace (bodocp-style)
+    const speedPxPerSec = 48; // Smooth, clearly visible continuous store pace
 
     const tick = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
 
       const el = carouselRef.current;
-      if (el && !isPausedRef.current) {
+      if (el) {
         const gapPx = window.innerWidth >= 640 ? 20 : 12;
         const segmentWidth = (el.scrollWidth + gapPx) / repeatCount;
         if (segmentWidth > el.clientWidth * 0.45) {
-          subPixelAcc += speedPxPerSec * dt;
-          if (subPixelAcc >= 1) {
-            const step = Math.floor(subPixelAcc);
-            subPixelAcc -= step;
-            // In RTL Chromium/Firefox/Safari, scrollLeft starts at 0 and decrements toward -maxScroll
-            el.scrollLeft -= step;
-            if (Math.abs(el.scrollLeft) >= segmentWidth) {
-              el.scrollLeft += segmentWidth;
+          if (!isPausedRef.current) {
+            posRef.current += speedPxPerSec * dt;
+            if (posRef.current >= segmentWidth) {
+              posRef.current -= segmentWidth;
             }
+            el.scrollLeft = -posRef.current;
+          } else {
+            posRef.current = Math.abs(el.scrollLeft) % segmentWidth;
           }
         }
       }
@@ -503,10 +501,18 @@ function ProductRowSection({
     return () => cancelAnimationFrame(rafId);
   }, [repeatCount, products.length]);
 
-  const pauseTemporarily = (delayMs = 2400) => {
+  const pauseTemporarily = (delayMs = 1800) => {
     isPausedRef.current = true;
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = setTimeout(() => {
+      const el = carouselRef.current;
+      if (el && repeatCount > 1) {
+        const gapPx = window.innerWidth >= 640 ? 20 : 12;
+        const segmentWidth = (el.scrollWidth + gapPx) / repeatCount;
+        if (segmentWidth > 0) {
+          posRef.current = Math.abs(el.scrollLeft) % segmentWidth;
+        }
+      }
       isPausedRef.current = false;
     }, delayMs);
   };
@@ -519,11 +525,12 @@ function ProductRowSection({
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (!carouselRef.current) return;
-    pauseTemporarily(2800);
+    pauseTemporarily(2200);
     const el = carouselRef.current;
     const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
     const step = isMobile ? 220 : 340;
-    const segmentWidth = repeatCount > 1 ? el.scrollWidth / repeatCount : 0;
+    const gapPx = isMobile ? 12 : 20;
+    const segmentWidth = repeatCount > 1 ? (el.scrollWidth + gapPx) / repeatCount : 0;
     if (repeatCount > 1 && segmentWidth > 0 && direction === "right" && Math.abs(el.scrollLeft) < step) {
       el.scrollLeft -= segmentWidth;
     }
@@ -537,12 +544,6 @@ function ProductRowSection({
     <section
       id={row.id}
       style={deferPaint ? { contentVisibility: "auto", containIntrinsicSize: "380px" } : undefined}
-      onMouseEnter={() => {
-        isPausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        isPausedRef.current = false;
-      }}
       className="relative scroll-mt-20 sm:scroll-mt-24 mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6"
     >
       {/* Title & Working RTL Navigation Arrows Header */}
@@ -594,9 +595,15 @@ function ProductRowSection({
       <div
         ref={carouselRef}
         dir="rtl"
-        onPointerDown={() => pauseTemporarily(3200)}
-        onTouchStart={() => pauseTemporarily(3200)}
-        onWheel={() => pauseTemporarily(2500)}
+        onMouseEnter={() => {
+          isPausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isPausedRef.current = false;
+        }}
+        onPointerDown={() => pauseTemporarily(2200)}
+        onTouchStart={() => pauseTemporarily(2200)}
+        onWheel={() => pauseTemporarily(2000)}
         style={{ overflowAnchor: "none", WebkitOverflowScrolling: "touch" }}
         className="flex gap-3 sm:gap-5 overflow-x-auto py-1.5 scrollbar-none overscroll-x-contain"
       >
