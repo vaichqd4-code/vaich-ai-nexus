@@ -1408,7 +1408,7 @@
           "option2": "۱ ماهه",
           "price": 250000,
           "discountPercent": 0,
-          "inStock": true,
+          "inStock": false,
           "shortNote": "فعال‌سازی قانونی ۱ ماهه جمنای پلاس (فمیلی) روی ایمیل شخصی شما."
         },
         {
@@ -1417,7 +1417,7 @@
           "option2": "۲ ماهه",
           "price": 360000,
           "discountPercent": 0,
-          "inStock": true,
+          "inStock": false,
           "shortNote": "فعال‌سازی قانونی ۲ ماهه جمنای پلاس (فمیلی) روی ایمیل شخصی شما."
         },
         {
@@ -4784,5 +4784,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-09T13:38:19.230Z"
+  "updatedAt": "2026-12-09T13:39:18.230Z"
 }
