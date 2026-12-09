@@ -59,9 +59,6 @@ export const Route = createFileRoute("/")({
     links: [{ rel: "canonical", href: "https://vaich.ir" }],
   }),
   loader: async () => await getLiveSiteConfigFn(),
-  headers: () => ({
-    "Cache-Control": "no-store, no-cache, must-revalidate",
-  }),
   component: Home,
 });
 
@@ -94,16 +91,6 @@ function HeroSlider({
   const [currentIdx, setCurrentIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
-
-  // Preload all slide images immediately so slide transitions are 100% instant and synchronized
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    slides.forEach((s) => {
-      if (!s.imageUrl) return;
-      const img = new Image();
-      img.src = s.imageUrl;
-    });
-  }, [slides]);
 
   useEffect(() => {
     if (slides.length <= 1 || paused) return;
@@ -158,76 +145,48 @@ function HeroSlider({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="vaich-light-sweep relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-linear-to-bl from-[#0b1126] via-[#080d1e] to-[#050814] text-white shadow-2xl sm:min-h-[270px] lg:min-h-[305px] flex flex-col justify-between">
-        {/* Desktop Full-Bleed Preloaded Stacked Images (0ms synced switch, zero overlap with right-side text) */}
-        <div className="hidden sm:block pointer-events-none absolute inset-0">
-          {slides.map((s, idx) => (
-            <img
-              key={s.id || idx}
-              src={s.imageUrl || "/images/banners/life-planner-hero-3d.webp"}
-              alt={s.title}
-              width={1600}
-              height={620}
-              loading="eager"
-              fetchPriority={idx === 0 ? "high" : "auto"}
-              decoding="sync"
-              className={cn(
-                "absolute inset-0 h-full w-full object-cover object-left transition-opacity duration-300 ease-out",
-                idx === currentIdx ? "opacity-100" : "opacity-0",
-              )}
-            />
-          ))}
-        </div>
-
-        {/* Mobile Dedicated Artwork Strip (100% separated from text — zero letter overlap!) */}
-        <div className="sm:hidden relative h-[132px] w-full overflow-hidden bg-[#060917] border-b border-white/10">
-          {slides.map((s, idx) => (
-            <img
-              key={`mob-${s.id || idx}`}
-              src={s.imageUrl || "/images/banners/life-planner-hero-3d.webp"}
-              alt={s.title}
-              width={800}
-              height={310}
-              loading="eager"
-              fetchPriority={idx === 0 ? "high" : "auto"}
-              decoding="sync"
-              className={cn(
-                "absolute inset-0 h-full w-full object-cover object-left transition-opacity duration-300 ease-out",
-                idx === currentIdx ? "opacity-100" : "opacity-0",
-              )}
-            />
-          ))}
-        </div>
+      <div className="vaich-light-sweep relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#070b1a] text-white shadow-2xl min-h-[148px] sm:min-h-[255px] lg:min-h-[295px] flex flex-col justify-between">
+        {/* Full-Bleed 3D Background Artwork (Left-aligned, NO dark side overlay needed) */}
+        <img
+          src={activeSlide.imageUrl || "/images/banners/life-planner-hero-3d.webp"}
+          alt={activeSlide.title}
+          width={1600}
+          height={620}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left transition-opacity duration-500"
+        />
 
         {/* Subtle Top Edge Highlight */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-indigo-300/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/30 to-transparent"
         />
 
         {/* Content & Working CTA Layer (z-30, pointer-events-auto) */}
-        <div className="relative z-30 flex-1 flex items-center px-4 pt-3 pb-2.5 sm:px-9 sm:py-7">
-          <div className="w-full sm:max-w-[46%] space-y-2 sm:space-y-3 text-right">
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="relative z-30 flex-1 flex items-center px-3.5 pt-3 pb-2 sm:px-9 sm:py-7">
+          <div className="max-w-[60%] sm:max-w-[50%] space-y-1.5 sm:space-y-2.5 text-right">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2">
               {activeSlide.badgeText && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold text-sky-100 shadow-xs">
-                  <Sparkles className="h-3 w-3 text-indigo-300 shrink-0" />
-                  <span>{activeSlide.badgeText}</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 px-2 py-0.5 text-[9px] sm:text-xs font-bold text-amber-300">
+                  <Sparkles className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" />
+                  <span className="truncate max-w-[155px] sm:max-w-none">{activeSlide.badgeText}</span>
                 </span>
               )}
               {activeSlide.priceText && (
-                <span className="inline-flex items-center rounded-full bg-indigo-500/25 backdrop-blur-md border border-indigo-300/40 px-2.5 py-0.5 text-[10px] sm:text-xs font-extrabold text-white shadow-xs">
+                <span className="inline-flex items-center rounded-full bg-emerald-500/25 backdrop-blur-md border border-emerald-400/40 px-2 py-0.5 text-[9px] sm:text-xs font-black text-emerald-300">
                   {activeSlide.priceText}
                 </span>
               )}
             </div>
 
-            <h1 className="text-base sm:text-2xl lg:text-[1.95rem] font-black leading-snug text-white tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+            <h1 className="text-sm xs:text-base sm:text-2xl lg:text-[2rem] font-black leading-tight sm:leading-snug text-white tracking-tight">
               {activeSlide.title}
             </h1>
 
             {activeSlide.subtitle && (
-              <p className="text-xs sm:text-sm text-slate-200/90 leading-5 sm:leading-6 max-w-lg line-clamp-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+              <p className="hidden sm:line-clamp-2 text-sm text-slate-200/95 leading-6 max-w-lg">
                 {activeSlide.subtitle}
               </p>
             )}
@@ -238,7 +197,7 @@ function HeroSlider({
                   href={targetHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-indigo-50 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
+                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-slate-100 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
                 >
                   <span>{activeSlide.ctaLabel || "مشاهده و خرید"}</span>
                   <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -247,7 +206,7 @@ function HeroSlider({
                 <button
                   type="button"
                   onClick={handleHashScroll}
-                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-indigo-50 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
+                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-slate-100 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
                 >
                   <span>{activeSlide.ctaLabel || "انتخاب و خرید اشتراک"}</span>
                   <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -256,7 +215,7 @@ function HeroSlider({
                 <Link
                   to={targetHref as any}
                   preload="intent"
-                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-indigo-50 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
+                  className="pointer-events-auto relative z-30 inline-flex items-center gap-1.5 rounded-xl sm:rounded-full bg-white text-slate-950 hover:bg-slate-100 px-4 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-black shadow-xl transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
                 >
                   <span>{activeSlide.ctaLabel || "مشاهده و خرید پلنر"}</span>
                   <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -404,42 +363,6 @@ function QuickAccessBar({ products }: { products?: Product[] }) {
   );
 }
 
-function RevealOnScroll({ children, className }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
-    }
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
-      setVisible(true);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  return (
-    <div ref={ref} className={cn("vaich-reveal", visible && "is-visible", className)}>
-      {children}
-    </div>
-  );
-}
-
 function ProductRowSection({
   row,
   products,
@@ -451,91 +374,40 @@ function ProductRowSection({
   deferPaint?: boolean;
 }) {
   const carouselRef = useRef<HTMLDivElement>(null);
-  const isPausedRef = useRef(false);
-  const posRef = useRef(0);
-  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const userInteractedRef = useRef(false);
+  const isHoveredRef = useRef(false);
 
-  // Only loop & auto-scroll when a row has more than 4 products; <= 4 stays static with exact original cards
-  const repeatCount = products.length > 4 ? 2 : 1;
-  const loopedProducts = useMemo(() => {
-    if (repeatCount === 1) return products;
-    const out: Product[] = [];
-    for (let r = 0; r < repeatCount; r++) {
-      out.push(...products);
-    }
-    return out;
-  }, [products, repeatCount]);
-
-  // Continuous 60fps GPU-friendly seamless RTL infinite loop using JS float accumulator (immune to HiDPI scrollLeft rounding)
+  // Gentle auto-scroll that pauses immediately on hover, touch, or arrow click
   useEffect(() => {
-    if (repeatCount === 1 || typeof window === "undefined") return;
-
-    let rafId = 0;
-    let lastTime = performance.now();
-    const speedPxPerSec = 48; // Smooth, clearly visible continuous store pace
-
-    const tick = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.1);
-      lastTime = now;
-
+    if (products.length <= 2) return;
+    const interval = setInterval(() => {
+      if (userInteractedRef.current || isHoveredRef.current || !carouselRef.current) return;
       const el = carouselRef.current;
-      if (el) {
-        const gapPx = window.innerWidth >= 640 ? 20 : 12;
-        const segmentWidth = (el.scrollWidth + gapPx) / repeatCount;
-        if (segmentWidth > el.clientWidth * 0.45) {
-          if (!isPausedRef.current) {
-            posRef.current += speedPxPerSec * dt;
-            if (posRef.current >= segmentWidth) {
-              posRef.current -= segmentWidth;
-            }
-            el.scrollLeft = -posRef.current;
-          } else {
-            posRef.current = Math.abs(el.scrollLeft) % segmentWidth;
-          }
-        }
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 10) return;
+      // In RTL, scrollLeft starts at 0 and goes negative toward -maxScroll (in modern Chrome/Firefox)
+      const currentAbs = Math.abs(el.scrollLeft);
+      if (currentAbs >= maxScroll - 12) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: -240, behavior: "smooth" });
       }
-      rafId = requestAnimationFrame(tick);
-    };
+    }, 4800);
+    return () => clearInterval(interval);
+  }, [products.length]);
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [repeatCount, products.length]);
-
-  const pauseTemporarily = (delayMs = 1800) => {
-    isPausedRef.current = true;
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    resumeTimerRef.current = setTimeout(() => {
-      const el = carouselRef.current;
-      if (el && repeatCount > 1) {
-        const gapPx = window.innerWidth >= 640 ? 20 : 12;
-        const segmentWidth = (el.scrollWidth + gapPx) / repeatCount;
-        if (segmentWidth > 0) {
-          posRef.current = Math.abs(el.scrollLeft) % segmentWidth;
-        }
-      }
-      isPausedRef.current = false;
-    }, delayMs);
+  const markInteracted = () => {
+    userInteractedRef.current = true;
   };
-
-  useEffect(() => {
-    return () => {
-      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    };
-  }, []);
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (!carouselRef.current) return;
-    pauseTemporarily(2200);
-    const el = carouselRef.current;
+    userInteractedRef.current = true;
     const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
     const step = isMobile ? 220 : 340;
-    const gapPx = isMobile ? 12 : 20;
-    const segmentWidth = repeatCount > 1 ? (el.scrollWidth + gapPx) / repeatCount : 0;
-    if (repeatCount > 1 && segmentWidth > 0 && direction === "right" && Math.abs(el.scrollLeft) < step) {
-      el.scrollLeft -= segmentWidth;
-    }
+    // RTL-safe scrollBy: "left" button moves toward start (positive), "right" button moves toward end (negative)
     const delta = direction === "left" ? -step : step;
-    el.scrollBy({ left: delta, behavior: "smooth" });
+    carouselRef.current.scrollBy({ left: delta, behavior: "smooth" });
   };
 
   if (products.length === 0) return null;
@@ -544,6 +416,12 @@ function ProductRowSection({
     <section
       id={row.id}
       style={deferPaint ? { contentVisibility: "auto", containIntrinsicSize: "380px" } : undefined}
+      onMouseEnter={() => {
+        isHoveredRef.current = true;
+      }}
+      onMouseLeave={() => {
+        isHoveredRef.current = false;
+      }}
       className="relative scroll-mt-20 sm:scroll-mt-24 mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6"
     >
       {/* Title & Working RTL Navigation Arrows Header */}
@@ -591,24 +469,18 @@ function ProductRowSection({
         </div>
       </div>
 
-      {/* Seamless Infinite Horizontal Carousel: 2.2-2.4 cards on Mobile (375px), 4 cards on Desktop (1440px) */}
+      {/* Horizontal Scrollable Carousel: 2.2-2.4 cards on Mobile (375px), 4 cards on Desktop (1440px) */}
       <div
         ref={carouselRef}
         dir="rtl"
-        onMouseEnter={() => {
-          isPausedRef.current = true;
-        }}
-        onMouseLeave={() => {
-          isPausedRef.current = false;
-        }}
-        onPointerDown={() => pauseTemporarily(2200)}
-        onTouchStart={() => pauseTemporarily(2200)}
-        onWheel={() => pauseTemporarily(2000)}
+        onPointerDown={markInteracted}
+        onTouchStart={markInteracted}
+        onWheel={markInteracted}
         style={{ overflowAnchor: "none", WebkitOverflowScrolling: "touch" }}
-        className="flex gap-3 sm:gap-5 overflow-x-auto py-1.5 scrollbar-none overscroll-x-contain"
+        className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-proximity py-1.5 scrollbar-none overscroll-x-contain"
       >
-        {loopedProducts.map((p, idx) => (
-          <ProductCard key={`${p.slug}-${idx}`} product={p} variant="carousel" eager={idx < 4 && !deferPaint} />
+        {products.map((p, idx) => (
+          <ProductCard key={p.slug} product={p} variant="carousel" eager={idx < 4 && !deferPaint} />
         ))}
       </div>
     </section>
@@ -620,7 +492,7 @@ function FourColumnTrustBar() {
     {
       icon: <ShieldCheck className="h-5 w-5 text-emerald-500" />,
       title: "نماد اعتماد رسمی",
-      sub: "دارای نماد ترب و ایمالز",
+      sub: "دارای اینماد، ترب و ای‌مالز",
     },
     {
       icon: <CreditCard className="h-5 w-5 text-blue-500" />,
@@ -634,32 +506,30 @@ function FourColumnTrustBar() {
     },
     {
       icon: <Headphones className="h-5 w-5 text-purple-500" />,
-      title: "پشتیبانی ۲۴ ساعته آنلاین فارسی",
+      title: "پشتیبانی ۲۴/۷ فارسی",
       sub: "تلگرام، واتساپ و چت آنلاین",
     },
   ];
 
   return (
-    <RevealOnScroll>
-      <section aria-label="تضمین‌های فروشگاه وایچ" className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-          {items.map((item) => (
-            <div
-              key={item.title}
-              className="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-right gap-2 sm:gap-3 rounded-2xl border border-border/80 dark:border-white/10 bg-card/90 dark:bg-[#0f1526]/90 p-3 sm:p-4 shadow-xs"
-            >
-              <div className="grid h-9 w-9 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-xl bg-secondary/80 dark:bg-white/[0.06] border border-border/60 dark:border-white/10">
-                {item.icon}
-              </div>
-              <div className="min-w-0 w-full">
-                <div className="text-[11.5px] sm:text-sm font-black text-foreground leading-snug">{item.title}</div>
-                <div className="text-[10.5px] sm:text-xs text-muted-foreground leading-relaxed mt-0.5">{item.sub}</div>
-              </div>
+    <section aria-label="تضمین‌های فروشگاه وایچ" className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        {items.map((item) => (
+          <div
+            key={item.title}
+            className="flex items-center gap-2.5 sm:gap-3 rounded-2xl border border-border/80 dark:border-white/10 bg-card/90 dark:bg-[#0f1526]/90 p-3 sm:p-4 shadow-xs"
+          >
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary/80 dark:bg-white/[0.06] border border-border/60 dark:border-white/10">
+              {item.icon}
             </div>
-          ))}
-        </div>
-      </section>
-    </RevealOnScroll>
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-black text-foreground truncate">{item.title}</div>
+              <div className="text-[10.5px] sm:text-xs text-muted-foreground truncate mt-0.5">{item.sub}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

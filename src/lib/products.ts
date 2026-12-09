@@ -2672,17 +2672,12 @@ export async function commitConfigToCloud(config: SiteConfig): Promise<{ success
   return { success: false, error: localError || githubError || "خطا در برقراری ارتباط با سرور" };
 }
 
-const SITE_CONFIG_SYNC_COOLDOWN_MS = 3_000;
+const SITE_CONFIG_SYNC_COOLDOWN_MS = 60_000;
 let inFlightSiteConfigSync: Promise<SiteConfig | null> | null = null;
 let lastSiteConfigSyncAt = 0;
-let lastLocalPublishAt = 0;
 
 export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig | null> {
   if (typeof window === "undefined") return null;
-
-  if (!force && lastLocalPublishAt > 0 && Date.now() - lastLocalPublishAt < 10_000) {
-    return null;
-  }
 
   if (!force && inFlightSiteConfigSync) {
     return inFlightSiteConfigSync;
@@ -2697,10 +2692,11 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
     try {
       let fetchedData: SiteConfig | null = null;
 
-      // 1. Live site-config endpoint from server / disk (always no-store)
+      // 1. Live site-config endpoint from server / disk
       try {
-        const res = await fetch(`/api/site-config?v=${Date.now()}`, {
-          cache: "no-store",
+        const configUrl = force ? `/api/site-config?v=${Date.now()}` : "/api/site-config";
+        const res = await fetch(configUrl, {
+          cache: force ? "no-store" : "no-cache",
         }).catch(() => null);
         if (res && res.ok) {
           const json = await res.json();
@@ -2715,8 +2711,9 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
       // Fallback to static public/site-config.json
       if (!fetchedData) {
         try {
-          const res = await fetch(`/site-config.json?v=${Date.now()}`, {
-            cache: "no-store",
+          const configUrl = force ? `/site-config.json?v=${Date.now()}` : "/site-config.json";
+          const res = await fetch(configUrl, {
+            cache: force ? "no-store" : "no-cache",
           });
           if (res.ok) {
             const json = await res.json();
@@ -2733,7 +2730,7 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
       try {
         const ghRes = await fetch(
           `https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/main/${CONFIG_FILE_PATH}?_t=${Date.now()}`,
-          { signal: AbortSignal.timeout(2500), cache: "no-store" },
+          { signal: AbortSignal.timeout(2500) },
         ).catch(() => null);
         if (ghRes && ghRes.ok) {
           const ghJson = await ghRes.json();
@@ -2755,9 +2752,9 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
         const localUpdatedAt = typeof window !== "undefined" ? localStorage.getItem("vaich_config_updated_at") : null;
         const storedProductsRaw = typeof window !== "undefined" ? localStorage.getItem("vaich_custom_products") : null;
         const hasProductsChanged = !storedProductsRaw || storedProductsRaw !== JSON.stringify(fetchedData.products);
-        const hasTimestampChanged = Boolean(fetchedData.updatedAt && fetchedData.updatedAt !== localUpdatedAt);
 
-        if (!force && !hasProductsChanged && !hasTimestampChanged) {
+        if (!hasProductsChanged && localUpdatedAt && fetchedData.updatedAt && localUpdatedAt === fetchedData.updatedAt) {
+          // Config is up-to-date. Skip redundant localStorage writes and re-renders.
           return fetchedData;
         }
 
@@ -3081,16 +3078,9 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
 
         const result = await commitConfigToCloud(fullConfig);
         if (result.success) {
-          lastLocalPublishAt = Date.now();
-          lastSiteConfigSyncAt = Date.now();
           setLastCloudSync(fullConfig.updatedAt);
           if (typeof window !== "undefined") {
             localStorage.setItem("vaich_config_updated_at", fullConfig.updatedAt);
-            try {
-              const bc = new BroadcastChannel("vaich_config_sync");
-              bc.postMessage({ type: "updated", config: fullConfig });
-              bc.close();
-            } catch {}
           }
         }
         return result;

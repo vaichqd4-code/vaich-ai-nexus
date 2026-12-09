@@ -627,22 +627,6 @@
   animation: vaichLightSweep 1.15s ease-out 1;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-.vaich-reveal {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.vaich-reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
 .vaich-float-3d {
   will-change: transform;
   animation: vaichFloat3d 5.5s ease-in-out infinite;

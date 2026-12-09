@@ -1,16 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 
 const LazyAdminPage = lazy(() =>
   import("@/components/admin/AdminPage").then((m) => ({ default: m.AdminPage }))
 );
 
 export const Route = createFileRoute("/admin")({
-  loader: async () => await getLiveSiteConfigFn(),
-  headers: () => ({
-    "Cache-Control": "no-store, no-cache, must-revalidate",
-  }),
   head: () => ({
     meta: [
       { title: "پنل مدیریت فروشگاه | VAICH" },
@@ -25,7 +20,6 @@ export function AdminPage() {
 }
 
 function AdminPageWrapper() {
-  const initialConfig = Route.useLoaderData();
   return (
     <Suspense
       fallback={
@@ -37,7 +31,7 @@ function AdminPageWrapper() {
         </div>
       }
     >
-      <LazyAdminPage initialConfig={initialConfig} />
+      <LazyAdminPage />
     </Suspense>
   );
 }
