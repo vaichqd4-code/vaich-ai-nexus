@@ -373,6 +373,9 @@ export const Route = createFileRoute("/products/$slug")({
       scripts,
     };
   },
+  headers: () => ({
+    "Cache-Control": "no-store, no-cache, must-revalidate",
+  }),
   component: ProductDetail,
 });
 

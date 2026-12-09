@@ -120,7 +120,7 @@ function compressAndResizeImage(
 }
 
 
-export function AdminPage() {
+export function AdminPage({ initialConfig }: { initialConfig?: Partial<SiteConfig> } = {}) {
   const {
     products,
     rows,
@@ -145,7 +145,7 @@ export function AdminPage() {
     restoreSnapshot,
     isCloudSyncing,
     lastCloudSync,
-  } = useDynamicProducts();
+  } = useDynamicProducts(initialConfig);
 
   // History / Undo / Rollback State
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
@@ -1218,7 +1218,7 @@ export function AdminPage() {
   };
 
   // Save Product (Add or Edit)
-  const handleSaveProduct = (e: React.FormEvent) => {
+  const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedVariants: ProductVariant[] = editVariants
       .filter((v) => v.option1.trim() || (v.option2 && v.option2.trim()))
@@ -1321,12 +1321,12 @@ export function AdminPage() {
     }
 
     setProducts(updated);
-    handlePublishCloud({ products: updated });
     setIsEditing(false);
     setEditProduct(null);
     setEditVariants([]);
     setEditCustomTabs([]);
     setOriginalProductSlug(null);
+    await handlePublishCloud({ products: updated });
   };
 
   // Delete Product

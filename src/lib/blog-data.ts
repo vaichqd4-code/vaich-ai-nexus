@@ -77,6 +77,9 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: [
       "GPT-6.1 Sol",
       "Claude Sonnet 5.5",
+      "Nano Banana 3",
+      "Omni 1.2 Flash",
+      "Gemini 4 Neon & Hydrogen",
       "Gemini 4 Argon",
       "Google AI Pro",
       "مقایسه هوش مصنوعی نوامبر ۲۰۲۶",
@@ -136,12 +139,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "۴. بررسی دقیق Google AI Pro: قدرت Gemini 4 Argon در اکوسیستم گوگل",
         paragraphs: [
-          "گوگل سرویس پریمیوم مصرفی خود را از نام پیشین Gemini Advanced به Google AI Pro (و نسخه اقتصادی‌تر Plus و نسخه سنگین‌تر Ultra) بازطراحی کرده است. ستاره اصلی پلن Google AI Pro، مدل پرچمدار Gemini 4 Argon با پنجره زمینه بسیار وسیع برای تحلیل اسناد حجیم و کانتکست‌های طولانی، همراه با ابزار تحقیقاتی Deep Research و دستیار پژوهشی NotebookLM است.",
+          "گوگل سرویس پریمیوم مصرفی خود را از نام پیشین Gemini Advanced به Google AI Pro (و نسخه اقتصادی‌تر Plus و نسخه سنگین‌تر Ultra) بازطراحی کرده است. در نسل جدید این اشتراک، علاوه‌بر مدل‌های قدرتمند نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و Gemini 4 Argon، دسترسی به مدل‌های خلاقانه و ویدیویی/تصویری نانو بنانای سه (Nano Banana 3) و اُمنی ۱.۲ فلش (Omni 1.2 Flash) در کنار ابزار تحقیقاتی Deep Research و NotebookLM قرار گرفته است.",
           "برتری تعیین‌کننده این اشتراک، صرفاً مدل زبانی نیست؛ بلکه پکیج کامل خدمات گوگل همراه آن است. شما همراه اشتراک، ۵ ترابایت فضای ابری Google One دریافت می‌کنید، هوش مصنوعی به‌طور بومی درون Gmail، Google Docs و Google Sheets ادغام می‌شود و حتی ماهانه ۱۰ دلار اعتبار Google Cloud در پلن Pro در اختیار دارید.",
           "با حدود ۴ برابر سهمیه مصرف بیشتر نسبت به نسخه رایگان و عرضه در بازه‌های ۶۰ روزه و ۱۸ ماهه در وایچ، Google AI Pro به‌ویژه برای دانشجویان، پژوهشگران دانشگاهی و کاربرانی که فضای ابری درایو برایشان حیاتی است، بالاترین ارزش خرید به ازای هر تومان را ارائه می‌دهد."
         ],
         bulletPoints: [
-          "دسترسی به مدل پرچمدار Gemini 4 Argon با ظرفیت پردازش اسناد حجیم و کدهای طولانی",
+          "دسترسی به مدل‌های نسل جدید گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)",
           "همراه با ۵ ترابایت فضای ابری Google One و ماهانه ۱۰ دلار اعتبار Google Cloud",
           "ادغام مستقیم و بدون واسطه در Gmail، Google Docs، Sheets و Google Drive",
           "دسترسی ارتقایافته به ابزارهای پژوهشی Deep Research و NotebookLM",
@@ -157,7 +160,7 @@ export const BLOG_POSTS: BlogPost[] = [
           caption: "مقایسه مشخصات واقعی اشتراک‌های پایه (۲٠ دلاری) در نوامبر ۲۰۲۶",
           headers: ["ویژگی / معیار کاربردی", "ChatGPT Plus", "Claude Pro", "Google AI Pro (Gemini)"],
           rows: [
-            ["مدل‌های اصلی در دسترس", "GPT-6.1 Sol، GPT-6 Sol، Luna، Codex Astra (۵ ساعته)", "Sonnet 5.5، Opus 5.5، Haiku 5.5", "Gemini 4 Argon و ابزارهای Deep Research"],
+            ["مدل‌های اصلی در دسترس", "GPT-6.1 Sol، GPT-6 Sol، Luna، Codex Astra (۵ ساعته)", "Sonnet 5.5، Opus 5.5، Haiku 5.5", "Nano Banana 3، Neon، Hydrogen، Omni 1.2 Flash و Deep Research"],
             ["ساختار سهمیه و پلن بالاتر", "سقف دوره‌ای Plus / ارتقا به Pro ($100–$500)", "سهمیه ۵ ساعته و هفتگی / Max و Ultra (Fable 5.2 به‌صورت Extra Usage)", "حدود ۴ برابر رایگان / نسخه کامل‌تر AI Ultra"],
             ["نقطه قوت کلیدی", "همه‌کاره (متن، تصویر، صوت زنده، Deep Research)", "مهندسی کدنویسی دقیق و ادبیات فارسی طبیعی", "تحلیل اسناد طولانی، اکوسیستم گوگل و فضای ابری"],
             ["فضای کاری و کدنویسی", "Canvas، Prism و پروژه‌های ایزوله", "Claude Artifacts، Claude Code CLI و Projects", "Workspace (Gmail/Docs/Sheets) و NotebookLM"],
@@ -390,6 +393,9 @@ export const BLOG_POSTS: BlogPost[] = [
     targetProductType: "ai",
     keywords: [
       "Google AI Pro",
+      "Nano Banana 3",
+      "Omni 1.2 Flash",
+      "Gemini 4 Neon & Hydrogen",
       "Gemini 4 Argon",
       "Gemini Pro 18 ماهه",
       "تحلیل داده با هوش مصنوعی",
@@ -407,12 +413,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "۱. از Gemini Advanced تا Google AI Pro: مدل Gemini 4 Argon چه تحولی ایجاد کرده؟",
         paragraphs: [
-          "گوگل اشتراک پریمیوم مصرفی خود (شناخته‌شده با نام پیشین Gemini Advanced) را اکنون در ساختار شفاف‌تر Google AI (در سطوح Plus، Pro و Ultra) عرضه می‌کند. در پلن استاندارد Google AI Pro، ستون اصلی پردازش بر عهده مدل پرچمدار Gemini 4 Argon است که با معماری بهینه، تحلیل متون طولانی، کدنویسی تمیز و درک هم‌زمان اسناد حجیم را با دقت بسیار بالا انجام می‌دهد.",
+          "گوگل اشتراک پریمیوم مصرفی خود (شناخته‌شده با نام پیشین Gemini Advanced) را اکنون در ساختار شفاف‌تر Google AI (در سطوح Plus، Pro و Ultra) عرضه می‌کند. در پلن Google AI Pro، مجموعه مدل‌های نسل جدید شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen)، اُمنی ۱.۲ فلش (Omni 1.2 Flash) و Gemini 4 Argon قرار گرفته‌اند که پردازش متون طولانی، تولید تصویر و ویدیو، کدنویسی تمیز و تحلیل هم‌زمان اسناد حجیم را با دقت بسیار بالا انجام می‌دهند.",
           "این ظرفیت به شما امکان می‌دهد ده‌ها مقاله PDF، کتاب مرجع دانشگاهی، صورت‌های مالی چندساله یا پوشه‌ای از فایل‌های پروژه را یکجا بارگذاری کنید و در لحظه به پرسش‌های تحلیلی دقیق برسید؛ آن هم با حدود ۴ برابر سهمیه مصرف بیشتر نسبت به نسخه رایگان."
         ],
         callout: {
           title: "پژوهش عمیق با Deep Research و NotebookLM",
-          text: "در پلن Google AI Pro، علاوه‌بر خود Gemini 4 Argon، دسترسی ارتقایافته به ابزار Deep Research و دستیار پژوهشی NotebookLM در اختیار دارید تا منابع متعدد را کنار هم قرار دهید، خلاصه‌های مستند بگیرید و گزارش‌های ساختارمند بسازید."
+          text: "در پلن Google AI Pro، علاوه‌بر مدل‌های نانو بنانای سه (Nano Banana 3)، نئون، هیدروژن و اُمنی ۱.۲ فلش، دسترسی ارتقایافته به ابزار Deep Research و دستیار پژوهشی NotebookLM در اختیار دارید تا منابع متعدد را کنار هم قرار دهید، خلاصه‌های مستند بگیرید و گزارش‌های ساختارمند بسازید."
         }
       },
       {

@@ -71,6 +71,9 @@ export const Route = createFileRoute("/products/")({
     ],
   }),
   loader: async () => await getLiveSiteConfigFn(),
+  headers: () => ({
+    "Cache-Control": "no-store, no-cache, must-revalidate",
+  }),
   component: ProductsPage,
 });
 

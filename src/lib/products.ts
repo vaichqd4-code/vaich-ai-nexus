@@ -220,22 +220,22 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "requiredFieldPlaceholder": "example@gmail.com",
     "variants": [
       {
-        "id": "gpt-ded-1m",
-        "option1": "اکانت اختصاصی روی ایمیل شخصی",
-        "option2": "۱ ماهه",
-        "price": 8200000,
-        "discountPercent": 0,
-        "inStock": true,
-        "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی ایمیل شخصی شما (نسخه ۲۰ دلاری رسمی OpenAI) با حفظ کامل حریم خصوصی گفتگوها و پروژه‌ها."
-      },
-      {
         "id": "gpt-ready-1m",
-        "option1": "اکانت اختصاصی روی ایمیل آماده (تحویل فوری • تک‌کاربره)",
+        "option1": "اکانت پیش‌ساخته تحویل فوری",
         "option2": "۱ ماهه",
         "price": 4350000,
         "discountPercent": 0,
         "inStock": true,
-        "shortNote": "اکانت اختصاصی، خصوصی و تک‌کاربره از پیش فعال‌شده روی ایمیل آماده (تحویل فوری) با دسترسی کامل به تمام امکانات ChatGPT Plus، حفظ کامل حریم خصوصی و امکان تغییر رمز عبور."
+        "shortNote": "اکانت پیش‌ساخته تحویل فوری و تک‌کاربره (کاملاً خصوصی) با دسترسی کامل به جدیدترین مدل‌های GPT-6.1 Sol، GPT-6 Sol، GPT-6 Luna، GPT-6 Astra، Codex و تغییر رمز عبور."
+      },
+      {
+        "id": "gpt-ded-1m",
+        "option1": "اکانت اختصاصی جیمیل شخصی",
+        "option2": "۱ ماهه",
+        "price": 8200000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی جیمیل شخصی شما (نسخه ۲۰ دلاری رسمی OpenAI) با دسترسی کامل به GPT-6.1 Sol، GPT-6 Astra، Codex و حفظ ۱۰۰٪ حریم خصوصی."
       }
     ],
     "features": [
@@ -257,7 +257,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "iconUrl": "/chatgpt-logo.svg",
     "imageFit": "contain",
     "inStock": true,
-    "rating": 4.6,
+    "rating": 4.8,
     "reviewCount": 5,
     "reviews": [
       {
@@ -625,7 +625,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "price": 390000,
     "discountPercent": 0,
     "duration": "دوماهه",
-    "description": "اشتراک رسمی دوماهه Google AI Pro (Gemini Pro)؛ مجهز به مدل‌های پرچمدار نسل جدید Gemini 4 Hydrogen و Gemini 4 Neon، دسترسی تخصصی به Gemini 4 Argon در Google AI Studio، استدلال عمیق و مدل‌های تصمیم‌گیری Deep Reasoning & Decision، دسترسی به محیط برنامه‌نویسی و توسعه Google Antigravity IDE / CLI، پلتفرم ویدیوسازی Google Flow همراه با ۱۰۰۰ کردیت اختصاصی، ۵ ترابایت فضای ابری عظیم Google One و ادغام کامل با Google Workspace.",
+    "description": "اشتراک رسمی دوماهه Google AI Pro (Gemini Pro)؛ مجهز به جدیدترین مدل‌های نسل جدید گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، استدلال عمیق Deep Reasoning & Decision، محیط برنامه‌نویسی Google Antigravity IDE / CLI، پلتفرم ویدیوسازی Google Flow همراه با ۱۰۰۰ کردیت اختصاصی، ۵ ترابایت فضای ابری Google One و ادغام کامل با Google Workspace.",
     "isLifetime": false,
     "featured": false,
     "badgeColor": "purple",
@@ -664,8 +664,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
       }
     ],
     "features": [
-      "دسترسی رسمی Google AI Pro به مدل پرچمدار Gemini 4 Hydrogen و مدل سریع و چندوجهی Gemini 4 Neon",
-      "دسترسی تخصصی به مدل پژوهشی Gemini 4 Argon در محیط Google AI Studio جهت تحلیل داده و پژوهش‌های سنگین",
+      "دسترسی رسمی Google AI Pro به جدیدترین مدل‌های نسل جدید شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)",
+      "دسترسی تخصصی به مدل‌های ویدیویی، تصویری و پژوهشی نسل جدید در محیط Google AI Studio و Gemini App جهت تولید محتوا و تحلیل‌های سنگین",
       "قابلیت استدلال عمیق و مدل‌های تصمیم‌گیری پیشرفته (Deep Reasoning & Decision Models) برای حل مسائل پیچیده منطقی و برنامه‌نویسی",
       "دسترسی کامل و یکپارچه به پلتفرم توسعه هوش مصنوعی Google AI Studio و محیط برنامه‌نویسی نسل جدید Google Antigravity IDE / CLI",
       "دسترسی به پلتفرم ویدیوسازی هوش مصنوعی Google Flow به همراه ۱۰۰۰ کردیت اختصاصی (1000 Flow Credits)",
@@ -840,7 +840,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "price": 690000,
     "discountPercent": 0,
     "duration": "۱۸ ماهه",
-    "description": "اشتراک بلندمدت ۱۸ ماهه فوق‌اقتصادی Google AI Pro (Gemini Pro) ویژه دانشجویان، پژوهشگران و برنامه‌نویسان؛ شامل دسترسی به مدل‌های پرچمدار Gemini 4 Hydrogen و Gemini 4 Neon، مدل تخصصی Gemini 4 Argon در Google AI Studio، مدل‌های تصمیم‌گیری و استدلال عمیق (Deep Reasoning & Decision)، دسترسی به Google Antigravity، Google Flow با ۱۰۰۰ کردیت، امکانات کامل Google Workspace و ۵ ترابایت فضای ابری Google One بدون دغدغه تمدید ماهانه. (توجه: در حال حاضر ظرفیت این پلن تکمیل و ناموجود است).",
+    "description": "اشتراک بلندمدت ۱۸ ماهه فوق‌اقتصادی Google AI Pro (Gemini Pro) ویژه دانشجویان، پژوهشگران و برنامه‌نویسان؛ شامل دسترسی به جدیدترین مدل‌های گوگل یعنی نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، مدل‌های تصمیم‌گیری و استدلال عمیق (Deep Reasoning & Decision)، دسترسی به Google Antigravity، Google Flow با ۱۰۰۰ کردیت، امکانات کامل Google Workspace و ۵ ترابایت فضای ابری Google One بدون دغدغه تمدید ماهانه. (توجه: در حال حاضر ظرفیت این پلن تکمیل و ناموجود است).",
     "isLifetime": false,
     "featured": true,
     "badge": "ویژه",
@@ -873,7 +873,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "features": [
       "وضعیت فعلی: ناموجود (اتمام موقت ظرفیت - امکان رزرو از طریق تلگرام @youneshayati)",
       "اشتراک بلندمدت ۱۸ ماهه با صرفه اقتصادی فوق‌العاده بالا ویژه دانشجویان و پژوهشگران بدون دغدغه تمدید ماهانه",
-      "دسترسی رسمی Google AI Pro به مدل‌های پرچمدار نسل جدید Gemini 4 Hydrogen و Gemini 4 Neon و دسترسی به Gemini 4 Argon در AI Studio",
+      "دسترسی رسمی Google AI Pro به جدیدترین مدل‌های گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)",
       "دسترسی به پلتفرم توسعه هوش مصنوعی Google AI Studio و محیط برنامه‌نویسی هوشمند Google Antigravity IDE / CLI",
       "دسترسی به پلتفرم ویدیوسازی هوش مصنوعی Google Flow به همراه ۱۰۰۰ کردیت اختصاصی (1000 Flow Credits)",
       "مدل‌های تصمیم‌گیری و استدلال عمیق (Deep Reasoning & Decision Models) برای تحلیل داده‌های سنگین و خودکارسازی فرآیندها",
@@ -1543,7 +1543,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   "price": 1150000,
   "discountPercent": 0,
   "duration": "۶ ماهه",
-  "description": "خرید اشتراک اختصاصی ۶ ماهه Google Gemini Plus (جمنای پلاس) روی اکانت شخصی شما؛ همراه با دسترسی رسمی به مدل‌های پیشرفته Gemini، محیط هوشمند Workspace، امکان افزودن تا ۵ کاربر (فمیلی) و ضمانت کامل پایداری و پشتیبانی مستقیم در فروشگاه وایچ.",
+  "description": "خرید اشتراک اختصاصی ۶ ماهه Google Gemini Plus (جمنای پلاس) روی اکانت شخصی شما؛ همراه با دسترسی رسمی به مدل‌های پیشرفته نانو بنانای سه (Nano Banana 3)، نئون (Neon)، هیدروژن (Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، محیط هوشمند Workspace، امکان افزودن تا ۵ کاربر (فمیلی) و ضمانت کامل پایداری و پشتیبانی مستقیم در فروشگاه وایچ.",
   "isLifetime": false,
   "featured": false,
   "badgeColor": "blue",
@@ -2672,12 +2672,17 @@ export async function commitConfigToCloud(config: SiteConfig): Promise<{ success
   return { success: false, error: localError || githubError || "خطا در برقراری ارتباط با سرور" };
 }
 
-const SITE_CONFIG_SYNC_COOLDOWN_MS = 60_000;
+const SITE_CONFIG_SYNC_COOLDOWN_MS = 3_000;
 let inFlightSiteConfigSync: Promise<SiteConfig | null> | null = null;
 let lastSiteConfigSyncAt = 0;
+let lastLocalPublishAt = 0;
 
 export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig | null> {
   if (typeof window === "undefined") return null;
+
+  if (!force && lastLocalPublishAt > 0 && Date.now() - lastLocalPublishAt < 10_000) {
+    return null;
+  }
 
   if (!force && inFlightSiteConfigSync) {
     return inFlightSiteConfigSync;
@@ -2692,11 +2697,10 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
     try {
       let fetchedData: SiteConfig | null = null;
 
-      // 1. Live site-config endpoint from server / disk
+      // 1. Live site-config endpoint from server / disk (always no-store)
       try {
-        const configUrl = force ? `/api/site-config?v=${Date.now()}` : "/api/site-config";
-        const res = await fetch(configUrl, {
-          cache: force ? "no-store" : "no-cache",
+        const res = await fetch(`/api/site-config?v=${Date.now()}`, {
+          cache: "no-store",
         }).catch(() => null);
         if (res && res.ok) {
           const json = await res.json();
@@ -2711,9 +2715,8 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
       // Fallback to static public/site-config.json
       if (!fetchedData) {
         try {
-          const configUrl = force ? `/site-config.json?v=${Date.now()}` : "/site-config.json";
-          const res = await fetch(configUrl, {
-            cache: force ? "no-store" : "no-cache",
+          const res = await fetch(`/site-config.json?v=${Date.now()}`, {
+            cache: "no-store",
           });
           if (res.ok) {
             const json = await res.json();
@@ -2730,7 +2733,7 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
       try {
         const ghRes = await fetch(
           `https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/main/${CONFIG_FILE_PATH}?_t=${Date.now()}`,
-          { signal: AbortSignal.timeout(2500) },
+          { signal: AbortSignal.timeout(2500), cache: "no-store" },
         ).catch(() => null);
         if (ghRes && ghRes.ok) {
           const ghJson = await ghRes.json();
@@ -2752,9 +2755,9 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
         const localUpdatedAt = typeof window !== "undefined" ? localStorage.getItem("vaich_config_updated_at") : null;
         const storedProductsRaw = typeof window !== "undefined" ? localStorage.getItem("vaich_custom_products") : null;
         const hasProductsChanged = !storedProductsRaw || storedProductsRaw !== JSON.stringify(fetchedData.products);
+        const hasTimestampChanged = Boolean(fetchedData.updatedAt && fetchedData.updatedAt !== localUpdatedAt);
 
-        if (!hasProductsChanged && localUpdatedAt && fetchedData.updatedAt && localUpdatedAt === fetchedData.updatedAt) {
-          // Config is up-to-date. Skip redundant localStorage writes and re-renders.
+        if (!force && !hasProductsChanged && !hasTimestampChanged) {
           return fetchedData;
         }
 
@@ -3078,9 +3081,16 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
 
         const result = await commitConfigToCloud(fullConfig);
         if (result.success) {
+          lastLocalPublishAt = Date.now();
+          lastSiteConfigSyncAt = Date.now();
           setLastCloudSync(fullConfig.updatedAt);
           if (typeof window !== "undefined") {
             localStorage.setItem("vaich_config_updated_at", fullConfig.updatedAt);
+            try {
+              const bc = new BroadcastChannel("vaich_config_sync");
+              bc.postMessage({ type: "updated", config: fullConfig });
+              bc.close();
+            } catch {}
           }
         }
         return result;
