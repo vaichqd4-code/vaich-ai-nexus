@@ -481,7 +481,8 @@ function ProductRowSection({
 
       const el = carouselRef.current;
       if (el && !isPausedRef.current) {
-        const segmentWidth = el.scrollWidth / repeatCount;
+        const gapPx = window.innerWidth >= 640 ? 20 : 12;
+        const segmentWidth = (el.scrollWidth + gapPx) / repeatCount;
         if (segmentWidth > el.clientWidth * 0.45) {
           subPixelAcc += speedPxPerSec * dt;
           if (subPixelAcc >= 1) {
@@ -597,12 +598,10 @@ function ProductRowSection({
         onTouchStart={() => pauseTemporarily(3200)}
         onWheel={() => pauseTemporarily(2500)}
         style={{ overflowAnchor: "none", WebkitOverflowScrolling: "touch" }}
-        className="flex overflow-x-auto py-1.5 scrollbar-none overscroll-x-contain"
+        className="flex gap-3 sm:gap-5 overflow-x-auto py-1.5 scrollbar-none overscroll-x-contain"
       >
         {loopedProducts.map((p, idx) => (
-          <div key={`${p.slug}-${idx}`} className="shrink-0 pe-3 sm:pe-5">
-            <ProductCard product={p} variant="carousel" eager={idx < 4 && !deferPaint} />
-          </div>
+          <ProductCard key={`${p.slug}-${idx}`} product={p} variant="carousel" eager={idx < 4 && !deferPaint} />
         ))}
       </div>
     </section>
