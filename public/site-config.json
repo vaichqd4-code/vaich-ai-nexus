@@ -27,9 +27,9 @@
         },
         {
           "id": "gpt-ded-1m",
-          "option1": "اکانت اختصاصی جیمیل اختصاصی",
+          "option1": "اکانت اختصاصی جیمیل شخصی",
           "option2": "۱ ماهه",
-          "price": 7200000,
+          "price": 8200000,
           "discountPercent": 0,
           "inStock": true,
           "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی جیمیل شخصی شما (نسخه ۲۰ دلاری رسمی OpenAI) با دسترسی کامل به GPT-6.1 Sol، GPT-6 Astra، Codex و حفظ ۱۰۰٪ حریم خصوصی."
@@ -54,9 +54,18 @@
       "iconUrl": "/chatgpt-logo.svg",
       "imageFit": "contain",
       "inStock": true,
-      "rating": 4.8,
-      "reviewCount": 4,
+      "rating": 4.7,
+      "reviewCount": 6,
       "reviews": [
+        {
+          "id": "rev-adm-mxkfx1si",
+          "author": "عرفان",
+          "rating": 5,
+          "comment": "ممنون همه چی عالی بود و پشتیبانی خفن بود 🙏🙏🙏♥️",
+          "createdAt": "2026-12-12T13:18:06.930Z",
+          "verified": true,
+          "status": "approved"
+        },
         {
           "id": "rev-gpt-1",
           "author": "farhad",
@@ -90,6 +99,15 @@
           "rating": 5,
           "comment": "تایید شد و سلامت اکانت تا الان کاملا اوکی بوده❤️",
           "createdAt": "2026-10-27T11:20:00.000Z",
+          "verified": true,
+          "status": "approved"
+        },
+        {
+          "id": "rev-gpt-5",
+          "author": "ناشناس",
+          "rating": 4,
+          "comment": "خوب بود ممنون، صدا و مدل های جدید او۱ فعاله",
+          "createdAt": "2026-10-28T13:00:00.000Z",
           "verified": true,
           "status": "approved"
         }
@@ -4775,5 +4793,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-12T13:16:09.507Z"
+  "updatedAt": "2026-12-12T13:18:07.005Z"
 }
