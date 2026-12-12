@@ -55,7 +55,7 @@
       "imageFit": "contain",
       "inStock": true,
       "rating": 4.8,
-      "reviewCount": 5,
+      "reviewCount": 4,
       "reviews": [
         {
           "id": "rev-gpt-1",
@@ -90,15 +90,6 @@
           "rating": 5,
           "comment": "تایید شد و سلامت اکانت تا الان کاملا اوکی بوده❤️",
           "createdAt": "2026-10-27T11:20:00.000Z",
-          "verified": true,
-          "status": "approved"
-        },
-        {
-          "id": "rev-gpt-5",
-          "author": "ناشناس",
-          "rating": 4,
-          "comment": "خوب بود ممنون، صدا و مدل های جدید او۱ فعاله",
-          "createdAt": "2026-10-28T13:00:00.000Z",
           "verified": true,
           "status": "approved"
         }
@@ -4784,5 +4775,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-12T13:13:42.527Z"
+  "updatedAt": "2026-12-12T13:16:09.507Z"
 }
