@@ -26,7 +26,12 @@ export function buildSmartLocalFallbackReply(userText: string, products: any[]):
             .join("\n")
         : `قیمت: ${formatToman(p.price)}`;
 
-    return `📦 **${p.name}**\nوضعیت: ${status}\n${priceText || `قیمت: ${formatToman(p.price)}`}\n\n🔗 مشاهده جزئیات و ثبت سفارش آنلاین:\nhttps://vaich.ir/products/${p.slug}\n\n💬 پشتیبانی انسانی وایچ:\n• واتساپ: https://wa.me/989193872172\n• تلگرام: https://t.me/youneshayati (@youneshayati)\n• تماس مستقیم: 09193872172`;
+    const chatGptNote =
+      p.slug === "chatgpt-plus"
+        ? "\n\n🛡️ نکته فعال‌سازی اختصاصی: به دلیل محدودیت‌های فعلی، برای جلوگیری از خطای فعال‌سازی و کاهش خطر بن شدن (به نفع پایداری اکانت شما)، فعال‌سازی روی ایمیل ایمن و بهینه‌سازی‌شده با کد یک‌بارمصرف انجام و اکانت به‌صورت کاملاً اختصاصی به شما تحویل داده می‌شود."
+        : "";
+
+    return `📦 **${p.name}**\nوضعیت: ${status}\n${priceText || `قیمت: ${formatToman(p.price)}`}${chatGptNote}\n\n🔗 مشاهده جزئیات و ثبت سفارش آنلاین:\nhttps://vaich.ir/products/${p.slug}\n\n💬 پشتیبانی انسانی وایچ:\n• واتساپ: https://wa.me/989193872172\n• تلگرام: https://t.me/youneshayati (@youneshayati)\n• تماس مستقیم: 09193872172`;
   };
 
   if (q.includes("chatgpt") || q.includes("چت جی") || q.includes("جي پي") || q.includes("اوپن")) {

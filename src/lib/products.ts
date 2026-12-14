@@ -206,13 +206,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
   {
     "slug": "chatgpt-plus",
     "name": "ChatGPT Plus",
-    "price": 4350000,
+    "price": 5200000,
     "discountPercent": 0,
     "duration": "۱ ماهه",
     "description": "اشتراک قانونی و اختصاصی ChatGPT Plus شرکت OpenAI (پلن رسمی ۲۰ دلاری)؛ مجهز به مدل‌های پرچمدار و جدید GPT-6.1 Sol و GPT-6 Sol، مدل سریع GPT-6 Luna، دسترسی تخصصی GPT-6 Astra در محیط‌های Codex و ChatGPT Work، بوم تعاملی Canvas، فضای کاری Prism، پژوهش عمیق Deep Research و حالت صوتی زنده Advanced Voice Mode.",
     "isLifetime": false,
-    "featured": false,
-    "badgeColor": "purple",
+    "featured": true,
+    "badge": "آفر ویژه 🔥",
+    "badgeColor": "fire",
     "categoryId": "ai",
     "variantOption1Label": "نوع اکانت",
     "variantOption2Label": "مدت زمان",
@@ -220,22 +221,13 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "requiredFieldPlaceholder": "example@gmail.com",
     "variants": [
       {
-        "id": "gpt-ready-1m",
-        "option1": "اکانت پیش‌ساخته تحویل فوری",
-        "option2": "۱ ماهه",
-        "price": 4350000,
-        "discountPercent": 0,
-        "inStock": true,
-        "shortNote": "اکانت پیش‌ساخته تحویل فوری و تک‌کاربره (کاملاً خصوصی) با دسترسی کامل به جدیدترین مدل‌های GPT-6.1 Sol، GPT-6 Sol، GPT-6 Luna، GPT-6 Astra، Codex و تغییر رمز عبور."
-      },
-      {
         "id": "gpt-ded-1m",
         "option1": "اکانت اختصاصی جیمیل شخصی",
         "option2": "۱ ماهه",
-        "price": 8200000,
+        "price": 5200000,
         "discountPercent": 0,
         "inStock": true,
-        "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی جیمیل شخصی شما (نسخه ۲۰ دلاری رسمی OpenAI) با دسترسی کامل به GPT-6.1 Sol، GPT-6 Astra، Codex و حفظ ۱۰۰٪ حریم خصوصی."
+        "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی جیمیل شخصی یا ایمیل بهینه‌سازی‌شده اختصاصی با کد یک‌بارمصرف امن (نسخه ۲۰ دلاری رسمی OpenAI) جهت کاهش ریسک بن شدن و حفظ ۱۰۰٪ حریم خصوصی."
       }
     ],
     "features": [
@@ -250,14 +242,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
     ],
     "purchaseInfo": [
       "اشتراک رسمی ChatGPT Plus (نسخه ۲۰ دلاری) به مدت ۳۰ روز کامل با ضمانت فعال‌سازی قانونی و تحویل سالم اولیه ارائه می‌شود.",
-      "فعال‌سازی اختصاصی روی ایمیل کاربر یا اکانت شخصی؛ تمام گفتگوها، پروژه‌ها و حافظه شما کاملاً خصوصی و محفوظ باقی می‌ماند.",
+      "به دلیل شرایط و محدودیت‌های فعلی، پس از پرداخت در صورت نیاز به منظور جلوگیری از خطای فعال‌سازی و کاهش خطر بن شدن، فعال‌سازی روی ایمیل‌های ایمن و بهینه‌سازی‌شده با کد یک‌بارمصرف انجام و اکانت به‌صورت کاملاً اختصاصی و تک‌کاربره به شما تحویل داده می‌شود.",
       "نکته مهم نگهداری اکانت: حفظ پایداری اشتراک پس از تحویل به استفاده از IP پایدار و تمیز، عدم جابه‌جایی مداوم VPN، عدم اشتراک‌گذاری اکانت و رعایت قوانین OpenAI بستگی دارد.",
       "پشتیبانی سریع در تلگرام برای راهنمایی راه‌اندازی اولیه و نکات پیشگیری از محدودیت."
     ],
     "iconUrl": "/chatgpt-logo.svg",
     "imageFit": "contain",
     "inStock": true,
-    "rating": 4.8,
+    "rating": 4.9,
     "reviewCount": 5,
     "reviews": [
       {

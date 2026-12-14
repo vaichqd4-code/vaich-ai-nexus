@@ -95,7 +95,13 @@ export const Route = createFileRoute("/products/$slug")({
     let description: string;
     let keywords: string;
 
-    if (product.slug === "telegram-premium") {
+    if (product.slug === "chatgpt-plus") {
+      title = "خرید اکانت اختصاصی ChatGPT Plus | آفر ویژه ۵,۲۰۰,۰۰۰ تومان | VAICH";
+      description =
+        "خرید اشتراک قانونی و اختصاصی چت‌جی‌پی‌تی پلاس (ChatGPT Plus) ۱ ماهه با آفر ویژه ۵,۲۰۰,۰۰۰ تومان؛ دسترسی کامل به GPT-6.1 Sol، GPT-6 Astra، Codex و Canvas با فعال‌سازی امن و کاهش ریسک بن شدن در فروشگاه وایچ.";
+      keywords =
+        "خرید اکانت ChatGPT Plus, خرید چت جی پی تی پلاس, اکانت اختصاصی چت جی پی تی, قیمت ChatGPT Plus, خرید اشتراک OpenAI, اکانت اختصاصی جیمیل شخصی ChatGPT, وایچ";
+    } else if (product.slug === "telegram-premium") {
       title = "خرید اشتراک تلگرام پرمیوم (۱ تا ۱۲ ماهه) | گیفت رسمی بدون رمز | VAICH";
       description =
         "خرید قانونی و فوری اشتراک تلگرام پرمیوم (Telegram Premium) ۱، ۳، ۶ و ۱۲ ماهه از طریق گیفت رسمی تلگرام صرفاً با آیدی (@Username) بدون نیاز به رمز عبور و با ضمانت کامل در فروشگاه وایچ.";

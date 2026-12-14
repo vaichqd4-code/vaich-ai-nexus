@@ -5,7 +5,7 @@
 ## اطلاعات اعتماد و تماس رسمی
 - وب‌سایت: https://vaich.ir
 - نماد اعتماد: دارای اینماد (eNamad) رسمی و ثبت‌شده در ترب (Torob)
-- تحویل: فعال‌سازی قانونی و فوری روی ایمیل یا جیمیل شخصی (همراه با گزینه اکانت پیش‌ساخته تحویل فوری برای ChatGPT Plus)
+- تحویل: فعال‌سازی قانونی و اختصاصی روی ایمیل شخصی یا ایمیل بهینه‌سازی‌شده اختصاصی با کد یک‌بارمصرف امن (کاهش حداکثری خطر بن شدن اکانت)
 - ایمیل پشتیبانی: vaichstudio@gmail.com
 - واتساپ و تماس مستقیم: 09193872172 (https://wa.me/989193872172)
 - پشتیبانی تلگرام: @youneshayati (https://t.me/youneshayati)
@@ -61,21 +61,14 @@
 - [راهنمای خرید اشتراک Netflix 4K و Spotify Premium روی ایمیل شخصی بدون قطعی در ایران](https://vaich.ir/blog/netflix-spotify-premium-iran-buying-guide-2026)
 - [چطور بدون تحریم و بدون بن شدن از ابزارهای هوش مصنوعی در ایران استفاده کنیم؟ (راهنمای IP ثابت)](https://vaich.ir/blog/ai-vpn-ip-security-prevent-account-lock-2026)
 - [برنامه‌ریزی علمی کنکور و دانشگاه با پلنر تحصیلی وایچ؛ بودجه‌بندی، مرور فاصله‌دار و تحلیل آزمون](https://vaich.ir/blog/vaich-study-planner-konkur-university-success)
-- [مقایسه جامع هوش‌های مصنوعی ۲۰۲۶: ChatGPT Plus، Super Grok، Gemini Plus یا Higgsfield AI؟](https://vaich.ir/blog/best-ai-subscriptions-2026-chatgpt-grok-gemini-higgsfield)
-- [برنامه‌ریزی علمی و افزایش تمرکز با پلنر دیجیتال: راهنمای Life Planner و Study Planner](https://vaich.ir/blog/scientific-planning-digital-planner-life-study-2026)
-- [راهنمای خرید اشتراک CapCut Pro، Netflix و Spotify Premium بدون قطعی در ایران](https://vaich.ir/blog/capcut-pro-netflix-spotify-buying-guide-2026)
-- [بهترین روش برنامه‌ریزی روزانه و ردیابی عادت‌ها در گوگل‌شیت (راهنمای خرید پلنر دیجیتال فارسی)](https://vaich.ir/blog/daily-planning-habit-tracker-google-sheets-2026)
-- [افزایش تمرکز و بهره‌وری دانشجویان و فریلنسرها با پلنر هوشمند گوگل‌شیت](https://vaich.ir/blog/student-freelancer-productivity-google-sheets-2026)
-- [راهنمای پلنر مالی و هدف‌گذاری شخصی در گوگل‌شیت؛ کنترل هزینه‌ها و پس‌انداز هوشمند](https://vaich.ir/blog/financial-goal-planning-google-sheets-2026)
 
 ## جزئیات کامل قیمت‌ها و پلن‌ها
 
 ### ChatGPT Plus (https://vaich.ir/products/chatgpt-plus)
-- امتیاز: 4.8/5 | وضعیت: موجود
+- امتیاز: 4.9/5 | وضعیت: موجود
 - توضیحات: اشتراک قانونی و اختصاصی ChatGPT Plus شرکت OpenAI (پلن رسمی ۲۰ دلاری)؛ مجهز به مدل‌های پرچمدار و جدید GPT-6.1 Sol و GPT-6 Sol، مدل سریع GPT-6 Luna، دسترسی تخصصی GPT-6 Astra در محیط‌های Codex و ChatGPT Work، بوم تعاملی Canvas، فضای کاری Prism، پژوهش عمیق Deep Research و حالت صوتی زنده Advanced Voice Mode.
 - ویژگی‌ها: مدل‌های اصلی پلن Plus: جدیدترین مدل متعادل و قدرتمند GPT-6.1 Sol به همراه GPT-6 Sol (با قابلیت استدلال Medium و High) و مدل فوق‌سریع GPT-6 Luna | دسترسی به GPT-6 Astra در محیط‌های تخصصی Codex و ChatGPT Work با سهمیه ۵ ساعته چرخشی (نسخه دائمی GPT-6 Pro و ایجنت Dots مخصوص پلن Pro است) | پنجره کانتکست تا ۲۵۶,۰۰۰ توکن در حالت استدلال و ۵۴,۰۰۰ توکن در حالت پاسخ‌دهی سریع (Instant) برای پردازش اسناد و کدها | محیط کاری نوین Prism و بوم تعاملی Canvas: ویرایش هم‌زمان اسناد، مقالات و کدهای برنامه‌نویسی در پنل کناری بدون نیاز به تکرار پرامپت
-  * اکانت پیش‌ساخته تحویل فوری / ۱ ماهه: 4,350,000 تومان (موجود)
-  * اکانت اختصاصی جیمیل شخصی / ۱ ماهه: 8,200,000 تومان (موجود)
+  * اکانت اختصاصی جیمیل شخصی / ۱ ماهه: 5,200,000 تومان (موجود)
 
 ### پلنر برنامه‌ریزی(استاندارد) (https://vaich.ir/products/vaich-life-planner)
 - امتیاز: 4.9/5 | وضعیت: موجود
