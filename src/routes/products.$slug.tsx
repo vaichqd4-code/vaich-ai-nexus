@@ -101,6 +101,30 @@ export const Route = createFileRoute("/products/$slug")({
         "خرید اشتراک قانونی و اختصاصی چت‌جی‌پی‌تی پلاس (ChatGPT Plus) ۱ ماهه با آفر ویژه ۵,۲۰۰,۰۰۰ تومان؛ دسترسی کامل به GPT-6.1 Sol، GPT-6 Astra، Codex و Canvas با فعال‌سازی امن و کاهش ریسک بن شدن در فروشگاه وایچ.";
       keywords =
         "خرید اکانت ChatGPT Plus, خرید چت جی پی تی پلاس, اکانت اختصاصی چت جی پی تی, قیمت ChatGPT Plus, خرید اشتراک OpenAI, اکانت اختصاصی جیمیل شخصی ChatGPT, وایچ";
+    } else if (product.slug === "gemini" || product.slug === "gemini-pro") {
+      title = `خرید اشتراک ${product.name} | Nano Banana 3، نئون، هیدروژن و Omni 1.2 Flash | VAICH`;
+      description =
+        "خرید قانونی اشتراک Google AI Pro (جمنای پرو) روی جیمیل شخصی؛ دسترسی کامل به مدل‌های جدید نانو بنانای سه (Nano Banana 3)، Gemini 4 Neon، Gemini 4 Hydrogen، اُمنی ۱.۲ فلش (Omni 1.2 Flash)، ۵ ترابایت Google One و Antigravity.";
+      keywords =
+        "خرید اشتراک Gemini Pro, خرید جمنای پرو, Nano Banana 3, Omni 1.2 Flash, Gemini 4 Hydrogen, Gemini 4 Neon, Google AI Pro, نانو بنانا سه, امنی ۱.۲ فلش, وایچ";
+    } else if (product.slug === "gemini-plus") {
+      title = "خرید اشتراک جمنای پلاس (Gemini Plus) ۶ ماهه فمیلی روی جیمیل شخصی | VAICH";
+      description =
+        "خرید اشتراک قانونی ۶ ماهه Gemini Plus با امکان افزودن ۵ کاربر (فمیلی)، دسترسی به مدل‌های جدید Nano Banana 3، نئون، هیدروژن و Omni 1.2 Flash در اکوسیستم گوگل وایچ.";
+      keywords =
+        "خرید Gemini Plus, خرید جمنای پلاس, اشتراک جمنای پلاس فمیلی, Nano Banana 3, Gemini 4, فضای ابری گوگل, وایچ";
+    } else if (product.slug === "claude") {
+      title = "خرید اکانت Claude Pro قانونی | Sonnet 5.5، Opus 5.5 و Claude Code | VAICH";
+      description =
+        "خرید اشتراک قانونی و اختصاصی Claude Pro روی ایمیل شخصی؛ دسترسی به Claude Sonnet 5.5، Opus 5.5، Haiku 5.5، پنجره ۱ میلیون توکنی، Artifacts و ابزار برنامه‌نویسی Claude Code در فروشگاه وایچ.";
+      keywords =
+        "خرید اکانت Claude Pro, خرید کلود پرو, قیمت اشتراک Claude Pro, Claude Sonnet 5.5, Claude Code, اکانت اختصاصی آنتروپیک, وایچ";
+    } else if (product.slug === "super-grok") {
+      title = "خرید اشتراک Super Grok سوپر گروک xAI | DeepSearch و تولید تصویر | VAICH";
+      description =
+        "خرید قانونی اکانت Super Grok (سوپر گروک xAI) روی جیمیل شخصی یا اکانت آماده؛ دسترسی کامل به مدل‌های استدلالی Grok Think، جستجوی زنده DeepSearch و تولید تصویر پیشرفته با تحویل سریع در وایچ.";
+      keywords =
+        "خرید اشتراک Super Grok, خرید اکانت سوپر گروک, قیمت Super Grok, Grok Think, DeepSearch xAI, اکانت گروک پرمیوم, وایچ";
     } else if (product.slug === "telegram-premium") {
       title = "خرید اشتراک تلگرام پرمیوم (۱ تا ۱۲ ماهه) | گیفت رسمی بدون رمز | VAICH";
       description =

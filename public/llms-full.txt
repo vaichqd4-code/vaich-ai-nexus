@@ -1,6 +1,6 @@
 # وایچ (Vaich) — فروشگاه قانونی اشتراک‌های هوش مصنوعی و پلنرهای دیجیتال
 
-> مرجع تخصصی خرید قانونی اشتراک‌های هوش مصنوعی (ChatGPT Plus، Claude Pro، Gemini Pro، Super Grok، Higgsfield AI)، اشتراک‌های طراحی و سرگرمی (Canva Pro، CapCut Pro، Netflix، Spotify، Telegram Premium و Stars) و پلنرهای هوشمند دیجیتال گوگل‌شیت در ایران.
+> مرجع تخصصی خرید قانونی اشتراک‌های هوش مصنوعی (ChatGPT Plus، Claude Pro، Gemini Pro با Nano Banana 3 و Omni 1.2 Flash، Super Grok، Higgsfield AI)، اشتراک‌های طراحی و سرگرمی (Canva Pro، CapCut Pro، Netflix، Spotify، Telegram Premium و Stars) و پلنرهای هوشمند دیجیتال گوگل‌شیت در ایران.
 
 ## اطلاعات اعتماد و تماس رسمی
 - وب‌سایت: https://vaich.ir
@@ -28,10 +28,10 @@
 - [اشتراک اسپاتیفای پرمیوم Spotify Premium](https://vaich.ir/products/spotify): خرید قانونی اکانت اسپاتیفای پرمیوم (Spotify Premium) روی ایمیل شخصی شما؛ پخش نامحدود موسیقی و پادکست با بالاترین کیفیت 320kbps بدون تبلیغات، دانلود آفلاین و اسکیپ نامحدود در گوشی، کامپیوتر و خودرو با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.
 
 ## مقالات و راهنماهای تخصصی
-- [مقایسه پرچمداران AI نوامبر ۲۰۲۶: ChatGPT Plus، Claude Pro و Google AI Pro](https://vaich.ir/blog/flagship-ai-models-comparison)
+- [مقایسه پرچمداران AI دسامبر ۲۰۲۶ / آذر ۱۴۰۵: ChatGPT Plus، Claude Pro و Gemini Pro](https://vaich.ir/blog/flagship-ai-models-comparison)
 - [تفاوت نسخه رایگان با ChatGPT Plus و Claude Pro در ۲۰۲۶](https://vaich.ir/blog/ai-free-vs-plus-comparison)
 - [چرا پلنر گوگل‌شیت VAICH پایدارتر از اپلیکیشن‌های پیچیده است؟](https://vaich.ir/blog/how-google-sheets-planner-transforms-habits-goals)
-- [بررسی Google AI Pro (Gemini Pro) در ۲۰۲۶: Gemini 4 Argon و ۵ ترابایت فضا](https://vaich.ir/blog/gemini-2-million-context-window-big-data-analysis)
+- [بررسی Google AI Pro (Gemini Pro) در دسامبر ۲۰۲۶: Nano Banana 3، نئون، هیدروژن، Omni 1.2 Flash و ۵ ترابایت فضا](https://vaich.ir/blog/gemini-2-million-context-window-big-data-analysis)
 - [شکست اهمال‌کاری با پلنر دیجیتال گوگل‌شیت](https://vaich.ir/blog/defeat-procrastination-google-sheets-planner)
 - [برنامه‌ریزی درسی هوشمند؛ پلنر دیجیتال بهتر است یا دفتر کاغذی؟](https://vaich.ir/blog/best-study-planning-methods-digital-vs-paper)
 - [ساخت روتین روزانه پایدار؛ جایگزینی سیستم به جای انگیزه](https://vaich.ir/blog/daily-motivational-habits-powerful-routine)
@@ -49,14 +49,14 @@
 - [بهترین ابزارها و هوش مصنوعی‌های رایگان و حرفه‌ای برای افزایش بهره‌وری، یادگیری و تولید محتوا در سال ۱۴۰۵](https://vaich.ir/blog/best-ai-tools-productivity-learning-content-1405)
 - [چطور بر اهمال‌کاری و بی‌انگیزگی غلبه کنیم؟ تکنیک‌های علمی عادت‌سازی و نظم شخصی](https://vaich.ir/blog/overcome-procrastination-habit-building-discipline)
 - [راهنمای جامع خرید و استفاده بهینه از اشتراک‌های هوش مصنوعی (ChatGPT، Gemini، Claude و ابزارهای طراحی) در ایران](https://vaich.ir/blog/buy-use-ai-subscriptions-iran-complete-guide)
-- [خرید اکانت ChatGPT Plus در ایران (راهنمای جامع ۱۴۰۵ / ۲۰۲۶ + قیمت و تفاوت پلن اختصاصی)](https://vaich.ir/blog/chatgpt-plus-buying-guide-iran-2026)
+- [خرید اکانت اختصاصی ChatGPT Plus در ایران (آفر ویژه ۵,۲۰۰,۰۰۰ تومان • آپدیت دسامبر ۲۰۲۶)](https://vaich.ir/blog/chatgpt-plus-buying-guide-iran-2026)
 - [خرید اشتراک Claude Pro و بررسی تخصصی برای برنامه‌نویسی و تولید محتوا (۲۰۲۶)](https://vaich.ir/blog/claude-pro-coding-writing-review-2026)
-- [تفاوت Gemini Pro و Gemini Plus چیست؟ کدام اشتراک گوگل برای شما بهتر است؟](https://vaich.ir/blog/gemini-pro-vs-gemini-plus-comparison-2026)
+- [تفاوت Gemini Pro و Gemini Plus چیست؟ بررسی Nano Banana 3 و Omni 1.2 Flash در دسامبر ۲۰۲۶](https://vaich.ir/blog/gemini-pro-vs-gemini-plus-comparison-2026)
 - [خرید اشتراک Super Grok (سوپر گروک xAI)؛ بررسی DeepSearch، تولید تصویر و قیمت در ایران](https://vaich.ir/blog/super-grok-xai-review-buying-guide-2026)
 - [آموزش و خرید اکانت Higgsfield AI؛ ساخت ویدیوهای سینمایی و VFX با هوش مصنوعی](https://vaich.ir/blog/higgsfield-ai-cinema-video-generation-guide)
 - [خرید اکانت CapCut Pro قانونی؛ آموزش تدوین حرفه‌ای، حذف پس‌زمینه و زیرنویس فارسی خودکار](https://vaich.ir/blog/capcut-pro-editing-ai-features-guide-2026)
 - [راهنمای کامل پلنر لایف‌استایل وایچ (Vaich Lifestyle Planner)؛ مدیریت زمان، عادت‌ها و مالی](https://vaich.ir/blog/vaich-lifestyle-planner-google-sheets-guide)
-- [بهترین هوش مصنوعی برای برنامه‌نویسی در ۲۰۲۶؛ مقایسه عملی ChatGPT Codex، Claude Code و Gemini](https://vaich.ir/blog/best-ai-for-programming-codex-claude-gemini-2026)
+- [بهترین هوش مصنوعی برای برنامه‌نویسی دسامبر ۲۰۲۶؛ مقایسه ChatGPT Codex، Claude Code و Gemini 4](https://vaich.ir/blog/best-ai-for-programming-codex-claude-gemini-2026)
 - [بهترین هوش مصنوعی برای تولید محتوا، سئو و کپی‌رایتینگ فارسی در ۲۰۲۶](https://vaich.ir/blog/ai-content-creation-copywriting-persian-2026)
 - [راهنمای خرید اشتراک Netflix 4K و Spotify Premium روی ایمیل شخصی بدون قطعی در ایران](https://vaich.ir/blog/netflix-spotify-premium-iran-buying-guide-2026)
 - [چطور بدون تحریم و بدون بن شدن از ابزارهای هوش مصنوعی در ایران استفاده کنیم؟ (راهنمای IP ثابت)](https://vaich.ir/blog/ai-vpn-ip-security-prevent-account-lock-2026)
@@ -68,7 +68,7 @@
 - امتیاز: 4.9/5 | وضعیت: موجود
 - توضیحات: اشتراک قانونی و اختصاصی ChatGPT Plus شرکت OpenAI (پلن رسمی ۲۰ دلاری)؛ مجهز به مدل‌های پرچمدار و جدید GPT-6.1 Sol و GPT-6 Sol، مدل سریع GPT-6 Luna، دسترسی تخصصی GPT-6 Astra در محیط‌های Codex و ChatGPT Work، بوم تعاملی Canvas، فضای کاری Prism، پژوهش عمیق Deep Research و حالت صوتی زنده Advanced Voice Mode.
 - ویژگی‌ها: مدل‌های اصلی پلن Plus: جدیدترین مدل متعادل و قدرتمند GPT-6.1 Sol به همراه GPT-6 Sol (با قابلیت استدلال Medium و High) و مدل فوق‌سریع GPT-6 Luna | دسترسی به GPT-6 Astra در محیط‌های تخصصی Codex و ChatGPT Work با سهمیه ۵ ساعته چرخشی (نسخه دائمی GPT-6 Pro و ایجنت Dots مخصوص پلن Pro است) | پنجره کانتکست تا ۲۵۶,۰۰۰ توکن در حالت استدلال و ۵۴,۰۰۰ توکن در حالت پاسخ‌دهی سریع (Instant) برای پردازش اسناد و کدها | محیط کاری نوین Prism و بوم تعاملی Canvas: ویرایش هم‌زمان اسناد، مقالات و کدهای برنامه‌نویسی در پنل کناری بدون نیاز به تکرار پرامپت
-  * اکانت اختصاصی جیمیل شخصی / ۱ ماهه: 5,200,000 تومان (موجود)
+  * اکانت اختصاصی جیمیل اختصاصی / ۱ ماهه: 5,200,000 تومان (موجود)
 
 ### پلنر برنامه‌ریزی(استاندارد) (https://vaich.ir/products/vaich-life-planner)
 - امتیاز: 4.9/5 | وضعیت: موجود
@@ -86,8 +86,8 @@
 - ویژگی‌ها: دسترسی رسمی Google AI Pro به جدیدترین مدل‌های نسل جدید شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash) | دسترسی تخصصی به مدل پژوهشی Gemini 4 Argon در محیط Google AI Studio جهت تحلیل داده و پژوهش‌های سنگین | قابلیت استدلال عمیق و مدل‌های تصمیم‌گیری پیشرفته (Deep Reasoning & Decision Models) برای حل مسائل پیچیده منطقی و برنامه‌نویسی | دسترسی کامل و یکپارچه به پلتفرم توسعه هوش مصنوعی Google AI Studio و محیط برنامه‌نویسی نسل جدید Google Antigravity IDE / CLI
   * فمیلی پرو / ۱ ماهه: 480,000 تومان (موجود)
   * فمیلی پرو / ۲ ماهه: 620,000 تومان (موجود)
-  * جمنای پلاس (فمیلی) / ۱ ماهه: 250,000 تومان (موجود)
-  * جمنای پلاس (فمیلی) / ۲ ماهه: 360,000 تومان (موجود)
+  * جمنای پلاس (فمیلی) / ۱ ماهه: 250,000 تومان (ناموجود)
+  * جمنای پلاس (فمیلی) / ۲ ماهه: 360,000 تومان (ناموجود)
   * اختصاصی پرو / دوماهه: 0 تومان (ناموجود)
   * جمنای پلاس (اختصاصی) / ناموجود: 0 تومان (ناموجود)
 
@@ -150,11 +150,11 @@
   * فعال‌سازی روی جیمیل شخصی / ۱ ماهه: 3,900,000 تومان (موجود)
 
 ### خرید اشتراک جمنای پلاس (Gemini Plus) (https://vaich.ir/products/gemini-plus)
-- امتیاز: 4.8/5 | وضعیت: موجود
+- امتیاز: 4.8/5 | وضعیت: ناموجود
 - توضیحات: خرید اشتراک اختصاصی ۶ ماهه Google Gemini Plus (جمنای پلاس) روی اکانت شخصی شما؛ همراه با دسترسی رسمی به مدل‌های پیشرفته نانو بنانای سه (Nano Banana 3)، نئون (Neon)، هیدروژن (Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، محیط هوشمند Workspace، امکان افزودن تا ۵ کاربر (فمیلی) و ضمانت کامل پایداری و پشتیبانی مستقیم در فروشگاه وایچ.
 - ویژگی‌ها: اشتراک اقتصادی و بلندمدت ۶ ماهه Google Gemini Plus با فعال‌سازی قانونی و مطمئن | امکان اضافه کردن تا ۵ کاربر دیگر (Family Group) برای استفاده اشتراکی و خانوادگی | دسترسی به مدل‌های قدرتمند Gemini برای تولید متن، خلاصه‌سازی، کدنویسی و تحلیل اسناد | یکپارچگی کامل با سرویس‌های گوگل و عملکرد روان روی موبایل، دسکتاپ و وب
-  * فمیلی (فعال‌سازی روی ایمیل شخصی) / ۱ ماهه: 250,000 تومان (موجود)
-  * فمیلی (فعال‌سازی روی ایمیل شخصی) / ۲ ماهه: 360,000 تومان (موجود)
+  * فمیلی (فعال‌سازی روی ایمیل شخصی) / ۱ ماهه: 250,000 تومان (ناموجود)
+  * فمیلی (فعال‌سازی روی ایمیل شخصی) / ۲ ماهه: 360,000 تومان (ناموجود)
   * اختصاصی / ناموجود: 0 تومان (ناموجود)
 
 ### اشتراک Higgsfield AI ساخت ویدیو سینمایی (https://vaich.ir/products/higgsfield-ai)

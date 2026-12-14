@@ -64,14 +64,14 @@ export const BLOG_POSTS: BlogPost[] = [
       "ai-models-comparison",
       "gpt-6-astra-vs-claude-sonnet-gemini"
     ],
-    title: "مقایسه پرچمداران AI نوامبر ۲۰۲۶: ChatGPT Plus، Claude Pro و Google AI Pro",
-    excerpt: "کدام اشتراک برای کدنویسی، تحقیق یا کار روزانه به‌صرفه‌تر است؟ مقایسه واقعی GPT-6.1 Sol، Claude 5.5 و Gemini 4 Argon.",
+    title: "مقایسه پرچمداران AI دسامبر ۲۰۲۶ / آذر ۱۴۰۵: ChatGPT Plus، Claude Pro و Gemini Pro",
+    excerpt: "کدام اشتراک هوش مصنوعی در پایان ۲۰۲۶ به‌صرفه‌تر است؟ مقایسه واقعی GPT-6.1 Sol و Codex، Claude Sonnet 5.5 و مدل‌های جدید گوگل (Nano Banana 3، نئون، هیدروژن و Omni 1.2 Flash).",
     category: "هوش مصنوعی",
     readTime: "۱۴ دقیقه",
     date: "۲۱ آبان ۱۴۰۵",
     publishIsoDate: "2026-11-12T10:00:00+03:30",
-    lastUpdatedDate: "۲۱ آبان ۱۴۰۵",
-    lastUpdatedIsoDate: "2026-11-12T10:00:00+03:30",
+    lastUpdatedDate: "۲۴ آذر ۱۴۰۵",
+    lastUpdatedIsoDate: "2026-12-14T15:55:00+03:30",
     coverImage: "/blog/ai-models-comparison.webp",
     targetProductType: "ai",
     keywords: [
@@ -82,7 +82,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Gemini 4 Neon & Hydrogen",
       "Gemini 4 Argon",
       "Google AI Pro",
-      "مقایسه هوش مصنوعی نوامبر ۲۰۲۶",
+      "مقایسه هوش مصنوعی دسامبر ۲۰۲۶",
       "Adaptive Thinking",
       "خرید اکانت Claude Pro",
       "خرید ChatGPT Plus",
@@ -96,7 +96,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     sections: [
       {
-        heading: "۱. تصویر واقعی رقابت هوش مصنوعی در نوامبر ۲۰۲۶",
+        heading: "۱. تصویر واقعی رقابت هوش مصنوعی در دسامبر ۲۰۲۶",
         paragraphs: [
           "فضای ابزارهای هوش مصنوعی در پایان سال ۲۰۲۶ از مرحله چت‌بات‌های ساده عبور کرده و به محیط‌های کاری چندمنظوره تبدیل شده است. هر سه پلتفرم اصلی اکنون به‌جای تکیه بر یک مدل واحد، خانواده مدل‌های تخصصی برای سرعت، کدنویسی و استدلال عمیق ارائه می‌کنند.",
           "اما مهم‌تر از تیترهای تبلیغاتی، شناخت دقیق تفاوت سطح اشتراک‌ها است: آن‌چه در اشتراک‌های پایه ۲۰ دلاری (ChatGPT Plus، Claude Pro و Google AI Pro) دریافت می‌کنید با پلن‌های گران‌قیمت‌تر Pro، Max و Ultra تفاوت دارد. در این راهنما دقیقاً مشخص می‌کنیم هر پلن استاندارد چه مدل‌ها و محدودیت‌هایی دارد تا دقیقاً بر اساس نیاز واقعی خود انتخاب کنید."
@@ -152,12 +152,12 @@ export const BLOG_POSTS: BlogPost[] = [
         ]
       },
       {
-        heading: "۵. جدول مقایسه عملی سه اشتراک پایه در نوامبر ۲۰۲۶",
+        heading: "۵. جدول مقایسه عملی سه اشتراک پایه در دسامبر ۲۰۲۶",
         paragraphs: [
           "به جای اعداد تبلیغاتی غیرشفاف، جدول زیر قابلیت‌ها و مشخصات واقعی هر سه اشتراک پایه را با هم مقایسه می‌کند تا بر اساس کاربرد واقعی تصمیم بگیرید:"
         ],
         table: {
-          caption: "مقایسه مشخصات واقعی اشتراک‌های پایه (۲٠ دلاری) در نوامبر ۲۰۲۶",
+          caption: "مقایسه مشخصات واقعی اشتراک‌های پایه (۲۰ دلاری) در دسامبر ۲۰۲۶",
           headers: ["ویژگی / معیار کاربردی", "ChatGPT Plus", "Claude Pro", "Google AI Pro (Gemini)"],
           rows: [
             ["مدل‌های اصلی در دسترس", "GPT-6.1 Sol، GPT-6 Sol، Luna، Codex Astra (۵ ساعته)", "Sonnet 5.5، Opus 5.5، Haiku 5.5", "Nano Banana 3، Neon، Hydrogen، Omni 1.2 Flash و Deep Research"],
@@ -381,14 +381,14 @@ export const BLOG_POSTS: BlogPost[] = [
       "gemini-4-argon-2m-context-astra",
       "gemini-big-data-analysis"
     ],
-    title: "بررسی Google AI Pro (Gemini Pro) در ۲۰۲۶: Gemini 4 Argon و ۵ ترابایت فضا",
-    excerpt: "آشنایی با امکانات Google AI Pro: مدل پرچمدار Gemini 4 Argon، ادغام با جیمیل و داکس، NotebookLM و ۵ ترابایت Google One.",
+    title: "بررسی Google AI Pro (Gemini Pro) در دسامبر ۲۰۲۶: Nano Banana 3، نئون، هیدروژن، Omni 1.2 Flash و ۵ ترابایت فضا",
+    excerpt: "آشنایی با جدیدترین مدل‌های Google AI Pro: نانو بنانای سه (Nano Banana 3)، Gemini 4 Neon، Gemini 4 Hydrogen، اُمنی ۱.۲ فلش (Omni 1.2 Flash)، ادغام با جیمیل و داکس، NotebookLM و ۵ ترابایت Google One.",
     category: "هوش مصنوعی",
     readTime: "۱۰ دقیقه",
     date: "۲۱ آبان ۱۴۰۵",
     publishIsoDate: "2026-11-12T10:30:00+03:30",
-    lastUpdatedDate: "۲۱ آبان ۱۴۰۵",
-    lastUpdatedIsoDate: "2026-11-12T10:30:00+03:30",
+    lastUpdatedDate: "۲۴ آذر ۱۴۰۵",
+    lastUpdatedIsoDate: "2026-12-14T15:55:00+03:30",
     coverImage: "/blog/ai-tools-productivity.webp",
     targetProductType: "ai",
     keywords: [
@@ -1821,14 +1821,14 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 {
   "slug": "chatgpt-plus-buying-guide-iran-2026",
-  "title": "خرید اکانت ChatGPT Plus در ایران (راهنمای جامع ۱۴۰۵ / ۲۰۲۶ + قیمت و تفاوت پلن اختصاصی)",
-  "excerpt": "هر آنچه پیش از خرید اکانت ChatGPT Plus قانونی در ایران باید بدانید؛ بررسی مدل‌های GPT-6.1 Sol و GPT-6 Sol، تفاوت پلن اختصاصی و اشتراکی، بوم Canvas، Codex و نکات مهم جلوگیری از محدودیت.",
+  "title": "خرید اکانت اختصاصی ChatGPT Plus در ایران (آفر ویژه ۵,۲۰۰,۰۰۰ تومان • آپدیت دسامبر ۲۰۲۶)",
+  "excerpt": "هر آنچه پیش از خرید اکانت اختصاصی ChatGPT Plus روی جیمیل شخصی با آفر ویژه ۵,۲۰۰,۰۰۰ تومان باید بدانید؛ بررسی GPT-6.1 Sol و Codex و روش فعال‌سازی امن با کد یک‌بارمصرف جهت کاهش خطر بن شدن.",
   "category": "هوش مصنوعی",
   "readTime": "۱۰ دقیقه مطالعه",
   "date": "۱۵ آذر ۱۴۰۵",
   "publishIsoDate": "2026-12-06T08:00:00+03:30",
-  "lastUpdatedDate": "۱۵ آذر ۱۴۰۵",
-  "lastUpdatedIsoDate": "2026-12-06T08:00:00+03:30",
+  "lastUpdatedDate": "۲۴ آذر ۱۴۰۵",
+  "lastUpdatedIsoDate": "2026-12-14T15:55:00+03:30",
   "coverImage": "/images/blog/chatgpt-plus-guide-2026.webp",
   "targetProductType": "ai",
   "targetProductSlug": "chatgpt-plus",
@@ -1922,7 +1922,7 @@ export const BLOG_POSTS: BlogPost[] = [
     {
       "heading": "نحوه خرید، تحویل و نگهداری ایمن ChatGPT Plus در ایران",
       "paragraphs": [
-        "برای خرید اکانت ChatGPT Plus از وایچ، کافی است وارد صفحه محصول شوید، پلن مورد نظر (فعال‌سازی روی ایمیل شخصی یا تحویل اکانت آماده اختصاصی) را انتخاب کرده و سفارش خود را ثبت کنید. پس از ارسال رسید در ربات تلگرام، فعال‌سازی در سریع‌ترین زمان ممکن انجام می‌شود.",
+        "برای خرید اکانت ChatGPT Plus از وایچ، کافی است وارد صفحه محصول شوید، پلن اختصاصی جیمیل شخصی (آفر ویژه ۵,۲۰۰,۰۰۰ تومان) را انتخاب کرده و سفارش خود را ثبت کنید. به دلیل شرایط و محدودیت‌های فعلی، پس از پرداخت در صورت نیاز برای جلوگیری از خطای فعال‌سازی و کاهش خطر بن شدن، فعال‌سازی روی ایمیل‌های بهینه‌سازی‌شده امن با کد یک‌بارمصرف انجام و اکانت به‌صورت کاملاً اختصاصی به شما تحویل داده می‌شود.",
         "پس از تحویل، حتماً از یک VPN با IP ثابت و تمیز (ترجیحاً کشورهای اروپایی یا آمریکا و دور از سرورهای رایگان شلوغ) استفاده کنید و در میانه کار مدام سرور VPN را تغییر ندهید. با رعایت همین یک اصل ساده، اکانت شما تا پایان دوره بدون هیچ مشکلی پایدار خواهد ماند."
       ]
     }
@@ -2077,14 +2077,14 @@ export const BLOG_POSTS: BlogPost[] = [
 },
 {
   "slug": "gemini-pro-vs-gemini-plus-comparison-2026",
-  "title": "تفاوت Gemini Pro و Gemini Plus چیست؟ کدام اشتراک گوگل برای شما بهتر است؟",
-  "excerpt": "بررسی جامع تفاوت‌های اشتراک Gemini Pro (Google AI Pro) با Gemini Plus در سال ۲۰۲۶؛ مقایسه مدل‌های Gemini 4 Hydrogen و Neon، فضای ابری گوگل‌وان، NotebookLM و قیمت هر دو پلن.",
+  "title": "تفاوت Gemini Pro و Gemini Plus چیست؟ بررسی Nano Banana 3 و Omni 1.2 Flash در دسامبر ۲۰۲۶",
+  "excerpt": "مقایسه جامع Gemini Pro و Gemini Plus در دسامبر ۲۰۲۶؛ بررسی جدیدترین مدل‌های نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen)، اُمنی ۱.۲ فلش (Omni 1.2 Flash)، فضای ابری ۵ ترابایتی و قیمت هر پلن.",
   "category": "هوش مصنوعی",
   "readTime": "۸ دقیقه مطالعه",
   "date": "۱۵ آذر ۱۴۰۵",
   "publishIsoDate": "2026-12-06T08:20:00+03:30",
-  "lastUpdatedDate": "۱۵ آذر ۱۴۰۵",
-  "lastUpdatedIsoDate": "2026-12-06T08:20:00+03:30",
+  "lastUpdatedDate": "۲۴ آذر ۱۴۰۵",
+  "lastUpdatedIsoDate": "2026-12-14T15:55:00+03:30",
   "coverImage": "/images/blog/gemini-pro-vs-plus-2026.webp",
   "targetProductType": "ai",
   "targetProductSlug": "gemini",
@@ -2129,8 +2129,8 @@ export const BLOG_POSTS: BlogPost[] = [
           ],
           [
             "مدل‌های هوش مصنوعی",
-            "مدل‌های پیشرفته Gemini",
-            "دسترسی کامل به Gemini 4 Hydrogen و Neon"
+            "مدل‌های پیشرفته Gemini و Nano Banana 3",
+            "دسترسی کامل به Nano Banana 3، نئون (Neon)، هیدروژن (Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)"
           ],
           [
             "ابزارهای توسعه و IDE",
@@ -2491,14 +2491,14 @@ export const BLOG_POSTS: BlogPost[] = [
 },
 {
   "slug": "best-ai-for-programming-codex-claude-gemini-2026",
-  "title": "بهترین هوش مصنوعی برای برنامه‌نویسی در ۲۰۲۶؛ مقایسه عملی ChatGPT Codex، Claude Code و Gemini",
-  "excerpt": "مقایسه تخصصی سه غول کدنویسی سال ۲۰۲۶: ChatGPT Plus (Codex)، Claude Pro (Sonnet 5.5 / Opus 5.5) و Google AI Pro (Gemini 4 Hydrogen & Antigravity). کدام یک برای پروژه شما سریع‌تر و دقیق‌تر است؟",
+  "title": "بهترین هوش مصنوعی برای برنامه‌نویسی دسامبر ۲۰۲۶؛ مقایسه ChatGPT Codex، Claude Code و Gemini 4",
+  "excerpt": "مقایسه تخصصی سه غول کدنویسی دسامبر ۲۰۲۶: ChatGPT Plus (GPT-6.1 Sol و Codex)، Claude Pro (Sonnet 5.5 / Opus 5.5) و Google AI Pro (نانو بنانای سه، نئون، هیدروژن، Omni 1.2 Flash و Antigravity).",
   "category": "برنامه‌نویسی و AI",
   "readTime": "۱۱ دقیقه مطالعه",
   "date": "۱۵ آذر ۱۴۰۵",
   "publishIsoDate": "2026-12-06T09:10:00+03:30",
-  "lastUpdatedDate": "۱۵ آذر ۱۴۰۵",
-  "lastUpdatedIsoDate": "2026-12-06T09:10:00+03:30",
+  "lastUpdatedDate": "۲۴ آذر ۱۴۰۵",
+  "lastUpdatedIsoDate": "2026-12-14T15:55:00+03:30",
   "coverImage": "/images/blog/best-ai-programming-2026.webp",
   "targetProductType": "ai",
   "targetProductSlug": "chatgpt-plus",
