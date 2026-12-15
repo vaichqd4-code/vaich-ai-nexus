@@ -25,6 +25,7 @@ import { Route as ApiAnalyticsRouteImport } from './routes/api.analytics'
 import { Route as ApiCreateOrderRouteImport } from './routes/api.create-order'
 import { Route as ApiCrispWebhookRouteImport } from './routes/api.crisp-webhook'
 import { Route as ApiIndexnowRouteImport } from './routes/api.indexnow'
+import { Route as ApiReviewsRouteImport } from './routes/api.reviews'
 import { Route as ApiSendReceiptRouteImport } from './routes/api.send-receipt'
 import { Route as ApiSiteConfigRouteImport } from './routes/api.site-config'
 import { Route as ApiTelegramWebhookRouteImport } from './routes/api.telegram-webhook'
@@ -116,6 +117,11 @@ const ApiIndexnowRoute = ApiIndexnowRouteImport.update({
   path: '/api/indexnow',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReviewsRoute = ApiReviewsRouteImport.update({
+  id: '/api/reviews',
+  path: '/api/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSendReceiptRoute = ApiSendReceiptRouteImport.update({
   id: '/api/send-receipt',
   path: '/api/send-receipt',
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/api/create-order': typeof ApiCreateOrderRoute
   '/api/crisp-webhook': typeof ApiCrispWebhookRoute
   '/api/indexnow': typeof ApiIndexnowRoute
+  '/api/reviews': typeof ApiReviewsRoute
   '/api/send-receipt': typeof ApiSendReceiptRoute
   '/api/site-config': typeof ApiSiteConfigRoute
   '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/api/create-order': typeof ApiCreateOrderRoute
   '/api/crisp-webhook': typeof ApiCrispWebhookRoute
   '/api/indexnow': typeof ApiIndexnowRoute
+  '/api/reviews': typeof ApiReviewsRoute
   '/api/send-receipt': typeof ApiSendReceiptRoute
   '/api/site-config': typeof ApiSiteConfigRoute
   '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/api/create-order': typeof ApiCreateOrderRoute
   '/api/crisp-webhook': typeof ApiCrispWebhookRoute
   '/api/indexnow': typeof ApiIndexnowRoute
+  '/api/reviews': typeof ApiReviewsRoute
   '/api/send-receipt': typeof ApiSendReceiptRoute
   '/api/site-config': typeof ApiSiteConfigRoute
   '/api/telegram-webhook': typeof ApiTelegramWebhookRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/api/create-order'
     | '/api/crisp-webhook'
     | '/api/indexnow'
+    | '/api/reviews'
     | '/api/send-receipt'
     | '/api/site-config'
     | '/api/telegram-webhook'
@@ -300,6 +310,7 @@ export interface FileRouteTypes {
     | '/api/create-order'
     | '/api/crisp-webhook'
     | '/api/indexnow'
+    | '/api/reviews'
     | '/api/send-receipt'
     | '/api/site-config'
     | '/api/telegram-webhook'
@@ -328,6 +339,7 @@ export interface FileRouteTypes {
     | '/api/create-order'
     | '/api/crisp-webhook'
     | '/api/indexnow'
+    | '/api/reviews'
     | '/api/send-receipt'
     | '/api/site-config'
     | '/api/telegram-webhook'
@@ -357,6 +369,7 @@ export interface RootRouteChildren {
   ApiCreateOrderRoute: typeof ApiCreateOrderRoute
   ApiCrispWebhookRoute: typeof ApiCrispWebhookRoute
   ApiIndexnowRoute: typeof ApiIndexnowRoute
+  ApiReviewsRoute: typeof ApiReviewsRoute
   ApiSendReceiptRoute: typeof ApiSendReceiptRoute
   ApiSiteConfigRoute: typeof ApiSiteConfigRoute
   ApiTelegramWebhookRoute: typeof ApiTelegramWebhookRoute
@@ -483,6 +496,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiIndexnowRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/reviews': {
+      id: '/api/reviews'
+      path: '/api/reviews'
+      fullPath: '/api/reviews'
+      preLoaderRoute: typeof ApiReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/send-receipt': {
       id: '/api/send-receipt'
       path: '/api/send-receipt'
@@ -573,6 +593,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCreateOrderRoute: ApiCreateOrderRoute,
   ApiCrispWebhookRoute: ApiCrispWebhookRoute,
   ApiIndexnowRoute: ApiIndexnowRoute,
+  ApiReviewsRoute: ApiReviewsRoute,
   ApiSendReceiptRoute: ApiSendReceiptRoute,
   ApiSiteConfigRoute: ApiSiteConfigRoute,
   ApiTelegramWebhookRoute: ApiTelegramWebhookRoute,

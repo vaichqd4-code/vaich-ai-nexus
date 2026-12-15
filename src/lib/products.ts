@@ -16,6 +16,8 @@ export type ProductReview = {
   createdAt: string;
   status?: ("approved" | "pending") | undefined;
   verified?: boolean | undefined; // خریدار تأیید شده
+  adminReply?: string | undefined; // پاسخ پشتیبانی وایچ
+  adminReplyAt?: string | undefined;
 };
 
 export type ProductVariant = {
@@ -74,6 +76,7 @@ export type ProductPricingSummary = {
   maxPrice: number;
   maxDiscountPercent: number;
   singleOriginalPrice?: number | undefined;
+  minOriginalPrice?: number | undefined;
   activeVariantsCount: number;
   defaultVariant?: ProductVariant | undefined;
 };
@@ -121,9 +124,14 @@ export function getProductPricingSummary(product: Product): ProductPricingSummar
       0,
       ...inStockVariants.map((v) => Math.max(0, Number(v.discountPercent || 0))),
     );
+    const minVariant = inStockVariants.reduce(
+      (best, cur) => (cur.price > 0 && (best.price === 0 || cur.price < best.price) ? cur : best),
+      inStockVariants[0],
+    );
+    const minOriginalPrice = getVariantOriginalPrice(minVariant);
     const singleOriginalPrice =
       !isRange && inStockVariants.length === 1
-        ? getVariantOriginalPrice(inStockVariants[0])
+        ? minOriginalPrice
         : undefined;
 
     return {
@@ -133,6 +141,7 @@ export function getProductPricingSummary(product: Product): ProductPricingSummar
       maxPrice,
       maxDiscountPercent,
       singleOriginalPrice,
+      minOriginalPrice,
       activeVariantsCount: inStockVariants.length,
       defaultVariant: inStockVariants[0],
     };
@@ -207,7 +216,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "slug": "chatgpt-plus",
     "name": "ChatGPT Plus",
     "price": 5200000,
-    "discountPercent": 0,
+    "discountPercent": 20,
     "duration": "۱ ماهه",
     "description": "اشتراک قانونی و اختصاصی ChatGPT Plus شرکت OpenAI (پلن رسمی ۲۰ دلاری)؛ مجهز به مدل‌های پرچمدار و جدید GPT-6.1 Sol و GPT-6 Sol، مدل سریع GPT-6 Luna، دسترسی تخصصی GPT-6 Astra در محیط‌های Codex و ChatGPT Work، بوم تعاملی Canvas، فضای کاری Prism، پژوهش عمیق Deep Research و حالت صوتی زنده Advanced Voice Mode.",
     "isLifetime": false,
@@ -225,9 +234,10 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option1": "اکانت اختصاصی جیمیل شخصی",
         "option2": "۱ ماهه",
         "price": 5200000,
-        "discountPercent": 0,
+        "discountPercent": 20,
         "inStock": true,
-        "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی جیمیل شخصی یا ایمیل بهینه‌سازی‌شده اختصاصی با کد یک‌بارمصرف امن (نسخه ۲۰ دلاری رسمی OpenAI) جهت کاهش ریسک بن شدن و حفظ ۱۰۰٪ حریم خصوصی."
+        "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی جیمیل شخصی یا ایمیل بهینه‌سازی‌شده اختصاصی با کد یک‌بارمصرف امن (نسخه ۲۰ دلاری رسمی OpenAI) جهت کاهش ریسک بن شدن و حفظ ۱۰۰٪ حریم خصوصی.",
+        "originalPrice": 6500000
       }
     ],
     "features": [
@@ -259,7 +269,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "رو ایمیل خودم فعال شد بدون اینکه پسورد بخوان، صدا و کانواس هم کار میکنه مرسی",
         "createdAt": "2026-10-21T20:10:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "مبارکت باشه فرهاد عزیز! همیشه امنیت جیمیل کاربران برامون اولویت داره ✨",
+        "adminReplyAt": "2026-10-22T09:15:00.000Z"
       },
       {
         "id": "rev-gpt-2",
@@ -277,7 +289,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "خوبه فقط ای کاش درگاه مستقیم ریالی بود ولی کارت‌به‌کارت و تلگرام هم سریع اوکی شد👍",
         "createdAt": "2026-10-24T15:30:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "مرسی از پیشنهادت زهرا جان 🌹 حتماً برای اضافه کردن درگاه مستقیم هم در تلاشیم؛ خوشحالیم کارت‌به‌کارت سریع ردیف شد.",
+        "adminReplyAt": "2026-10-24T17:10:00.000Z"
       },
       {
         "id": "rev-gpt-4",
@@ -286,7 +300,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "تایید شد و سلامت اکانت تا الان کاملا اوکی بوده❤️",
         "createdAt": "2026-10-27T11:20:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "زنده باشی، مرسی که تجربه واقعی‌ت رو به اشتراک گذاشتی 🙏",
+        "adminReplyAt": "2026-10-27T14:05:00.000Z"
       },
       {
         "id": "rev-gpt-5",
@@ -297,13 +313,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "verified": true,
         "status": "approved"
       }
-    ]
+    ],
+    "originalPrice": 6500000
   },
   {
     "slug": "vaich-life-planner",
     "name": "پلنر برنامه‌ریزی(استاندارد)",
     "price": 299000,
-    "discountPercent": 0,
+    "discountPercent": 57,
     "duration": "دائمی (بدون اشتراک)",
     "description": "نرم‌افزار مدیریت فردی دائمی مبتنی بر فرمول‌های پیشرفته Google Sheets و اسکریپت‌های اتوماسیون Apps Script (بدون نیاز به پرداخت ماهانه یا شارژ دوره)؛ مجهز به Habit Tracker، ماتریس آیزنهاور، سیستم Time Boxing و هوش مالی فردی.",
     "isLifetime": true,
@@ -357,7 +374,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "سلام دمتون گرم واقعا کاربردیه، تم سه‌بعدیش رو لپ‌تاپ خیلی قشنگه روتین کارام قشنگ منظم شده😍",
         "createdAt": "2026-10-18T14:20:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "دمت گرم علی عزیز! تم سه‌بعدی برای همین ساخته شده که برنامه‌ریزی هر روز برات جذاب باشه 😍✨",
+        "adminReplyAt": "2026-10-20T12:10:00.000Z"
       },
       {
         "id": "rev-lp-3",
@@ -375,7 +394,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "لینک فایل بلافاصله بعد پرداخت اومد بالا، وویس راهنماشم گوش دادم خیلی سریع شیت رو کپی کردم مرسییی",
         "createdAt": "2026-10-21T18:45:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "خوشحالیم به کارت اومد مهدی جان! هر سوالی هم داشتی تیم پشتیبانی در خدمته 🌱",
+        "adminReplyAt": "2026-10-23T10:30:00.000Z"
       },
       {
         "id": "rev-lp-5",
@@ -393,7 +414,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "بهترین ویژگیش اینه اشتراک ماهانه نداره و فایل مال خودمه❤️ ردیاب عادت‌هاش عالیه",
         "createdAt": "2026-10-24T11:10:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "ممنون سارا خانم 🌺 دقیقاً هدفمون هم همین بوده که بدون دردسر اشتراک ماهانه، یک ابزار دائمی داشته باشید.",
+        "adminReplyAt": "2026-10-26T16:40:00.000Z"
       },
       {
         "id": "rev-lp-7",
@@ -402,7 +425,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "من برای برنامه‌ریزی کنکور و درسام خریدم، انگیزه میده خدایی. نموداراش خودکار درصد پیشرفت میده خیلی به دردم خورد",
         "createdAt": "2026-10-25T09:20:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "ایشالا بهترین نتیجه رو تو کنکور بگیری امیرحسین جان 💪💚",
+        "adminReplyAt": "2026-10-29T18:00:00.000Z"
       },
       {
         "id": "rev-lp-8",
@@ -530,14 +555,15 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "verified": true,
         "status": "approved"
       }
-    ]
+    ],
+    "originalPrice": 690000
   },
   {
     "slug": "vaich-study-planner",
     "name": "پلنر تحصیلی وایچ",
     "price": 399000,
-    "originalPrice": 900000,
-    "discountPercent": 56,
+    "originalPrice": 890000,
+    "discountPercent": 55,
     "duration": "دائمی (بدون اشتراک)",
     "description": "سیستم هوشمند برنامه‌ریزی مطالعاتی، عادت‌سازی و باغچه رشد مطالعه (نسخه جامع و همه‌کاره مبتنی بر Google Sheets)؛ طراحی‌شده برای کنکوری‌ها، دانشجویان، زبان‌آموزان و علاقه‌مندان به مطالعه و رشد فردی. بدون نیاز به تمدید اشتراک، قابل اجرا به‌صورت آنلاین و آفلاین در موبایل، تبلت و لپ‌تاپ همراه با تحویل آنی و فایل صوتی راهنمای راه‌اندازی.",
     "isLifetime": true,
@@ -580,7 +606,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "قسمت باغچه رشد مطالعه فوق‌العاده انگیزه‌بخش شده؛ وقتی ساعت مطالعه‌م ثبت می‌شه و گیاهم رشد می‌کنه اصلاً دلم نمی‌خواد زنجیره‌م قطع بشه. روی گوشی هم خیلی روان باز می‌شه.",
         "createdAt": "2026-11-27T14:20:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "مرسی زهرا جان 🌸 واقعاً دیدن رشد باغچه مطالعه خیلی انگیزه می‌ده، موفق باشی!",
+        "adminReplyAt": "2026-11-18T11:30:00.000Z"
       },
       {
         "id": "rev-sp-2",
@@ -589,7 +617,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "برای برنامه‌ریزی کنکور ارشد و تفکیک دروس عالیه. کارنامه آزمون و دکمه‌های ریست هوشمندش کلی توی وقتم صرفه‌جویی کرده، راهنمای صوتی راه‌اندازیش هم خیلی واضح بود.",
         "createdAt": "2026-11-27T18:45:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "آرزوی موفقیت برای آزمون ارشدت محمدحسین جان 🙏 خوشحالیم ابزارهای تحلیل آزمون برات مفید بوده.",
+        "adminReplyAt": "2026-11-20T14:15:00.000Z"
       },
       {
         "id": "rev-sp-3",
@@ -598,7 +628,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "من برای مطالعه زبان و پروژه‌های دانشگاهی خریدم. جدول عادت‌های ۳۱ روزه و داشبورد آمار لحظه‌ای دقیقاً همون چیزی بود که دنبالش بودم. ارزش خریدش با این قیمت دائمی خیلی بالاست.",
         "createdAt": "2026-11-28T07:10:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "لطف داری سارا خانم ✨ هر آپدیتی هم بیاد رایگان براتون ارسال میشه.",
+        "adminReplyAt": "2026-11-22T10:05:00.000Z"
       },
       {
         "id": "rev-sp-4",
@@ -615,7 +647,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "slug": "gemini",
     "name": "جمنای پرو دوماهه",
     "price": 390000,
-    "discountPercent": 0,
+    "discountPercent": 22,
     "duration": "دوماهه",
     "description": "اشتراک رسمی دوماهه Google AI Pro (Gemini Pro)؛ مجهز به جدیدترین مدل‌های نسل جدید گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، استدلال عمیق Deep Reasoning & Decision، محیط برنامه‌نویسی Google Antigravity IDE / CLI، پلتفرم ویدیوسازی Google Flow همراه با ۱۰۰۰ کردیت اختصاصی، ۵ ترابایت فضای ابری Google One و ادغام کامل با Google Workspace.",
     "isLifetime": false,
@@ -632,18 +664,20 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option1": "فمیلی",
         "option2": "۱ ماهه",
         "price": 390000,
-        "discountPercent": 0,
+        "discountPercent": 20,
         "inStock": true,
-        "shortNote": "فعال‌سازی قانونی ۱ ماهه Google AI Pro از طریق عضویت فمیلی؛ مجهز به مدل‌های پرچمدار Gemini 4 Hydrogen و Neon، استدلال عمیق، Google Antigravity و ۵ ترابایت فضا."
+        "shortNote": "فعال‌سازی قانونی ۱ ماهه Google AI Pro از طریق عضویت فمیلی؛ مجهز به مدل‌های پرچمدار Gemini 4 Hydrogen و Neon، استدلال عمیق، Google Antigravity و ۵ ترابایت فضا.",
+        "originalPrice": 600000
       },
       {
         "id": "gem60-fam-2m",
         "option1": "فمیلی",
         "option2": "۲ ماهه",
         "price": 520000,
-        "discountPercent": 0,
+        "discountPercent": 22,
         "inStock": true,
-        "shortNote": "به‌صرفه‌ترین پلن ۲ ماهه کامل Google AI Pro از طریق فمیلی؛ دسترسی نامحدود به مدل‌های Gemini 4 Hydrogen و Neon، محیط توسعه Antigravity، ۱۰۰۰ کردیت Flow و ۵ ترابایت فضا."
+        "shortNote": "به‌صرفه‌ترین پلن ۲ ماهه کامل Google AI Pro از طریق فمیلی؛ دسترسی نامحدود به مدل‌های Gemini 4 Hydrogen و Neon، محیط توسعه Antigravity، ۱۰۰۰ کردیت Flow و ۵ ترابایت فضا.",
+        "originalPrice": 790000
       },
       {
         "id": "gem60-ded",
@@ -684,7 +718,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "سریع وصل شد پشتیبانی تلگرامتون واقعا عالی و باحوصله بود❤️",
         "createdAt": "2026-10-19T16:30:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "ممنون از انرژی مثبتت عرفان عزیز ❤️",
+        "adminReplyAt": "2026-10-22T15:20:00.000Z"
       },
       {
         "id": "rev-gem-2",
@@ -702,7 +738,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "کردیت‌های ویدیو و فلو به درستی کار میکنه، قیمتش هم نسبت به بقیه پیجا خیلی مناسبتر بود",
         "createdAt": "2026-10-23T12:00:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "مرسی سینا جان، خوشحالیم کیفیت گوگل فلو و کردیت‌ها رضایتت رو جلب کرده 🙏",
+        "adminReplyAt": "2026-10-25T13:10:00.000Z"
       },
       {
         "id": "rev-gem-4",
@@ -720,7 +758,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "حدود یه ربع طول کشید تا تحویل بدن ولی اکانت سالمه و قطعی نداشته تا الان🙏",
         "createdAt": "2026-10-26T09:15:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "ممنون از صبوری و همراهیت 🙏 سعی می‌کنیم همیشه سریع‌تر هم تحویل بدیم.",
+        "adminReplyAt": "2026-10-27T19:00:00.000Z"
       },
       {
         "id": "rev-gem-6",
@@ -731,13 +771,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "verified": true,
         "status": "approved"
       }
-    ]
+    ],
+    "originalPrice": 600000
   },
   {
     "slug": "claude",
     "name": "Claude Pro",
     "price": 7800000,
-    "discountPercent": 0,
+    "discountPercent": 15,
     "duration": "۱ ماهه",
     "description": "اشتراک رسمی و اختصاصی Claude Pro آنتروپیک (پلن رسمی ۲۰ دلاری)؛ دسترسی به مدل سرآمد توسعه نرم‌افزار Claude Sonnet 5.5، مدل استدلال سنگین Claude Opus 5.5، مدل سریع Claude Haiku 5.5، پنجره متنی ۱ میلیون توکنی با خروجی تا ۱۲۸ هزار توکن، سیستم تفکر تطبیقی (Adaptive Thinking)، بوم Artifacts و ابزار Claude Code.",
     "isLifetime": false,
@@ -754,9 +795,10 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option1": "اختصاصی",
         "option2": "۱ ماهه",
         "price": 7800000,
-        "discountPercent": 0,
+        "discountPercent": 15,
         "inStock": true,
-        "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی اکانت شخصی شما با دسترسی به Sonnet 5.5، Opus 5.5، پنجره ۱ میلیون توکنی و Claude Code."
+        "shortNote": "فعال‌سازی کاملاً قانونی و اختصاصی روی اکانت شخصی شما با دسترسی به Sonnet 5.5، Opus 5.5، پنجره ۱ میلیون توکنی و Claude Code.",
+        "originalPrice": 9200000
       },
       {
         "id": "cld-fam-1m",
@@ -795,7 +837,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "کلود کد و پروجکت هاش بدون مشکل کار میکنه، برای برنامه نویسی واقعا لازم بود دستتون درد نکنه🙏",
         "createdAt": "2026-10-22T19:00:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "مبارکت باشه نوید جان 👨‍💻 واقعاً Claude Code برای کدنویسی بی‌نظیره.",
+        "adminReplyAt": "2026-10-24T11:45:00.000Z"
       },
       {
         "id": "rev-cld-2",
@@ -813,7 +857,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "سرعت پاسخگویی ساپورت خوب بود، اکانت هم قانونی فعال شد",
         "createdAt": "2026-10-26T21:10:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "لطف دارید 🙏 سلامت باشید.",
+        "adminReplyAt": "2026-10-26T15:10:00.000Z"
       },
       {
         "id": "rev-cld-4",
@@ -824,7 +870,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "verified": true,
         "status": "approved"
       }
-    ]
+    ],
+    "originalPrice": 9200000
   },
   {
     "slug": "gemini-pro",
@@ -891,7 +938,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "۱۸ ماه با این قیمت واقعا باورنکردنیه، کانتکست ۲ میلیونی جمینای برای تحلیل پی دی اف های سنگین فوق العادست",
         "createdAt": "2026-10-20T10:15:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "ممنون محمد جان، دقیقاً برای تحلیل پروژه‌ها و مقالات طولانی فوق‌العاده است 👌✨",
+        "adminReplyAt": "2026-10-21T16:00:00.000Z"
       },
       {
         "id": "rev-gp-2",
@@ -945,7 +994,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "برای پایان نامه ام استفاده میکنم نوت بوک ال ام با جمینای معجزه میکنه👌",
         "createdAt": "2026-10-24T22:15:00.000Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "برای پایان‌نامه بهترین ابزار همینه فرزاد جان، موفق باشی توی دفاع! 🎓",
+        "adminReplyAt": "2026-10-28T13:20:00.000Z"
       },
       {
         "id": "rev-gp-8",
@@ -989,7 +1040,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "slug": "telegram-premium",
     "name": "اشتراک تلگرام پرمیوم",
     "price": 2500000,
-    "discountPercent": 0,
+    "discountPercent": 14,
     "duration": "۱ ساله",
     "description": "فعالسازی قانونی و رسمی تلگرام پرمیوم (Telegram Premium) روی اکانت شخصی شما از طریق گیفت رسمی (بدون نیاز به رمز عبور و کد ورود)، در کمترین زمان ممکن همراه با ضمانت کامل پایداری.",
     "isLifetime": false,
@@ -1009,7 +1060,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "بدون نیاز به رمز و لاگین، فقط با آیدی تلگرام در کمتر از ۱۰ دقیقه گیفت پرمیوم ۳ ماهه برام فعال شد. کاملاً رسمی و بی‌دردسر.",
         "createdAt": "2026-11-18T11:30:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "خیلی مخلصیم امیرعلی جان 🙏 هدفمون همیشه امن‌ترین و بی‌دردسرترین مسیر تحویله.",
+        "adminReplyAt": "2026-11-05T14:10:00.000Z"
       },
       {
         "id": "rev-tgp-2",
@@ -1027,7 +1080,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "دومین باره از وایچ تمدید می‌کنم؛ پشتیبانی سریع و قیمت منصفانه نسبت به بقیه جاها.",
         "createdAt": "2026-11-24T09:40:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "مرسی از اعتماد همیشگیت پارسا جان 💙",
+        "adminReplyAt": "2026-11-11T17:30:00.000Z"
       },
       {
         "id": "rev-tgp-4",
@@ -1049,36 +1104,40 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option1": "گیفت رسمی (بدون نیاز به رمز)",
         "option2": "پرمیوم گیفتی ۱ ماهه",
         "price": 2500000,
-        "discountPercent": 0,
+        "discountPercent": 14,
         "inStock": true,
-        "shortNote": "فعال‌سازی قانونی ۱ ماهه تلگرام پرمیوم از طریق گیفت رسمی تلگرام، صرفاً با آیدی (@Username) و بدون نیاز به رمز عبور یا کد ورود."
+        "shortNote": "فعال‌سازی قانونی ۱ ماهه تلگرام پرمیوم از طریق گیفت رسمی تلگرام، صرفاً با آیدی (@Username) و بدون نیاز به رمز عبور یا کد ورود.",
+        "originalPrice": 2900000
       },
       {
         "id": "tg-prem-3m",
         "option1": "گیفت رسمی (بدون نیاز به رمز)",
         "option2": "پرمیوم گیفتی ۳ ماهه",
         "price": 5600000,
-        "discountPercent": 0,
+        "discountPercent": 14,
         "inStock": true,
-        "shortNote": "فعال‌سازی قانونی ۳ ماهه تلگرام پرمیوم از طریق گیفت رسمی تلگرام صرفاً با وارد کردن آیدی (@Username) و بدون نیاز به دسترسی به حساب کاربری."
+        "shortNote": "فعال‌سازی قانونی ۳ ماهه تلگرام پرمیوم از طریق گیفت رسمی تلگرام صرفاً با وارد کردن آیدی (@Username) و بدون نیاز به دسترسی به حساب کاربری.",
+        "originalPrice": 6500000
       },
       {
         "id": "tg-prem-6m",
         "option1": "گیفت رسمی (بدون نیاز به رمز)",
         "option2": "پرمیوم گیفتی ۶ ماهه",
         "price": 7300000,
-        "discountPercent": 0,
+        "discountPercent": 14,
         "inStock": true,
-        "shortNote": "فعال‌سازی رسمی ۶ ماهه تلگرام پرمیوم با گیفت مستقیم و قانونی؛ سریع، مطمئن و بدون کوچک‌ترین ریسک پریدن یا مسدودی."
+        "shortNote": "فعال‌سازی رسمی ۶ ماهه تلگرام پرمیوم با گیفت مستقیم و قانونی؛ سریع، مطمئن و بدون کوچک‌ترین ریسک پریدن یا مسدودی.",
+        "originalPrice": 8500000
       },
       {
         "id": "tg-prem-12m",
         "option1": "گیفت رسمی (بدون نیاز به رمز)",
         "option2": "پرمیوم گیفتی ۱ ساله",
         "price": 12900000,
-        "discountPercent": 0,
+        "discountPercent": 14,
         "inStock": true,
-        "shortNote": "به‌صرفه‌ترین پلن یک‌ساله (۱۲ ماهه) تلگرام پرمیوم با گیفت رسمی و ضمانت کامل پایداری تا آخرین روز اشتراک."
+        "shortNote": "به‌صرفه‌ترین پلن یک‌ساله (۱۲ ماهه) تلگرام پرمیوم با گیفت رسمی و ضمانت کامل پایداری تا آخرین روز اشتراک.",
+        "originalPrice": 15100000
       }
     ],
     "features": [
@@ -1116,13 +1175,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "title": "سوالات متداول",
         "content": "آیا برای فعال‌سازی نیاز به ورود به اکانت تلگرام من هست؟\nخیر، به هیچ عنوان. فعال‌سازی از طریق گیفت رسمی و صرفاً با آیدی تلگرام (@Username) شما انجام می‌شود و هیچ دسترسی به حسابتان لازم نیست.\n\nچقدر زمان می‌برد تا تلگرام پرمیوم فعال شود؟\nبلافاصله پس از تأیید سفارش، گیفت رسمی در کوتاه‌ترین زمان ممکن (معمولاً چند دقیقه در ساعات کاری) به آیدی شما ارسال می‌شود.\n\nاگر قبلاً اشتراک پرمیوم داشتم امکان تمدید هست؟\nبله، گیفت رسمی به مدت زمان باقی‌مانده اشتراک فعلی شما اضافه می‌شود یا بلافاصله پس از اتمام آن فعال می‌گردد."
       }
-    ]
+    ],
+    "originalPrice": 2900000
   },
   {
     "slug": "telegram-stars",
     "name": "استارز تلگرام",
     "price": 590000,
-    "discountPercent": 0,
+    "discountPercent": 10,
     "duration": "تحویل فوری",
     "description": "خرید و شارژ فوری استارز تلگرام (Telegram Stars) به‌صورت ۱۰۰٪ قانونی و رسمی مستقیماً روی آیدی تلگرام شما (@Username) بدون نیاز به رمز عبور، شماره مجازی یا کارت بانکی بین‌المللی؛ قابل استفاده برای خرید گیفت‌های کلکسیونی (Telegram Gifts)، پرداخت درون‌برنامه‌ای ربات‌ها و مینی‌اپ‌ها، حمایت از کانال‌ها و فعال‌سازی یا هدیه تلگرام پرمیوم.",
     "isLifetime": false,
@@ -1142,7 +1202,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "۵۰۰ استارز سفارش دادم، خیلی سریع بدون نیاز به لاگین به اکانتم واریز شد و تونستم توی مینی‌اپ پرداخت کنم.",
         "createdAt": "2026-11-19T13:20:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "مبارکت باشه سهیل عزیز 🌟",
+        "adminReplyAt": "2026-11-06T12:15:00.000Z"
       },
       {
         "id": "rev-tgs-2",
@@ -1160,7 +1222,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "برای ارسال گیفت تولد استارز خریدم، پشتیبانی هم خیلی خوش‌برخورد و پیگیر بود.",
         "createdAt": "2026-11-26T12:10:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "مبارکشون باشه هستی خانم 🎁✨ ممنون از خریدتون.",
+        "adminReplyAt": "2026-11-14T16:45:00.000Z"
       }
     ],
     "variantOption1Label": "روش شارژ",
@@ -1173,90 +1237,100 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۱۰۰ استارز فوری",
         "price": 590000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "واریز مستقیم و فوری ۱۰۰ استارز رسمی تلگرام به آیدی شما بدون نیاز به لاگین یا شماره مجازی."
+        "shortNote": "واریز مستقیم و فوری ۱۰۰ استارز رسمی تلگرام به آیدی شما بدون نیاز به لاگین یا شماره مجازی.",
+        "originalPrice": 650000
       },
       {
         "id": "tg-stars-150",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۱۵۰ استارز فوری",
         "price": 860000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "واریز آنی ۱۵۰ استارز رسمی تلگرام؛ مناسب خرید گیفت‌های ویژه و پرداخت در مینی‌اپ‌ها."
+        "shortNote": "واریز آنی ۱۵۰ استارز رسمی تلگرام؛ مناسب خرید گیفت‌های ویژه و پرداخت در مینی‌اپ‌ها.",
+        "originalPrice": 950000
       },
       {
         "id": "tg-stars-250",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۲۵۰ استارز فوری",
         "price": 1600000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "شارژ مستقیم ۲۵۰ استارز رسمی روی اکانت تلگرام شما با پشتیبانی کامل تا لحظه نشستن استارز."
+        "shortNote": "شارژ مستقیم ۲۵۰ استارز رسمی روی اکانت تلگرام شما با پشتیبانی کامل تا لحظه نشستن استارز.",
+        "originalPrice": 1760000
       },
       {
         "id": "tg-stars-350",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۳۵۰ استارز فوری",
         "price": 2600000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "شارژ فوری ۳۵۰ استارز رسمی تلگرام به آیدی شخصی شما بدون نیاز به رمز عبور."
+        "shortNote": "شارژ فوری ۳۵۰ استارز رسمی تلگرام به آیدی شخصی شما بدون نیاز به رمز عبور.",
+        "originalPrice": 2860000
       },
       {
         "id": "tg-stars-500",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۵۰۰ استارز فوری",
         "price": 3550000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "بسته پرطرفدار ۵۰۰ استارز فوری تلگرام برای خرید گیفت‌های کلکسیونی، حمایت از کانال‌ها و مینی‌اپ‌ها."
+        "shortNote": "بسته پرطرفدار ۵۰۰ استارز فوری تلگرام برای خرید گیفت‌های کلکسیونی، حمایت از کانال‌ها و مینی‌اپ‌ها.",
+        "originalPrice": 3900000
       },
       {
         "id": "tg-stars-750",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۷۵۰ استارز فوری",
         "price": 4450000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "شارژ فوری ۷۵۰ استارز رسمی تلگرام با واریز مستقیم و ایمن به آیدی شما."
+        "shortNote": "شارژ فوری ۷۵۰ استارز رسمی تلگرام با واریز مستقیم و ایمن به آیدی شما.",
+        "originalPrice": 4900000
       },
       {
         "id": "tg-stars-1000",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۱,۰۰۰ استارز فوری",
         "price": 6150000,
-        "discountPercent": 0,
+        "discountPercent": 10,
         "inStock": true,
-        "shortNote": "بسته حرفه‌ای ۱,۰۰۰ استارز رسمی تلگرام با واریز قانونی و مستقیم صرفاً از طریق آیدی شما."
+        "shortNote": "بسته حرفه‌ای ۱,۰۰۰ استارز رسمی تلگرام با واریز قانونی و مستقیم صرفاً از طریق آیدی شما.",
+        "originalPrice": 6800000
       },
       {
         "id": "tg-stars-2500",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۲,۵۰۰ استارز فوری",
         "price": 14600000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "بسته ویژه ۲,۵۰۰ استارز فوری تلگرام مناسب خرید گیفت‌های کلکسیونی کمیاب و پرداخت‌های حجیم مینی‌اپ‌ها."
+        "shortNote": "بسته ویژه ۲,۵۰۰ استارز فوری تلگرام مناسب خرید گیفت‌های کلکسیونی کمیاب و پرداخت‌های حجیم مینی‌اپ‌ها.",
+        "originalPrice": 16100000
       },
       {
         "id": "tg-stars-5000",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۵,۰۰۰ استارز فوری",
         "price": 29800000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "بسته ۵,۰۰۰ استارز فوری تلگرام با تحویل سریع، قانونی و پشتیبانی اختصاصی تا لحظه دریافت."
+        "shortNote": "بسته ۵,۰۰۰ استارز فوری تلگرام با تحویل سریع، قانونی و پشتیبانی اختصاصی تا لحظه دریافت.",
+        "originalPrice": 32800000
       },
       {
         "id": "tg-stars-10000",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۱۰,۰۰۰ استارز فوری",
         "price": 54900000,
-        "discountPercent": 0,
+        "discountPercent": 9,
         "inStock": true,
-        "shortNote": "بزرگ‌ترین بسته ۱۰,۰۰۰ استارز فوری تلگرام با بهترین ارزش خرید و واریز رسمی مستقیم به آیدی شما."
+        "shortNote": "بزرگ‌ترین بسته ۱۰,۰۰۰ استارز فوری تلگرام با بهترین ارزش خرید و واریز رسمی مستقیم به آیدی شما.",
+        "originalPrice": 60500000
       }
     ],
     "features": [
@@ -1293,7 +1367,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "title": "سوالات متداول",
         "content": "از کجا بفهمم استارز به حسابم واریز شده است؟\nبلافاصله پس از واریز، اعلان رسمی از سمت تلگرام دریافت می‌کنید و می‌توانید موجودی دقیق خود را در مسیر Settings > My Stars مشاهده نمایید.\n\nآیا خرید استارز تلگرام نیاز به رمز یا کد ورود دارد؟\nخیر، به هیچ عنوان. شارژ استارز ۱۰۰٪ ایمن و تنها با آیدی عمومی تلگرام (@Username) شما انجام می‌شود.\n\nآیا استارز تلگرام تاریخ انقضا دارد؟\nخیر، موجودی استارز روی اکانت شما تاریخ انقضا ندارد و هر زمان که بخواهید می‌توانید در مینی‌اپ‌ها، ربات‌ها یا خرید گیفت استفاده کنید.\n\nاگر آیدی تلگرام نداشته باشم چکار کنم؟\nکافی است در تنظیمات پروفایل تلگرام یک Username دلخواه برای خود تنظیم کنید و همان را هنگام سفارش وارد نمایید."
       }
-    ]
+    ],
+    "originalPrice": 650000
   },
   {
     "slug": "canva-pro",
@@ -1319,7 +1394,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "دعوت‌نامه روی ایمیل شخصی خودم اومد و همه طرح‌های قبلیم سر جاش موند. ابزارهای Magic Studio و حذف پس‌زمینه برای کارهای پیجم عالیه.",
         "createdAt": "2026-11-20T10:00:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "لطف داری نگین خانم 🌸 بله مزیت دعوت رسمی تیمی حفظ کامل طرح‌ها و کیت برندتونه.",
+        "adminReplyAt": "2026-11-03T11:20:00.000Z"
       },
       {
         "id": "rev-canva-2",
@@ -1328,7 +1405,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "comment": "پایدار و بدون قطعی. الان ماه سومه روی همین ایمیل بدون مشکل دارم استفاده می‌کنم.",
         "createdAt": "2026-11-24T15:30:00Z",
         "verified": true,
-        "status": "approved"
+        "status": "approved",
+        "adminReply": "خوشحالیم رضایت داری فرزاد جان، همیشه در خدمتیم 🙏",
+        "adminReplyAt": "2026-11-09T14:50:00.000Z"
       },
       {
         "id": "rev-canva-3",
@@ -1454,482 +1533,502 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "content": "آیا اعضای دیگر تیم می‌توانند طرح‌های من را ببینند؟\nخیر، طرح‌های شما تا زمانی که خودتان به‌صورت دستی دکمه Share را نزنید کاملاً شخصی و مخفی می‌ماند.\n\nآیا می‌توانم فونت فارسی به کانوا پرو اضافه کنم؟\nبله! در نسخه Canva Pro قابلیت آپلود فونت‌های فارسی (مثل ایران‌سنس، وزیرمتن، دانا و...) در بخش Brand Kit کاملاً فعال است.\n\nآیا پس از پایان اشتراک طرح‌های قبلی من پاک می‌شوند؟\nخیر، تمام طرح‌ها روی اکانت شخصی شما باقی می‌مانند و در هر زمان می‌توانید اشتراک خود را مجدداً تمدید کنید."
       }
     ]
+  },
+  {
+    "slug": "super-grok",
+    "name": "اشتراک Super Grok سوپر گروک",
+    "price": 2500000,
+    "discountPercent": 20,
+    "duration": "۱ ماهه",
+    "description": "خرید اشتراک قانونی Super Grok (سوپر گروک xAI) با دسترسی کامل به پیشرفته‌ترین مدل استدلالی Grok، جستجوی عمیق و زنده DeepSearch در وب و شبکه X، تولید تصویر بدون محدودیت، سقف پیام و پردازش بسیار بالاتر نسبت به نسخه رایگان و فعال‌سازی قانونی همراه با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.",
+    "isLifetime": false,
+    "featured": false,
+    "badgeColor": "purple",
+    "categoryId": "ai",
+    "variantOption1Label": "نوع فعال‌سازی",
+    "variantOption2Label": "مدت زمان",
+    "requiredFieldLabel": "جیمیل یا ایمیل اکانت شخصی (در صورت انتخاب فعال‌سازی روی ایمیل)",
+    "requiredFieldPlaceholder": "example@gmail.com",
+    "variants": [
+      {
+        "id": "grok-ready-1m",
+        "option1": "اکانت آماده قانونی",
+        "option2": "۱ ماهه",
+        "price": 2500000,
+        "discountPercent": 20,
+        "inStock": true,
+        "shortNote": "اکانت آماده قانونی ۱ ماهه Super Grok با دسترسی کامل، تحویل سریع و ضمانت کامل تا پایان دوره.",
+        "originalPrice": 3750000
+      },
+      {
+        "id": "grok-personal-1m",
+        "option1": "فعال‌سازی روی جیمیل شخصی",
+        "option2": "۱ ماهه",
+        "price": 3400000,
+        "discountPercent": 20,
+        "inStock": true,
+        "shortNote": "فعال‌سازی قانونی ۱ ماهه Super Grok مستقیماً روی جیمیل شخصی شما با حفظ کامل تاریخچه گفتگوها و ضمانت کامل.",
+        "originalPrice": 4850000
+      }
+    ],
+    "features": [
+      "دسترسی کامل به پیشرفته‌ترین مدل‌های استدلالی و کدنویسی xAI (Super Grok & Grok Think)",
+      "ابزار قدرتمند DeepSearch برای پژوهش عمیق و تحلیل لحظه‌ای اخبار، داده‌های وب و شبکه اجتماعی X",
+      "سقف مصرف بسیار بالاتر برای چت، تحلیل فایل و تولید تصاویر خلاقانه با محدودیت‌های بسیار کمتر",
+      "پاسخ‌گویی فوق‌سریع و بدون سانسورهای مرسوم همراه با درک دقیق زبان فارسی",
+      "ارائه راهنمای اختصاصی استفاده ایمن بدون بن شدن و پشتیبانی مستقیم تا آخرین روز اشتراک"
+    ],
+    "purchaseInfo": [
+      "فعال‌سازی به صورت کاملاً قانونی و بدون ریسک مسدودی انجام می‌شود.",
+      "تحویل سریع و پشتیبانی مستقیم در تلگرام (@youneshayati) و چت آنلاین سایت.",
+      "ضمانت کامل پایداری تا پایان دوره اشتراک ۳۰ روزه."
+    ],
+    "iconUrl": "/grok-logo.jpg",
+    "imageFit": "contain",
+    "inStock": true,
+    "rating": 4.9,
+    "reviewCount": 6,
+    "reviews": [
+      {
+        "id": "rev-grok-1",
+        "author": "امیرحسین م.",
+        "rating": 5,
+        "comment": "سرعت و دقت DeepSearch عالیه، روی جیمیل خودم سریع فعال شد.",
+        "createdAt": "2026-12-01T10:00:00.000Z",
+        "verified": true,
+        "status": "approved",
+        "adminReply": "دمت گرم امیرحسین جان، سرعت DeepSearch واقعاً فوق‌العاده است ⚡",
+        "adminReplyAt": "2026-11-19T12:00:00.000Z"
+      },
+      {
+        "id": "rev-grok-2",
+        "author": "سارا ک.",
+        "rating": 5,
+        "comment": "تحویل خیلی سریع بود و پشتیبانی راهنمای اتصال رو کامل توضیح داد.",
+        "createdAt": "2026-12-02T14:20:00.000Z",
+        "verified": true,
+        "status": "approved"
+      }
+    ],
+    "originalPrice": 3750000
+  },
+  {
+    "slug": "gemini-plus",
+    "name": "اشتراک اختصاصی Gemini Plus جمنای پلاس",
+    "price": 1150000,
+    "discountPercent": 22,
+    "duration": "۶ ماهه",
+    "description": "خرید اشتراک اختصاصی ۶ ماهه Google Gemini Plus (جمنای پلاس) روی اکانت شخصی شما؛ همراه با دسترسی رسمی به مدل‌های پیشرفته نانو بنانای سه (Nano Banana 3)، نئون (Neon)، هیدروژن (Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، محیط هوشمند Workspace، امکان افزودن تا ۵ کاربر (فمیلی) و ضمانت کامل پایداری و پشتیبانی مستقیم در فروشگاه وایچ.",
+    "isLifetime": false,
+    "featured": false,
+    "badgeColor": "blue",
+    "categoryId": "ai",
+    "variantOption1Label": "نوع اکانت",
+    "variantOption2Label": "مدت زمان",
+    "requiredFieldLabel": "جیمیل شخصی شما (Gmail)",
+    "requiredFieldPlaceholder": "yourname@gmail.com",
+    "variants": [
+      {
+        "id": "gem-plus-6m",
+        "option1": "اکانت شخصی اختصاصی (امکان افزودن ۵ کاربر)",
+        "option2": "۶ ماهه",
+        "price": 1150000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک اختصاصی ۶ ماهه Gemini Plus با امکان دعوت ۵ کاربر در فمیلی و ضمانت کامل تا پایان دوره."
+      }
+    ],
+    "features": [
+      "اشتراک اقتصادی و بلندمدت ۶ ماهه Google Gemini Plus با فعال‌سازی قانونی و مطمئن",
+      "امکان اضافه کردن تا ۵ کاربر دیگر (Family Group) برای استفاده اشتراکی و خانوادگی",
+      "دسترسی به مدل‌های قدرتمند Gemini برای تولید متن، خلاصه‌سازی، کدنویسی و تحلیل اسناد",
+      "یکپارچگی کامل با سرویس‌های گوگل و عملکرد روان روی موبایل، دسکتاپ و وب",
+      "تحویل سریع همراه با آموزش گام‌به‌گام استفاده ایمن بدون بن شدن و پشتیبانی مستقیم"
+    ],
+    "purchaseInfo": [
+      "تحویل سریع و پشتیبانی مستقیم در تلگرام پس از ثبت سفارش.",
+      "ضمانت کامل اصالت و پایداری اشتراک تا پایان دوره ۶ ماهه.",
+      "همراه با راهنمای تنظیمات IP ثابت و استفاده ایمن."
+    ],
+    "iconUrl": "/gemini-plus-logo.jpg",
+    "imageFit": "contain",
+    "inStock": true,
+    "rating": 4.8,
+    "reviewCount": 5,
+    "reviews": [
+      {
+        "id": "rev-gplus-1",
+        "author": "کیانوش ر.",
+        "rating": 5,
+        "comment": "۶ ماهه با قابلیت اضافه کردن ۵ نفر واقعا به‌صرفه‌ست.",
+        "createdAt": "2026-12-01T12:30:00.000Z",
+        "verified": true,
+        "status": "approved",
+        "adminReply": "مبارکت باشه کیانوش جان، واقعاً اقتصادی‌ترین پلن گوگله 👌",
+        "adminReplyAt": "2026-12-02T10:15:00.000Z"
+      }
+    ],
+    "originalPrice": 310000
+  },
+  {
+    "slug": "higgsfield-ai",
+    "name": "اشتراک Higgsfield AI ساخت ویدیو سینمایی",
+    "price": 4350000,
+    "discountPercent": 18,
+    "duration": "۱ ماهه",
+    "description": "خرید اشتراک قانونی Higgsfield AI برای تولید ویدیوهای سینمایی و تصاویر حرفه‌ای با هوش مصنوعی؛ شامل کنترل حرکت دوربین (Camera Control)، همگام‌سازی لب (Lip-Sync)، افکت‌های VFX هالیوودی، خروجی بدون واترمارک و انتخاب بسته‌های کردیت Starter، Plus و Ultra با تحویل سریع و ضمانت کامل در وایچ.",
+    "isLifetime": false,
+    "featured": false,
+    "badgeColor": "emerald",
+    "categoryId": "ai",
+    "variantOption1Label": "بسته و سطح اشتراک",
+    "variantOption2Label": "مدت زمان",
+    "requiredFieldLabel": "ایمیل اکانت جهت تحویل",
+    "requiredFieldPlaceholder": "example@gmail.com",
+    "variants": [
+      {
+        "id": "hf-starter-270",
+        "option1": "Starter (۲۷۰ کردیت)",
+        "option2": "۱ ماهه",
+        "price": 4350000,
+        "discountPercent": 18,
+        "inStock": true,
+        "shortNote": "پلن Starter ماهانه با ۲۷۰ کردیت اختصاصی؛ مناسب تولید ویدیوهای تبلیغاتی و ریلز بدون واترمارک.",
+        "originalPrice": 5300000
+      },
+      {
+        "id": "hf-plus-1200",
+        "option1": "Plus (۱۲۰۰ کردیت)",
+        "option2": "۱ ماهه",
+        "price": 22500000,
+        "discountPercent": 18,
+        "inStock": true,
+        "shortNote": "پلن Plus ماهانه با ۱۲۰۰ کردیت؛ مناسب تولیدکنندگان محتوای حرفه‌ای و آژانس‌های خلاقیت.",
+        "originalPrice": 27500000
+      },
+      {
+        "id": "hf-ultra-3000",
+        "option1": "Ultra (۳۰۰۰ کردیت)",
+        "option2": "۱ ماهه",
+        "price": 54600000,
+        "discountPercent": 18,
+        "inStock": true,
+        "shortNote": "پلن Ultra ماهانه با ۳۰۰۰ کردیت و اولویت رندرینگ بالا برای پروژه‌های ویدیویی سنگین.",
+        "originalPrice": 66500000
+      },
+      {
+        "id": "hf-ultra-9000",
+        "option1": "Ultra (۹۰۰۰ کردیت)",
+        "option2": "۱ ماهه",
+        "price": 150100000,
+        "discountPercent": 18,
+        "inStock": true,
+        "shortNote": "بزرگ‌ترین بسته استودیویی Ultra با ۹۰۰۰ کردیت اختصاصی جهت تولید انبوه ویدیوهای سینمایی.",
+        "originalPrice": 182000000
+      }
+    ],
+    "features": [
+      "کنترل دقیق حرکات دوربین سینمایی (Dolly, Pan, Zoom, Crash Zoom) روی تصاویر و ویدیوها",
+      "دسترسی به جدیدترین موتورهای تولید ویدیو و تصویر هوش مصنوعی با کیفیت فوق‌العاده بالا",
+      "قابلیت Lip-Sync حرفه‌ای و کاراکتر ثابت (Character Consistency) برای ساخت تیزر و موشن",
+      "خروجی کاملاً بدون واترمارک با مجوز استفاده تجاری و سرعت رندر بالا",
+      "تضمین اصالت، تحویل سریع و پشتیبانی کامل تیم وایچ تا پایان دوره اشتراک"
+    ],
+    "purchaseInfo": [
+      "تمامی پلن‌ها به صورت قانونی فعال‌سازی و تحویل داده می‌شوند.",
+      "امکان انتخاب دقیق سطح کردیت مورد نیاز از منوی کشویی بالا.",
+      "پشتیبانی مستقیم برای راهنمایی استفاده بهینه از کردیت‌ها."
+    ],
+    "iconUrl": "/higgsfield-logo.jpg",
+    "imageFit": "contain",
+    "inStock": true,
+    "rating": 4.9,
+    "reviewCount": 4,
+    "reviews": [
+      {
+        "id": "rev-hf-1",
+        "author": "پویا ت.",
+        "rating": 5,
+        "comment": "کیفیت حرکت دوربین‌های هیگزفیلد برای تیزرهای اینستاگرام بی‌نظیره.",
+        "createdAt": "2026-12-02T09:15:00.000Z",
+        "verified": true,
+        "status": "approved",
+        "adminReply": "موفق باشی پویا جان در ساخت تیزرها 🎬✨",
+        "adminReplyAt": "2026-12-02T16:20:00.000Z"
+      }
+    ],
+    "originalPrice": 5300000
+  },
+  {
+    "slug": "capcut-pro",
+    "name": "اکانت کپ‌کات پرو CapCut Pro",
+    "price": 800000,
+    "discountPercent": 0,
+    "duration": "۱ تا ۱۲ ماهه",
+    "description": "خرید اکانت قانونی کپ‌کات پرو (CapCut Pro) با ضمانت کامل؛ دسترسی نامحدود به تمام افکت‌های هوش مصنوعی، حذف خودکار پس‌زمینه ویدیو، تولید زیرنویس خودکار (Auto Captions)، قالب‌های آماده ترند و خروجی 4K بدون واترمارک در موبایل (اندروید و آیفون) و دسکتاپ.",
+    "isLifetime": false,
+    "featured": false,
+    "badgeColor": "purple",
+    "categoryId": "premium-apps",
+    "variantOption1Label": "نوع اکانت",
+    "variantOption2Label": "مدت زمان",
+    "requiredFieldLabel": "ایمیل یا آیدی تلگرام جهت تحویل",
+    "requiredFieldPlaceholder": "@username یا example@gmail.com",
+    "variants": [
+      {
+        "id": "cc-pro-1m",
+        "option1": "اکانت آماده قانونی با ضمانت",
+        "option2": "۱ ماهه",
+        "price": 800000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۱ ماهه CapCut Pro آماده و قانونی؛ قابل استفاده همزمان در موبایل و دسکتاپ با ضمانت کامل."
+      },
+      {
+        "id": "cc-pro-3m",
+        "option1": "اکانت آماده قانونی با ضمانت",
+        "option2": "۳ ماهه",
+        "price": 2400000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۳ ماهه CapCut Pro با دسترسی کامل به ابزارهای هوش مصنوعی، افکت‌های پرو و خروجی 4K."
+      },
+      {
+        "id": "cc-pro-6m",
+        "option1": "اکانت آماده قانونی با ضمانت",
+        "option2": "۶ ماهه",
+        "price": 4800000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۶ ماهه CapCut Pro با صرفه اقتصادی بالا و ضمانت کامل تا آخرین روز اشتراک."
+      },
+      {
+        "id": "cc-pro-12m",
+        "option1": "اکانت آماده قانونی با ضمانت",
+        "option2": "۱ ساله",
+        "price": 23400000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۱ ساله کامل CapCut Pro ویژه تدوینگران حرفه‌ای و آژانس‌های تولید محتوا."
+      }
+    ],
+    "features": [
+      "خروجی باکیفیت تا رزولوشن 4K و 60fps کاملاً بدون واترمارک",
+      "حذف هوشمند و دقیق پس‌زمینه ویدیو بدون نیاز به پرده سبز (AI Background Removal)",
+      "تولید زیرنویس خودکار، افکت‌های ترند تیک‌تاک و اینستاگرام، ترنزیشن‌ها و فونت‌های پرمیوم",
+      "سازگار با ویندوز، مک، اندروید و iOS همراه با فضای ابری اختصاصی پروژه",
+      "تحویل سریع، ضمانت کامل تا پایان اشتراک و راهنمای استفاده بدون محدودیت"
+    ],
+    "purchaseInfo": [
+      "اکانت قانونی و تست‌شده بلافاصله پس از ثبت سفارش ارسال می‌شود.",
+      "دارای ضمانت کامل پایداری در طول تمام مدت اشتراک خریداری‌شده.",
+      "پشتیبانی مستقیم در تلگرام برای نصب و اتصال در موبایل و کامپیوتر."
+    ],
+    "iconUrl": "/capcut-logo.jpg",
+    "imageFit": "contain",
+    "inStock": true,
+    "rating": 4.9,
+    "reviewCount": 7,
+    "reviews": [
+      {
+        "id": "rev-cc-1",
+        "author": "نگار ف.",
+        "rating": 5,
+        "comment": "هم روی آیفون هم روی لپ‌تاپ راحت وارد شد، همه افکت‌های پرو بازه.",
+        "createdAt": "2026-12-01T16:45:00.000Z",
+        "verified": true,
+        "status": "approved",
+        "adminReply": "مرسی نگار خانم 🌷",
+        "adminReplyAt": "2026-11-28T14:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "slug": "netflix",
+    "name": "اشتراک پرمیوم نتفلیکس Netflix",
+    "price": 650000,
+    "discountPercent": 0,
+    "duration": "۱ تا ۱۲ ماهه",
+    "description": "خرید اشتراک پرمیوم قانونی نتفلیکس (Netflix Ultra HD 4K) با بالاترین کیفیت تصویر 4K + HDR، صدای فراگیر Dolby Atmos، قابلیت دانلود آفلاین فیلم و سریال، پشتیبانی از تلویزیون هوشمند، موبایل، لپ‌تاپ و کنسول به همراه ضمانت کامل تا پایان اشتراک در وایچ.",
+    "isLifetime": false,
+    "featured": false,
+    "badgeColor": "fire",
+    "categoryId": "premium-apps",
+    "variantOption1Label": "نوع اشتراک",
+    "variantOption2Label": "مدت زمان",
+    "requiredFieldLabel": "ایمیل یا آیدی تلگرام جهت تحویل",
+    "requiredFieldPlaceholder": "@username یا example@gmail.com",
+    "variants": [
+      {
+        "id": "nf-1m",
+        "option1": "پروفایل اختصاصی 4K Ultra HD",
+        "option2": "۱ ماهه",
+        "price": 650000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۱ ماهه پرمیوم نتفلیکس با کیفیت 4K HDR، پروفایل اختصاصی و ضمانت کامل."
+      },
+      {
+        "id": "nf-3m",
+        "option1": "پروفایل اختصاصی 4K Ultra HD",
+        "option2": "۳ ماهه",
+        "price": 4500000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۳ ماهه پرمیوم نتفلیکس با پروفایل اختصاصی و دانلود آفلاین نامحدود."
+      },
+      {
+        "id": "nf-6m",
+        "option1": "پروفایل اختصاصی 4K Ultra HD",
+        "option2": "۶ ماهه",
+        "price": 3400000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۶ ماهه پرمیوم نتفلیکس با کیفیت 4K Ultra HD و پشتیبانی کامل."
+      },
+      {
+        "id": "nf-12m",
+        "option1": "پروفایل اختصاصی 4K Ultra HD",
+        "option2": "۱۲ ماهه (۱ ساله)",
+        "price": 6100000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۱ ساله کامل نتفلیکس پرمیوم با بالاترین کیفیت پخش و ضمانت ۱۲ ماهه."
+      }
+    ],
+    "features": [
+      "بالاترین سطح کیفیت پخش نتفلیکس: 4K Ultra HD + Dolby Vision HDR و صدای Dolby Atmos",
+      "دسترسی به آرشیو کامل فیلم‌ها، سریال‌ها و مستندهای اورجینال Netflix بدون تبلیغات",
+      "امکان دانلود فیلم‌ها و سریال‌ها برای تماشای آفلاین در موبایل و تبلت",
+      "سازگار با تلویزیون‌های هوشمند (Smart TV)، آیفون، اندروید، لپ‌تاپ و کنسول‌های بازی",
+      "پروفایل اختصاصی با سابقه تماشای جداگانه و ضمانت کامل تا پایان دوره"
+    ],
+    "purchaseInfo": [
+      "تحویل سریع مشخصات اکانت قانونی و پروفایل اختصاصی پس از ثبت سفارش.",
+      "ضمانت کامل عدم قطعی و پشتیبانی مستقیم در صورت بروز هرگونه سوال.",
+      "راهنمای اتصال ایمن و زیرنویس فارسی در تلگرام ارائه می‌شود."
+    ],
+    "iconUrl": "/netflix-logo.jpg",
+    "imageFit": "contain",
+    "inStock": true,
+    "rating": 4.8,
+    "reviewCount": 8,
+    "reviews": [
+      {
+        "id": "rev-nf-1",
+        "author": "رامتین ص.",
+        "rating": 5,
+        "comment": "کیفیت 4K روی تلویزیون عالی پخش میشه و بدون قطعی بوده.",
+        "createdAt": "2026-12-01T20:10:00.000Z",
+        "verified": true,
+        "status": "approved",
+        "adminReply": "لذتش رو ببری رامتین جان 🍿✨",
+        "adminReplyAt": "2026-11-27T20:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "slug": "spotify",
+    "name": "اشتراک اسپاتیفای پرمیوم Spotify Premium",
+    "price": 350000,
+    "discountPercent": 0,
+    "duration": "۱ تا ۱۲ ماهه",
+    "description": "خرید قانونی اکانت اسپاتیفای پرمیوم (Spotify Premium) روی ایمیل شخصی شما؛ پخش نامحدود موسیقی و پادکست با بالاترین کیفیت 320kbps بدون تبلیغات، دانلود آفلاین و اسکیپ نامحدود در گوشی، کامپیوتر و خودرو با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.",
+    "isLifetime": false,
+    "featured": false,
+    "badgeColor": "emerald",
+    "categoryId": "premium-apps",
+    "variantOption1Label": "نوع پلن",
+    "variantOption2Label": "مدت زمان",
+    "requiredFieldLabel": "ایمیل اکانت اسپاتیفای شما",
+    "requiredFieldPlaceholder": "example@gmail.com",
+    "variants": [
+      {
+        "id": "sp-fam-member",
+        "option1": "عضو فمیلی (روی ایمیل شخصی)",
+        "option2": "۱ ماهه",
+        "price": 350000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اقتصادی‌ترین پلن پرمیوم؛ دعوت به خانواده قانونی اسپاتیفای روی ایمیل شخصی شما با حفظ تمام پلی‌لیست‌ها."
+      },
+      {
+        "id": "sp-ind-1m",
+        "option1": "اختصاصی (Individual)",
+        "option2": "۱ ماهه",
+        "price": 1100000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۱ ماهه اختصاصی Spotify Premium روی اکانت شخصی شما با ضمانت کامل."
+      },
+      {
+        "id": "sp-ind-3m",
+        "option1": "اختصاصی (Individual)",
+        "option2": "۳ ماهه",
+        "price": 800000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۳ ماهه Spotify Premium با قیمت اقتصادی و فعال‌سازی قانونی روی ایمیل شما."
+      },
+      {
+        "id": "sp-ind-6m",
+        "option1": "اختصاصی (Individual)",
+        "option2": "۶ ماهه",
+        "price": 1350000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۶ ماهه Spotify Premium روی اکانت شخصی بدون حذف پلی‌لیست‌های قبلی."
+      },
+      {
+        "id": "sp-ind-12m",
+        "option1": "اختصاصی (Individual)",
+        "option2": "۱ ساله",
+        "price": 2050000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "اشتراک ۱ ساله کامل Spotify Premium با یک بار پرداخت و ضمانت ۱۲ ماهه."
+      },
+      {
+        "id": "sp-fam-full",
+        "option1": "فمیلی کامل (۶ کاربر)",
+        "option2": "۱ ماهه",
+        "price": 2050000,
+        "discountPercent": 0,
+        "inStock": true,
+        "shortNote": "پنل کامل Spotify Family با امکان افزودن ۵ عضو دیگر توسط شما."
+      }
+    ],
+    "features": [
+      "پخش موسیقی با حداکثر کیفیت صوتی (320kbps Very High) بدون تبلیغات مزاحم",
+      "دانلود نامحدود آهنگ‌ها، آلبوم‌ها و پادکست‌ها برای گوش دادن آفلاین بدون اینترنت",
+      "امکان تغییر نامحدود ترک‌ها (Unlimited Skips) و پخش انتخابی در موبایل و دسکتاپ",
+      "فعال‌سازی کاملاً قانونی روی اکانت شخصی شما بدون نیاز به تعویض حساب و با حفظ پلی‌لیست‌ها",
+      "ضمانت کامل تا آخرین روز اشتراک و پشتیبانی سریع در تلگرام"
+    ],
+    "purchaseInfo": [
+      "فعال‌سازی مستقیم روی ایمیل شخصی اسپاتیفای شما در کوتاه‌ترین زمان.",
+      "تمامی پلی‌لیست‌ها، لایک‌ها و تاریخچه قبلی شما دست‌نخورده باقی می‌ماند.",
+      "دارای ضمانت کامل پایداری تا پایان دوره خریداری‌شده."
+    ],
+    "iconUrl": "/spotify-logo.jpg",
+    "imageFit": "contain",
+    "inStock": true,
+    "rating": 4.9,
+    "reviewCount": 9,
+    "reviews": [
+      {
+        "id": "rev-sp-1",
+        "author": "دانیال ح.",
+        "rating": 5,
+        "comment": "روی ایمیل خودم سریع فعال شد و پلی‌لیست‌هام هم سر جاش موند.",
+        "createdAt": "2026-12-02T11:20:00.000Z",
+        "verified": true,
+        "status": "approved",
+        "adminReply": "مبارکت باشه دانیال جان 🎧",
+        "adminReplyAt": "2026-11-25T15:30:00.000Z"
+      }
+    ]
   }
-,
-{
-  "slug": "super-grok",
-  "name": "اشتراک Super Grok سوپر گروک",
-  "price": 2500000,
-  "discountPercent": 0,
-  "duration": "۱ ماهه",
-  "description": "خرید اشتراک قانونی Super Grok (سوپر گروک xAI) با دسترسی کامل به پیشرفته‌ترین مدل استدلالی Grok، جستجوی عمیق و زنده DeepSearch در وب و شبکه X، تولید تصویر بدون محدودیت، سقف پیام و پردازش بسیار بالاتر نسبت به نسخه رایگان و فعال‌سازی قانونی همراه با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.",
-  "isLifetime": false,
-  "featured": false,
-  "badgeColor": "purple",
-  "categoryId": "ai",
-  "variantOption1Label": "نوع فعال‌سازی",
-  "variantOption2Label": "مدت زمان",
-  "requiredFieldLabel": "جیمیل یا ایمیل اکانت شخصی (در صورت انتخاب فعال‌سازی روی ایمیل)",
-  "requiredFieldPlaceholder": "example@gmail.com",
-  "variants": [
-    {
-      "id": "grok-ready-1m",
-      "option1": "اکانت آماده قانونی",
-      "option2": "۱ ماهه",
-      "price": 2500000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اکانت آماده قانونی ۱ ماهه Super Grok با دسترسی کامل، تحویل سریع و ضمانت کامل تا پایان دوره."
-    },
-    {
-      "id": "grok-personal-1m",
-      "option1": "فعال‌سازی روی جیمیل شخصی",
-      "option2": "۱ ماهه",
-      "price": 3400000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "فعال‌سازی قانونی ۱ ماهه Super Grok مستقیماً روی جیمیل شخصی شما با حفظ کامل تاریخچه گفتگوها و ضمانت کامل."
-    }
-  ],
-  "features": [
-    "دسترسی کامل به پیشرفته‌ترین مدل‌های استدلالی و کدنویسی xAI (Super Grok & Grok Think)",
-    "ابزار قدرتمند DeepSearch برای پژوهش عمیق و تحلیل لحظه‌ای اخبار، داده‌های وب و شبکه اجتماعی X",
-    "سقف مصرف بسیار بالاتر برای چت، تحلیل فایل و تولید تصاویر خلاقانه با محدودیت‌های بسیار کمتر",
-    "پاسخ‌گویی فوق‌سریع و بدون سانسورهای مرسوم همراه با درک دقیق زبان فارسی",
-    "ارائه راهنمای اختصاصی استفاده ایمن بدون بن شدن و پشتیبانی مستقیم تا آخرین روز اشتراک"
-  ],
-  "purchaseInfo": [
-    "فعال‌سازی به صورت کاملاً قانونی و بدون ریسک مسدودی انجام می‌شود.",
-    "تحویل سریع و پشتیبانی مستقیم در تلگرام (@youneshayati) و چت آنلاین سایت.",
-    "ضمانت کامل پایداری تا پایان دوره اشتراک ۳۰ روزه."
-  ],
-  "iconUrl": "/grok-logo.jpg",
-  "imageFit": "contain",
-  "inStock": true,
-  "rating": 4.9,
-  "reviewCount": 6,
-  "reviews": [
-    {
-      "id": "rev-grok-1",
-      "author": "امیرحسین م.",
-      "rating": 5,
-      "comment": "سرعت و دقت DeepSearch عالیه، روی جیمیل خودم سریع فعال شد.",
-      "createdAt": "2026-12-01T10:00:00.000Z",
-      "verified": true,
-      "status": "approved"
-    },
-    {
-      "id": "rev-grok-2",
-      "author": "سارا ک.",
-      "rating": 5,
-      "comment": "تحویل خیلی سریع بود و پشتیبانی راهنمای اتصال رو کامل توضیح داد.",
-      "createdAt": "2026-12-02T14:20:00.000Z",
-      "verified": true,
-      "status": "approved"
-    }
-  ]
-},
-{
-  "slug": "gemini-plus",
-  "name": "اشتراک اختصاصی Gemini Plus جمنای پلاس",
-  "price": 1150000,
-  "discountPercent": 0,
-  "duration": "۶ ماهه",
-  "description": "خرید اشتراک اختصاصی ۶ ماهه Google Gemini Plus (جمنای پلاس) روی اکانت شخصی شما؛ همراه با دسترسی رسمی به مدل‌های پیشرفته نانو بنانای سه (Nano Banana 3)، نئون (Neon)، هیدروژن (Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، محیط هوشمند Workspace، امکان افزودن تا ۵ کاربر (فمیلی) و ضمانت کامل پایداری و پشتیبانی مستقیم در فروشگاه وایچ.",
-  "isLifetime": false,
-  "featured": false,
-  "badgeColor": "blue",
-  "categoryId": "ai",
-  "variantOption1Label": "نوع اکانت",
-  "variantOption2Label": "مدت زمان",
-  "requiredFieldLabel": "جیمیل شخصی شما (Gmail)",
-  "requiredFieldPlaceholder": "yourname@gmail.com",
-  "variants": [
-    {
-      "id": "gem-plus-6m",
-      "option1": "اکانت شخصی اختصاصی (امکان افزودن ۵ کاربر)",
-      "option2": "۶ ماهه",
-      "price": 1150000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک اختصاصی ۶ ماهه Gemini Plus با امکان دعوت ۵ کاربر در فمیلی و ضمانت کامل تا پایان دوره."
-    }
-  ],
-  "features": [
-    "اشتراک اقتصادی و بلندمدت ۶ ماهه Google Gemini Plus با فعال‌سازی قانونی و مطمئن",
-    "امکان اضافه کردن تا ۵ کاربر دیگر (Family Group) برای استفاده اشتراکی و خانوادگی",
-    "دسترسی به مدل‌های قدرتمند Gemini برای تولید متن، خلاصه‌سازی، کدنویسی و تحلیل اسناد",
-    "یکپارچگی کامل با سرویس‌های گوگل و عملکرد روان روی موبایل، دسکتاپ و وب",
-    "تحویل سریع همراه با آموزش گام‌به‌گام استفاده ایمن بدون بن شدن و پشتیبانی مستقیم"
-  ],
-  "purchaseInfo": [
-    "تحویل سریع و پشتیبانی مستقیم در تلگرام پس از ثبت سفارش.",
-    "ضمانت کامل اصالت و پایداری اشتراک تا پایان دوره ۶ ماهه.",
-    "همراه با راهنمای تنظیمات IP ثابت و استفاده ایمن."
-  ],
-  "iconUrl": "/gemini-plus-logo.jpg",
-  "imageFit": "contain",
-  "inStock": true,
-  "rating": 4.8,
-  "reviewCount": 5,
-  "reviews": [
-    {
-      "id": "rev-gplus-1",
-      "author": "کیانوش ر.",
-      "rating": 5,
-      "comment": "۶ ماهه با قابلیت اضافه کردن ۵ نفر واقعا به‌صرفه‌ست.",
-      "createdAt": "2026-12-01T12:30:00.000Z",
-      "verified": true,
-      "status": "approved"
-    }
-  ]
-},
-{
-  "slug": "higgsfield-ai",
-  "name": "اشتراک Higgsfield AI ساخت ویدیو سینمایی",
-  "price": 4350000,
-  "discountPercent": 0,
-  "duration": "۱ ماهه",
-  "description": "خرید اشتراک قانونی Higgsfield AI برای تولید ویدیوهای سینمایی و تصاویر حرفه‌ای با هوش مصنوعی؛ شامل کنترل حرکت دوربین (Camera Control)، همگام‌سازی لب (Lip-Sync)، افکت‌های VFX هالیوودی، خروجی بدون واترمارک و انتخاب بسته‌های کردیت Starter، Plus و Ultra با تحویل سریع و ضمانت کامل در وایچ.",
-  "isLifetime": false,
-  "featured": false,
-  "badgeColor": "emerald",
-  "categoryId": "ai",
-  "variantOption1Label": "بسته و سطح اشتراک",
-  "variantOption2Label": "مدت زمان",
-  "requiredFieldLabel": "ایمیل اکانت جهت تحویل",
-  "requiredFieldPlaceholder": "example@gmail.com",
-  "variants": [
-    {
-      "id": "hf-starter-270",
-      "option1": "Starter (۲۷۰ کردیت)",
-      "option2": "۱ ماهه",
-      "price": 4350000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "پلن Starter ماهانه با ۲۷۰ کردیت اختصاصی؛ مناسب تولید ویدیوهای تبلیغاتی و ریلز بدون واترمارک."
-    },
-    {
-      "id": "hf-plus-1200",
-      "option1": "Plus (۱۲۰۰ کردیت)",
-      "option2": "۱ ماهه",
-      "price": 22500000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "پلن Plus ماهانه با ۱۲۰۰ کردیت؛ مناسب تولیدکنندگان محتوای حرفه‌ای و آژانس‌های خلاقیت."
-    },
-    {
-      "id": "hf-ultra-3000",
-      "option1": "Ultra (۳۰۰۰ کردیت)",
-      "option2": "۱ ماهه",
-      "price": 54600000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "پلن Ultra ماهانه با ۳۰۰۰ کردیت و اولویت رندرینگ بالا برای پروژه‌های ویدیویی سنگین."
-    },
-    {
-      "id": "hf-ultra-9000",
-      "option1": "Ultra (۹۰۰۰ کردیت)",
-      "option2": "۱ ماهه",
-      "price": 150100000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "بزرگ‌ترین بسته استودیویی Ultra با ۹۰۰۰ کردیت اختصاصی جهت تولید انبوه ویدیوهای سینمایی."
-    }
-  ],
-  "features": [
-    "کنترل دقیق حرکات دوربین سینمایی (Dolly, Pan, Zoom, Crash Zoom) روی تصاویر و ویدیوها",
-    "دسترسی به جدیدترین موتورهای تولید ویدیو و تصویر هوش مصنوعی با کیفیت فوق‌العاده بالا",
-    "قابلیت Lip-Sync حرفه‌ای و کاراکتر ثابت (Character Consistency) برای ساخت تیزر و موشن",
-    "خروجی کاملاً بدون واترمارک با مجوز استفاده تجاری و سرعت رندر بالا",
-    "تضمین اصالت، تحویل سریع و پشتیبانی کامل تیم وایچ تا پایان دوره اشتراک"
-  ],
-  "purchaseInfo": [
-    "تمامی پلن‌ها به صورت قانونی فعال‌سازی و تحویل داده می‌شوند.",
-    "امکان انتخاب دقیق سطح کردیت مورد نیاز از منوی کشویی بالا.",
-    "پشتیبانی مستقیم برای راهنمایی استفاده بهینه از کردیت‌ها."
-  ],
-  "iconUrl": "/higgsfield-logo.jpg",
-  "imageFit": "contain",
-  "inStock": true,
-  "rating": 4.9,
-  "reviewCount": 4,
-  "reviews": [
-    {
-      "id": "rev-hf-1",
-      "author": "پویا ت.",
-      "rating": 5,
-      "comment": "کیفیت حرکت دوربین‌های هیگزفیلد برای تیزرهای اینستاگرام بی‌نظیره.",
-      "createdAt": "2026-12-02T09:15:00.000Z",
-      "verified": true,
-      "status": "approved"
-    }
-  ]
-},
-{
-  "slug": "capcut-pro",
-  "name": "اکانت کپ‌کات پرو CapCut Pro",
-  "price": 800000,
-  "discountPercent": 0,
-  "duration": "۱ تا ۱۲ ماهه",
-  "description": "خرید اکانت قانونی کپ‌کات پرو (CapCut Pro) با ضمانت کامل؛ دسترسی نامحدود به تمام افکت‌های هوش مصنوعی، حذف خودکار پس‌زمینه ویدیو، تولید زیرنویس خودکار (Auto Captions)، قالب‌های آماده ترند و خروجی 4K بدون واترمارک در موبایل (اندروید و آیفون) و دسکتاپ.",
-  "isLifetime": false,
-  "featured": false,
-  "badgeColor": "purple",
-  "categoryId": "premium-apps",
-  "variantOption1Label": "نوع اکانت",
-  "variantOption2Label": "مدت زمان",
-  "requiredFieldLabel": "ایمیل یا آیدی تلگرام جهت تحویل",
-  "requiredFieldPlaceholder": "@username یا example@gmail.com",
-  "variants": [
-    {
-      "id": "cc-pro-1m",
-      "option1": "اکانت آماده قانونی با ضمانت",
-      "option2": "۱ ماهه",
-      "price": 800000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۱ ماهه CapCut Pro آماده و قانونی؛ قابل استفاده همزمان در موبایل و دسکتاپ با ضمانت کامل."
-    },
-    {
-      "id": "cc-pro-3m",
-      "option1": "اکانت آماده قانونی با ضمانت",
-      "option2": "۳ ماهه",
-      "price": 2400000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۳ ماهه CapCut Pro با دسترسی کامل به ابزارهای هوش مصنوعی، افکت‌های پرو و خروجی 4K."
-    },
-    {
-      "id": "cc-pro-6m",
-      "option1": "اکانت آماده قانونی با ضمانت",
-      "option2": "۶ ماهه",
-      "price": 4800000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۶ ماهه CapCut Pro با صرفه اقتصادی بالا و ضمانت کامل تا آخرین روز اشتراک."
-    },
-    {
-      "id": "cc-pro-12m",
-      "option1": "اکانت آماده قانونی با ضمانت",
-      "option2": "۱ ساله",
-      "price": 23400000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۱ ساله کامل CapCut Pro ویژه تدوینگران حرفه‌ای و آژانس‌های تولید محتوا."
-    }
-  ],
-  "features": [
-    "خروجی باکیفیت تا رزولوشن 4K و 60fps کاملاً بدون واترمارک",
-    "حذف هوشمند و دقیق پس‌زمینه ویدیو بدون نیاز به پرده سبز (AI Background Removal)",
-    "تولید زیرنویس خودکار، افکت‌های ترند تیک‌تاک و اینستاگرام، ترنزیشن‌ها و فونت‌های پرمیوم",
-    "سازگار با ویندوز، مک، اندروید و iOS همراه با فضای ابری اختصاصی پروژه",
-    "تحویل سریع، ضمانت کامل تا پایان اشتراک و راهنمای استفاده بدون محدودیت"
-  ],
-  "purchaseInfo": [
-    "اکانت قانونی و تست‌شده بلافاصله پس از ثبت سفارش ارسال می‌شود.",
-    "دارای ضمانت کامل پایداری در طول تمام مدت اشتراک خریداری‌شده.",
-    "پشتیبانی مستقیم در تلگرام برای نصب و اتصال در موبایل و کامپیوتر."
-  ],
-  "iconUrl": "/capcut-logo.jpg",
-  "imageFit": "contain",
-  "inStock": true,
-  "rating": 4.9,
-  "reviewCount": 7,
-  "reviews": [
-    {
-      "id": "rev-cc-1",
-      "author": "نگار ف.",
-      "rating": 5,
-      "comment": "هم روی آیفون هم روی لپ‌تاپ راحت وارد شد، همه افکت‌های پرو بازه.",
-      "createdAt": "2026-12-01T16:45:00.000Z",
-      "verified": true,
-      "status": "approved"
-    }
-  ]
-},
-{
-  "slug": "netflix",
-  "name": "اشتراک پرمیوم نتفلیکس Netflix",
-  "price": 650000,
-  "discountPercent": 0,
-  "duration": "۱ تا ۱۲ ماهه",
-  "description": "خرید اشتراک پرمیوم قانونی نتفلیکس (Netflix Ultra HD 4K) با بالاترین کیفیت تصویر 4K + HDR، صدای فراگیر Dolby Atmos، قابلیت دانلود آفلاین فیلم و سریال، پشتیبانی از تلویزیون هوشمند، موبایل، لپ‌تاپ و کنسول به همراه ضمانت کامل تا پایان اشتراک در وایچ.",
-  "isLifetime": false,
-  "featured": false,
-  "badgeColor": "fire",
-  "categoryId": "premium-apps",
-  "variantOption1Label": "نوع اشتراک",
-  "variantOption2Label": "مدت زمان",
-  "requiredFieldLabel": "ایمیل یا آیدی تلگرام جهت تحویل",
-  "requiredFieldPlaceholder": "@username یا example@gmail.com",
-  "variants": [
-    {
-      "id": "nf-1m",
-      "option1": "پروفایل اختصاصی 4K Ultra HD",
-      "option2": "۱ ماهه",
-      "price": 650000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۱ ماهه پرمیوم نتفلیکس با کیفیت 4K HDR، پروفایل اختصاصی و ضمانت کامل."
-    },
-    {
-      "id": "nf-3m",
-      "option1": "پروفایل اختصاصی 4K Ultra HD",
-      "option2": "۳ ماهه",
-      "price": 4500000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۳ ماهه پرمیوم نتفلیکس با پروفایل اختصاصی و دانلود آفلاین نامحدود."
-    },
-    {
-      "id": "nf-6m",
-      "option1": "پروفایل اختصاصی 4K Ultra HD",
-      "option2": "۶ ماهه",
-      "price": 3400000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۶ ماهه پرمیوم نتفلیکس با کیفیت 4K Ultra HD و پشتیبانی کامل."
-    },
-    {
-      "id": "nf-12m",
-      "option1": "پروفایل اختصاصی 4K Ultra HD",
-      "option2": "۱۲ ماهه (۱ ساله)",
-      "price": 6100000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۱ ساله کامل نتفلیکس پرمیوم با بالاترین کیفیت پخش و ضمانت ۱۲ ماهه."
-    }
-  ],
-  "features": [
-    "بالاترین سطح کیفیت پخش نتفلیکس: 4K Ultra HD + Dolby Vision HDR و صدای Dolby Atmos",
-    "دسترسی به آرشیو کامل فیلم‌ها، سریال‌ها و مستندهای اورجینال Netflix بدون تبلیغات",
-    "امکان دانلود فیلم‌ها و سریال‌ها برای تماشای آفلاین در موبایل و تبلت",
-    "سازگار با تلویزیون‌های هوشمند (Smart TV)، آیفون، اندروید، لپ‌تاپ و کنسول‌های بازی",
-    "پروفایل اختصاصی با سابقه تماشای جداگانه و ضمانت کامل تا پایان دوره"
-  ],
-  "purchaseInfo": [
-    "تحویل سریع مشخصات اکانت قانونی و پروفایل اختصاصی پس از ثبت سفارش.",
-    "ضمانت کامل عدم قطعی و پشتیبانی مستقیم در صورت بروز هرگونه سوال.",
-    "راهنمای اتصال ایمن و زیرنویس فارسی در تلگرام ارائه می‌شود."
-  ],
-  "iconUrl": "/netflix-logo.jpg",
-  "imageFit": "contain",
-  "inStock": true,
-  "rating": 4.8,
-  "reviewCount": 8,
-  "reviews": [
-    {
-      "id": "rev-nf-1",
-      "author": "رامتین ص.",
-      "rating": 5,
-      "comment": "کیفیت 4K روی تلویزیون عالی پخش میشه و بدون قطعی بوده.",
-      "createdAt": "2026-12-01T20:10:00.000Z",
-      "verified": true,
-      "status": "approved"
-    }
-  ]
-},
-{
-  "slug": "spotify",
-  "name": "اشتراک اسپاتیفای پرمیوم Spotify Premium",
-  "price": 350000,
-  "discountPercent": 0,
-  "duration": "۱ تا ۱۲ ماهه",
-  "description": "خرید قانونی اکانت اسپاتیفای پرمیوم (Spotify Premium) روی ایمیل شخصی شما؛ پخش نامحدود موسیقی و پادکست با بالاترین کیفیت 320kbps بدون تبلیغات، دانلود آفلاین و اسکیپ نامحدود در گوشی، کامپیوتر و خودرو با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.",
-  "isLifetime": false,
-  "featured": false,
-  "badgeColor": "emerald",
-  "categoryId": "premium-apps",
-  "variantOption1Label": "نوع پلن",
-  "variantOption2Label": "مدت زمان",
-  "requiredFieldLabel": "ایمیل اکانت اسپاتیفای شما",
-  "requiredFieldPlaceholder": "example@gmail.com",
-  "variants": [
-    {
-      "id": "sp-fam-member",
-      "option1": "عضو فمیلی (روی ایمیل شخصی)",
-      "option2": "۱ ماهه",
-      "price": 350000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اقتصادی‌ترین پلن پرمیوم؛ دعوت به خانواده قانونی اسپاتیفای روی ایمیل شخصی شما با حفظ تمام پلی‌لیست‌ها."
-    },
-    {
-      "id": "sp-ind-1m",
-      "option1": "اختصاصی (Individual)",
-      "option2": "۱ ماهه",
-      "price": 1100000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۱ ماهه اختصاصی Spotify Premium روی اکانت شخصی شما با ضمانت کامل."
-    },
-    {
-      "id": "sp-ind-3m",
-      "option1": "اختصاصی (Individual)",
-      "option2": "۳ ماهه",
-      "price": 800000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۳ ماهه Spotify Premium با قیمت اقتصادی و فعال‌سازی قانونی روی ایمیل شما."
-    },
-    {
-      "id": "sp-ind-6m",
-      "option1": "اختصاصی (Individual)",
-      "option2": "۶ ماهه",
-      "price": 1350000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۶ ماهه Spotify Premium روی اکانت شخصی بدون حذف پلی‌لیست‌های قبلی."
-    },
-    {
-      "id": "sp-ind-12m",
-      "option1": "اختصاصی (Individual)",
-      "option2": "۱ ساله",
-      "price": 2050000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "اشتراک ۱ ساله کامل Spotify Premium با یک بار پرداخت و ضمانت ۱۲ ماهه."
-    },
-    {
-      "id": "sp-fam-full",
-      "option1": "فمیلی کامل (۶ کاربر)",
-      "option2": "۱ ماهه",
-      "price": 2050000,
-      "discountPercent": 0,
-      "inStock": true,
-      "shortNote": "پنل کامل Spotify Family با امکان افزودن ۵ عضو دیگر توسط شما."
-    }
-  ],
-  "features": [
-    "پخش موسیقی با حداکثر کیفیت صوتی (320kbps Very High) بدون تبلیغات مزاحم",
-    "دانلود نامحدود آهنگ‌ها، آلبوم‌ها و پادکست‌ها برای گوش دادن آفلاین بدون اینترنت",
-    "امکان تغییر نامحدود ترک‌ها (Unlimited Skips) و پخش انتخابی در موبایل و دسکتاپ",
-    "فعال‌سازی کاملاً قانونی روی اکانت شخصی شما بدون نیاز به تعویض حساب و با حفظ پلی‌لیست‌ها",
-    "ضمانت کامل تا آخرین روز اشتراک و پشتیبانی سریع در تلگرام"
-  ],
-  "purchaseInfo": [
-    "فعال‌سازی مستقیم روی ایمیل شخصی اسپاتیفای شما در کوتاه‌ترین زمان.",
-    "تمامی پلی‌لیست‌ها، لایک‌ها و تاریخچه قبلی شما دست‌نخورده باقی می‌ماند.",
-    "دارای ضمانت کامل پایداری تا پایان دوره خریداری‌شده."
-  ],
-  "iconUrl": "/spotify-logo.jpg",
-  "imageFit": "contain",
-  "inStock": true,
-  "rating": 4.9,
-  "reviewCount": 9,
-  "reviews": [
-    {
-      "id": "rev-sp-1",
-      "author": "دانیال ح.",
-      "rating": 5,
-      "comment": "روی ایمیل خودم سریع فعال شد و پلی‌لیست‌هام هم سر جاش موند.",
-      "createdAt": "2026-12-02T11:20:00.000Z",
-      "verified": true,
-      "status": "approved"
-    }
-  ]
-}
 ];
 
 export const products = DEFAULT_PRODUCTS;
@@ -2664,12 +2763,17 @@ export async function commitConfigToCloud(config: SiteConfig): Promise<{ success
   return { success: false, error: localError || githubError || "خطا در برقراری ارتباط با سرور" };
 }
 
-const SITE_CONFIG_SYNC_COOLDOWN_MS = 60_000;
+const SITE_CONFIG_SYNC_COOLDOWN_MS = 3_000;
 let inFlightSiteConfigSync: Promise<SiteConfig | null> | null = null;
 let lastSiteConfigSyncAt = 0;
+let lastLocalPublishAt = 0;
 
 export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig | null> {
   if (typeof window === "undefined") return null;
+
+  if (!force && lastLocalPublishAt > 0 && Date.now() - lastLocalPublishAt < 10_000) {
+    return null;
+  }
 
   if (!force && inFlightSiteConfigSync) {
     return inFlightSiteConfigSync;
@@ -2686,9 +2790,8 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
 
       // 1. Live site-config endpoint from server / disk
       try {
-        const configUrl = force ? `/api/site-config?v=${Date.now()}` : "/api/site-config";
-        const res = await fetch(configUrl, {
-          cache: force ? "no-store" : "no-cache",
+        const res = await fetch(`/api/site-config?v=${Date.now()}`, {
+          cache: "no-store",
         }).catch(() => null);
         if (res && res.ok) {
           const json = await res.json();
@@ -2703,9 +2806,8 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
       // Fallback to static public/site-config.json
       if (!fetchedData) {
         try {
-          const configUrl = force ? `/site-config.json?v=${Date.now()}` : "/site-config.json";
-          const res = await fetch(configUrl, {
-            cache: force ? "no-store" : "no-cache",
+          const res = await fetch(`/site-config.json?v=${Date.now()}`, {
+            cache: "no-store",
           });
           if (res.ok) {
             const json = await res.json();
@@ -2722,7 +2824,7 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
       try {
         const ghRes = await fetch(
           `https://raw.githubusercontent.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/main/${CONFIG_FILE_PATH}?_t=${Date.now()}`,
-          { signal: AbortSignal.timeout(2500) },
+          { signal: AbortSignal.timeout(2500), cache: "no-store" },
         ).catch(() => null);
         if (ghRes && ghRes.ok) {
           const ghJson = await ghRes.json();
@@ -2744,9 +2846,9 @@ export async function syncSiteConfigWithCloud(force = false): Promise<SiteConfig
         const localUpdatedAt = typeof window !== "undefined" ? localStorage.getItem("vaich_config_updated_at") : null;
         const storedProductsRaw = typeof window !== "undefined" ? localStorage.getItem("vaich_custom_products") : null;
         const hasProductsChanged = !storedProductsRaw || storedProductsRaw !== JSON.stringify(fetchedData.products);
+        const hasTimestampChanged = Boolean(fetchedData.updatedAt && fetchedData.updatedAt !== localUpdatedAt);
 
-        if (!hasProductsChanged && localUpdatedAt && fetchedData.updatedAt && localUpdatedAt === fetchedData.updatedAt) {
-          // Config is up-to-date. Skip redundant localStorage writes and re-renders.
+        if (!force && !hasProductsChanged && !hasTimestampChanged) {
           return fetchedData;
         }
 
@@ -2930,19 +3032,35 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
     const handleInArticleBanner = () => setInArticleBannerState(getStoredInArticleBanner());
     window.addEventListener("vaich_in_article_banner_updated", handleInArticleBanner);
 
+    const applySyncedConfig = (cfg: SiteConfigData | null) => {
+      if (!cfg) return;
+      if (cfg.products) setItems(cfg.products);
+      if (cfg.categoryRows) setRowsState(cfg.categoryRows);
+      if (cfg.layout) setLayoutState(cfg.layout);
+      if (cfg.updatedAt) setLastCloudSync(cfg.updatedAt);
+      if (cfg.adminUsers) setAdminUsersState(cfg.adminUsers);
+      if (cfg.masterPin) setMasterPinState(cfg.masterPin);
+      if (cfg.promoBanner) setPromoBannerState(cfg.promoBanner);
+      if (Array.isArray(cfg.heroSlides) && cfg.heroSlides.length > 0) setHeroSlidesState(cfg.heroSlides);
+      if (cfg.inArticleBanner) setInArticleBannerState(cfg.inArticleBanner);
+      if (cfg.instagramUrl) setInstagramUrlState(cfg.instagramUrl);
+    };
+
     const handleFocus = () => {
-      syncSiteConfigWithCloud().then((cfg) => {
-        if (cfg?.updatedAt) setLastCloudSync(cfg.updatedAt);
-        if (cfg?.adminUsers) setAdminUsersState(cfg.adminUsers);
-        if (cfg?.masterPin) setMasterPinState(cfg.masterPin);
-        if (cfg?.promoBanner) setPromoBannerState(cfg.promoBanner);
-        if (Array.isArray(cfg?.heroSlides) && cfg.heroSlides.length > 0) setHeroSlidesState(cfg.heroSlides);
-        if (cfg?.inArticleBanner) setInArticleBannerState(cfg.inArticleBanner);
-        if (cfg?.instagramUrl) setInstagramUrlState(cfg.instagramUrl);
-      });
+      syncSiteConfigWithCloud().then(applySyncedConfig);
     };
     window.addEventListener("focus", handleFocus);
     document.addEventListener("visibilitychange", handleFocus);
+
+    let bc: BroadcastChannel | null = null;
+    try {
+      if (typeof BroadcastChannel !== "undefined") {
+        bc = new BroadcastChannel("vaich_config_sync");
+        bc.onmessage = () => {
+          syncSiteConfigWithCloud(true).then(applySyncedConfig);
+        };
+      }
+    } catch {}
 
     return () => {
       window.removeEventListener("vaich_products_updated", handleProducts);
@@ -2956,6 +3074,9 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
       window.removeEventListener("vaich_in_article_banner_updated", handleInArticleBanner);
       window.removeEventListener("focus", handleFocus);
       document.removeEventListener("visibilitychange", handleFocus);
+      try {
+        bc?.close();
+      } catch {}
     };
   }, []);
 
@@ -3070,9 +3191,16 @@ export function useDynamicProducts(initialConfig?: Partial<SiteConfig>) {
 
         const result = await commitConfigToCloud(fullConfig);
         if (result.success) {
+          lastLocalPublishAt = Date.now();
+          lastSiteConfigSyncAt = Date.now();
           setLastCloudSync(fullConfig.updatedAt);
           if (typeof window !== "undefined") {
             localStorage.setItem("vaich_config_updated_at", fullConfig.updatedAt);
+            try {
+              const bc = new BroadcastChannel("vaich_config_sync");
+              bc.postMessage({ type: "updated", config: fullConfig });
+              bc.close();
+            } catch {}
           }
         }
         return result;

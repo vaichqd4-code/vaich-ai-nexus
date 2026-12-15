@@ -3090,8 +3090,8 @@ export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   });
 }
 
-export function getRelatedBlogPosts(currentSlug: string, count: number = 3): BlogPost[] {
-  const posts = getStoredBlogPosts();
+export function getRelatedBlogPosts(currentSlug: string, count: number = 3, sourcePosts?: BlogPost[]): BlogPost[] {
+  const posts = sourcePosts ?? BLOG_POSTS;
   let decoded = "";
   try {
     decoded = decodeURIComponent(currentSlug).trim().toLowerCase();

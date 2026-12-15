@@ -10,17 +10,27 @@ import {
 
 export async function getLiveSiteConfigFn(): Promise<SiteConfig> {
   if (typeof window === "undefined") {
+    const cached = (globalThis as any).__VAICH_LIVE_CONFIG__ as SiteConfig | undefined;
+    if (cached && Array.isArray(cached.products) && cached.products.length > 0) {
+      return cached;
+    }
     try {
       const fsName = "node:" + "fs";
       const pathName = "node:" + "path";
       const fs = await import(/* @vite-ignore */ fsName);
       const path = await import(/* @vite-ignore */ pathName);
-      const filePath = path.resolve(process.cwd(), "public", "site-config.json");
-      if (fs.existsSync(filePath)) {
-        const raw = fs.readFileSync(filePath, "utf-8");
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
-          return parsed as SiteConfig;
+      const candidates = [
+        path.resolve(process.cwd(), "public", "site-config.json"),
+        path.resolve(process.cwd(), ".output", "public", "site-config.json"),
+      ];
+      for (const filePath of candidates) {
+        if (fs.existsSync(filePath)) {
+          const raw = fs.readFileSync(filePath, "utf-8");
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
+            (globalThis as any).__VAICH_LIVE_CONFIG__ = parsed as SiteConfig;
+            return parsed as SiteConfig;
+          }
         }
       }
     } catch (err) {

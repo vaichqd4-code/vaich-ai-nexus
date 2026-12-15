@@ -331,6 +331,18 @@ export const Route = createFileRoute("/products/$slug")({
           bestRating: "5",
           worstRating: "1",
         },
+        ...(r.adminReply
+          ? {
+              comment: {
+                "@type": "Comment",
+                text: r.adminReply,
+                author: {
+                  "@type": "Organization",
+                  name: "پشتیبانی وایچ (VAICH)",
+                },
+              },
+            }
+          : {}),
       }));
     }
 
@@ -543,37 +555,48 @@ function ProductDetail() {
   const showOption2Dropdown = option2List.length >= 2;
   const safeTitle = formatRtlSafeTitle(product.name);
 
-  // Reviews state with persistence to localStorage and real-time cloud sync
+  // Reviews state with live server sync + author pending fallback
   const [reviews, setReviews] = useState<ProductReview[]>(() => {
-    const defaultRevs = product.reviews || [];
+    const approvedServerRevs = (product.reviews || []).filter((r) => r.status !== "pending");
+    const serverIds = new Set((product.reviews || []).map((r) => r.id));
     if (typeof window !== "undefined") {
       try {
         const local = localStorage.getItem(`vaich_user_reviews_${product.slug}`);
         if (local) {
           const parsed = JSON.parse(local);
           if (Array.isArray(parsed)) {
-            return [...parsed, ...defaultRevs];
+            const pendingLocal = parsed.filter((r: ProductReview) => !serverIds.has(r.id) && r.status === "pending");
+            return [...pendingLocal, ...approvedServerRevs];
           }
         }
       } catch {}
     }
-    return defaultRevs;
+    return approvedServerRevs;
   });
 
   const [showAllReviews, setShowAllReviews] = useState(false);
 
   // Sync reviews immediately when product changes or cloud updates
   useEffect(() => {
-    if (product?.reviews) {
-      let userRevs: ProductReview[] = [];
-      if (typeof window !== "undefined") {
-        try {
-          const local = localStorage.getItem(`vaich_user_reviews_${product.slug}`);
-          if (local) userRevs = JSON.parse(local);
-        } catch {}
-      }
-      setReviews([...userRevs, ...product.reviews]);
+    const serverAll = product?.reviews || [];
+    const approvedServer = serverAll.filter((r) => r.status !== "pending");
+    const serverIds = new Set(serverAll.map((r) => r.id));
+    let pendingLocal: ProductReview[] = [];
+    if (typeof window !== "undefined") {
+      try {
+        const local = localStorage.getItem(`vaich_user_reviews_${product.slug}`);
+        if (local) {
+          const parsed = JSON.parse(local);
+          if (Array.isArray(parsed)) {
+            pendingLocal = parsed.filter((r: ProductReview) => !serverIds.has(r.id) && r.status === "pending");
+            if (pendingLocal.length !== parsed.length) {
+              localStorage.setItem(`vaich_user_reviews_${product.slug}`, JSON.stringify(pendingLocal));
+            }
+          }
+        }
+      } catch {}
     }
+    setReviews([...pendingLocal, ...approvedServer]);
   }, [product?.slug, product?.reviews]);
 
   const displayedReviews = showAllReviews ? reviews : reviews.slice(0, 5);
@@ -584,8 +607,9 @@ function ProductDetail() {
   const [honeypot, setHoneypot] = useState("");
   const [hoverRating, setHoverRating] = useState(0);
   const [reviewSubmittedMsg, setReviewSubmittedMsg] = useState("");
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
 
-  const handleAddReview = (e: React.FormEvent) => {
+  const handleAddReview = async (e: React.FormEvent) => {
     e.preventDefault();
     if (honeypot.trim()) {
       setReviewSubmittedMsg("دیدگاه شما با موفقیت ثبت شد و پس از بررسی منتشر خواهد شد.");
@@ -594,8 +618,8 @@ function ProductDetail() {
 
     const LAST_REVIEW_KEY = "vaich_last_review_ts";
     const lastTs = typeof window !== "undefined" ? Number(localStorage.getItem(LAST_REVIEW_KEY) || 0) : 0;
-    if (Date.now() - lastTs < 60000) {
-      setReviewSubmittedMsg("جهت جلوگیری از ارسال مکرر، لطفاً ۱ دقیقه پس از ثبت دیدگاه قبلی صبر فرمایید.");
+    if (Date.now() - lastTs < 30000) {
+      setReviewSubmittedMsg("جهت جلوگیری از ارسال مکرر، لطفاً ۳۰ ثانیه پس از ثبت دیدگاه قبلی صبر فرمایید.");
       return;
     }
 
@@ -604,7 +628,7 @@ function ProductDetail() {
     const cleanAuthor = newAuthor.replace(/<[^>]*>?/gm, "").trim().slice(0, 50) || "کاربر خریدار";
 
     const rev: ProductReview = {
-      id: "usr-" + Date.now(),
+      id: `usr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       author: cleanAuthor,
       rating: newRating,
       comment: cleanComment,
@@ -612,6 +636,26 @@ function ProductDetail() {
       verified: false,
       status: "pending",
     };
+
+    setIsSubmittingReview(true);
+    try {
+      await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productSlug: product.slug,
+          id: rev.id,
+          author: cleanAuthor,
+          rating: newRating,
+          comment: cleanComment,
+          honeypot,
+        }),
+      });
+    } catch {
+      // keep local pending copy if offline
+    } finally {
+      setIsSubmittingReview(false);
+    }
 
     const updated = [rev, ...reviews];
     setReviews(updated);
@@ -629,18 +673,16 @@ function ProductDetail() {
     setNewComment("");
     setHoneypot("");
     setNewRating(5);
-    setReviewSubmittedMsg("دیدگاه شما با موفقیت ثبت شد و پس از بررسی منتشر خواهد شد. سپاس از همراهی شما! ⭐");
-    setTimeout(() => setReviewSubmittedMsg(""), 6000);
+    setReviewSubmittedMsg("دیدگاه شما با موفقیت ثبت و برای بررسی به پنل مدیریت ارسال شد. ⭐");
+    setTimeout(() => setReviewSubmittedMsg(""), 6500);
   };
 
-  
-
   const badgeColorMap: Record<string, string> = {
-    fire: "bg-linear-to-r from-rose-500 to-amber-500 text-white shadow-rose-500/20",
-    purple: "bg-linear-to-r from-primary to-accent text-white shadow-primary/20",
+    fire: "bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-indigo-500/20",
+    purple: "bg-linear-to-r from-primary to-indigo-600 text-white shadow-primary/20",
     emerald: "bg-emerald-600 text-white shadow-emerald-600/20",
     blue: "bg-blue-600 text-white shadow-blue-600/20",
-    amber: "bg-amber-400 text-slate-950 font-black shadow-amber-400/20",
+    amber: "bg-indigo-600 text-white font-bold shadow-indigo-500/20",
   };
   const badgeClass = (product.badgeColor && badgeColorMap[product.badgeColor]) || badgeColorMap["purple"];
 
@@ -648,7 +690,7 @@ function ProductDetail() {
   const isLifetime = isProductLifetime(product);
   const isPlanner = product.slug.includes("planner") || product.categoryId === "row-mvampt3r";
   const avgRating = product.rating || (isLifetime ? 4.9 : 4.8);
-  const countReviews = (product.reviewCount || 0) + (reviews.length - (product.reviews?.length || 0));
+  const countReviews = Math.max(product.reviewCount || 0, reviews.filter((r) => r.status !== "pending").length);
 
   return (
     <>
@@ -725,13 +767,23 @@ function ProductDetail() {
                     </div>
                   </div>
                 ) : (
-                  /* Unified 3D Rounded Square Product Icon */
-                  <ServiceIcon
-                    slug={product.slug}
-                    {...(product.iconUrl ? { iconUrl: product.iconUrl } : {})}
-                    {...(product.imageFit ? { imageFit: product.imageFit } : {})}
-                    className="h-20 w-20 sm:h-24 sm:w-24 shrink-0 aspect-square rounded-2xl sm:rounded-3xl border border-border/90 shadow-md bg-secondary/60"
-                  />
+                  /* Unified Clean Rounded Square Product Icon + Optional Discount Pill */
+                  <div className="relative shrink-0">
+                    <ServiceIcon
+                      slug={product.slug}
+                      {...(product.iconUrl ? { iconUrl: product.iconUrl } : {})}
+                      {...(product.imageFit ? { imageFit: product.imageFit } : {})}
+                      className="h-24 w-24 sm:h-28 sm:w-28 aspect-square rounded-2xl sm:rounded-3xl border border-border/90 shadow-md bg-secondary/60"
+                    />
+                    {!isGlobalOutOfStock && displayDiscount > 0 && (
+                      <span
+                        dir="ltr"
+                        className="absolute -top-2 -left-2 rounded-full bg-rose-600 text-white font-sans text-[11px] font-extrabold px-2 py-0.5 shadow-md"
+                      >
+                        -{toPersianDigits(displayDiscount)}%
+                      </span>
+                    )}
+                  </div>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
@@ -787,24 +839,39 @@ function ProductDetail() {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap justify-center sm:justify-start gap-2 text-xs">
-                <div className="flex items-center gap-1.5 rounded-xl border border-border/80 bg-background/50 px-3 py-1.5 text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  <span>{isLifetime ? "دسترسی دائمی بدون اشتراک ماهانه" : "فعال‌سازی قانونی و رسمی"}</span>
+              {/* Key Highlights Grid (bodocp-style 2-column clean checklist) */}
+              {Array.isArray(product.features) && product.features.length > 0 ? (
+                <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  {product.features.slice(0, 4).map((feat, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2 rounded-2xl border border-border/70 bg-background/55 dark:bg-white/[0.03] px-3 py-2.5 text-muted-foreground leading-5"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-primary dark:text-indigo-400 shrink-0 mt-0.5" />
+                      <span className="line-clamp-2">{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                  <div className="flex items-center gap-2 rounded-2xl border border-border/70 bg-background/55 px-3 py-2.5 text-muted-foreground">
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                    <span>{isLifetime ? "دسترسی دائمی بدون تمدید" : "فعال‌سازی قانونی و رسمی"}</span>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-2xl border border-border/70 bg-background/55 px-3 py-2.5 text-muted-foreground">
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                    <span>{isPlanner ? "تحویل آنی در گوگل درایو" : "تحویل سریع و ضمانت پایداری"}</span>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-2xl border border-border/70 bg-background/55 px-3 py-2.5 text-muted-foreground">
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                    <span>پشتیبانی واقعی فارسی</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-xl border border-border/80 bg-background/50 px-3 py-1.5 text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  <span>{isPlanner ? "تحویل آنی فایل در گوگل درایو" : "تحویل سریع و ضمانت پایداری"}</span>
-                </div>
-                <div className="flex items-center gap-1.5 rounded-xl border border-border/80 bg-background/50 px-3 py-1.5 text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  <span>{isLifetime ? "پشتیبانی اختصاصی و راهنمای کامل" : "پشتیبانی سریع در تلگرام"}</span>
-                </div>
-              </div>
+              )}
             </div>
 
-            {/* Unified Purchase & Plan Selector Box (BodoCP / License-Market Style) */}
-            <aside className="h-fit rounded-3xl border border-border bg-card/85 p-4 sm:p-6 shadow-xl min-w-0 space-y-4">
+            {/* Clean Bodocp-Style Purchase & Card-Radio Plan Selector Box */}
+            <aside className="h-fit rounded-3xl border border-border/90 bg-card/90 dark:bg-[#0f1629]/95 p-4 sm:p-6 shadow-xl min-w-0 space-y-4">
               {hasFullscreenGallery && galleryImages.length > 0 && (
                 <div className="flex items-center justify-between gap-2 rounded-2xl border border-border/70 bg-secondary/25 px-3 py-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -837,26 +904,26 @@ function ProductDetail() {
                 </div>
               )}
 
-              {/* Live Price Header */}
-              <div className="rounded-2xl border border-border/70 bg-secondary/35 p-3.5">
+              {/* Live Price Banner */}
+              <div className="rounded-2xl border border-primary/25 bg-primary/[0.06] dark:bg-white/[0.04] p-3.5 sm:p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs font-semibold text-muted-foreground">
                     {isLifetime ? "مبلغ خرید دائمی:" : "قیمت پلن انتخابی:"}
                   </span>
                   {activeVariant?.option2 && !showOption2Dropdown ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/80 px-2.5 py-0.5 text-[11px] font-bold text-foreground">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                       {activeVariant.option2}
                     </span>
                   ) : product.duration && !showOption2Dropdown ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/80 px-2.5 py-0.5 text-[11px] font-bold text-foreground">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                       {isLifetime ? "دسترسی مادام‌العمر" : product.duration}
                     </span>
                   ) : null}
                 </div>
 
-                <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                <div className="mt-2 flex flex-wrap items-baseline gap-2.5">
                   {isVariantOutOfStock ? (
                     <p className="text-2xl font-black text-rose-500">ناموجود</p>
                   ) : (
@@ -865,16 +932,16 @@ function ProductDetail() {
                         {formatPrice(displayPrice)}
                       </p>
                       {displayOriginalPrice && displayDiscount > 0 ? (
-                        <span className="text-xs text-muted-foreground line-through">
+                        <span className="text-xs sm:text-sm text-muted-foreground line-through decoration-rose-500/70">
                           {formatPrice(displayOriginalPrice)}
                         </span>
                       ) : null}
                       {displayDiscount > 0 ? (
                         <span
                           dir="ltr"
-                          className="rounded-lg bg-rose-500 font-sans text-xs font-black text-white px-2 py-0.5 shadow-xs tracking-tight"
+                          className="rounded-full bg-rose-600 font-sans text-[11px] font-extrabold text-white px-2.5 py-0.5 shadow-xs tracking-tight"
                         >
-                          -{displayDiscount}%
+                          -{toPersianDigits(displayDiscount)}%
                         </span>
                       ) : null}
                     </>
@@ -882,96 +949,147 @@ function ProductDetail() {
                 </div>
               </div>
 
-              {/* Two-Stage Dynamic Dropdown Selectors */}
+              {/* bodocp-style Card-Radio Variant / Plan Picker */}
               {hasVariants && (
-                <div className="space-y-3">
-                  {/* Single Option1 Pill when Option1 has 1 value and Option2 has multiple */}
-                  {!showOption1Dropdown && option1List.length === 1 && (
+                <div className="space-y-3.5">
+                  {/* Option 1 Segmented Pills when multiple account types exist */}
+                  {showOption1Dropdown ? (
+                    <div>
+                      <span className="block text-xs font-bold text-foreground mb-2">
+                        {product.variantOption1Label || "نوع اکانت / فعال‌سازی"}:
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {option1List.map((opt1) => {
+                          const matching = variants.filter((v) => v.option1 === opt1);
+                          const hasAnyStock = matching.some((v) => v.inStock !== false);
+                          const isSelected = selectedOption1 === opt1;
+                          return (
+                            <button
+                              key={opt1}
+                              type="button"
+                              onClick={() => handleOption1Change(opt1)}
+                              className={cn(
+                                "inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-all cursor-pointer",
+                                isSelected
+                                  ? "border-primary bg-primary/12 text-foreground ring-1 ring-primary/35 shadow-xs"
+                                  : "border-border/80 bg-background/60 text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                                !hasAnyStock && "opacity-55",
+                              )}
+                            >
+                              <span>{opt1}</span>
+                              {!hasAnyStock && (
+                                <span className="rounded-full bg-secondary px-1.5 py-0.5 text-[10px] font-normal">
+                                  ناموجود
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : option1List.length === 1 ? (
                     <div className="flex items-center justify-between rounded-2xl border border-border/70 bg-background/60 px-3.5 py-2.5 text-xs">
                       <span className="text-muted-foreground font-medium">
                         {product.variantOption1Label || "نوع فعال‌سازی"}:
                       </span>
                       <span className="font-bold text-foreground inline-flex items-center gap-1.5">
-                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                        <ShieldCheck className="h-3.5 w-3.5 text-primary shrink-0" />
                         {option1List[0]}
                       </span>
                     </div>
-                  )}
+                  ) : null}
 
-                  {/* Dropdown 1: نوع اشتراک / نوع اکانت */}
-                  {showOption1Dropdown && (
+                  {/* Plan Radio Cards (for Option 2 or Single-Dimension Plan) */}
+                  {(showOption2Dropdown || variants.length >= 1) && (
                     <div>
-                      <label
-                        htmlFor="variant-option-1"
-                        className="block text-xs font-bold text-foreground mb-1.5"
+                      <span className="block text-xs font-bold text-foreground mb-2">
+                        {showOption2Dropdown
+                          ? `${product.variantOption2Label || "انتخاب بسته / مدت زمان"}:`
+                          : "بسته فعال‌سازی:"}
+                      </span>
+                      <div
+                        className={cn(
+                          "grid gap-2",
+                          (showOption2Dropdown ? option2List.length : variants.filter((v) => !selectedOption1 || v.option1 === selectedOption1).length) > 1
+                            ? "grid-cols-1 sm:grid-cols-2"
+                            : "grid-cols-1",
+                        )}
                       >
-                        {product.variantOption1Label || "نوع اشتراک / اکانت"}:
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="variant-option-1"
-                          value={selectedOption1}
-                          onChange={(e) => handleOption1Change(e.target.value)}
-                          className="w-full appearance-none rounded-2xl border border-border bg-background/90 pr-4 pl-10 py-3 text-xs sm:text-sm font-bold text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer"
-                        >
-                          {option1List.map((opt1) => {
-                            const matching = variants.filter((v) => v.option1 === opt1);
-                            const activeMatch =
-                              matching.find((v) => v.option2 === selectedOption2 && v.inStock !== false) ||
-                              matching.find((v) => v.inStock !== false) ||
-                              matching[0];
-                            const hasAnyStock = matching.some((v) => v.inStock !== false);
-                            return (
-                              <option key={opt1} value={opt1}>
-                                {opt1}
-                                {!hasAnyStock
-                                  ? " (ناموجود)"
-                                  : !showOption2Dropdown && activeMatch && activeMatch.price > 0
-                                    ? ` — ${formatPrice(activeMatch.price)}`
-                                    : ""}
-                              </option>
-                            );
-                          })}
-                        </select>
-                        <ChevronDown className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      </div>
-                    </div>
-                  )}
+                        {(showOption2Dropdown
+                          ? variants.filter((v) => !selectedOption1 || v.option1 === selectedOption1)
+                          : variants.filter((v) => !selectedOption1 || v.option1 === selectedOption1)
+                        ).map((v) => {
+                          const isSelected = activeVariant?.id === v.id;
+                          const isOut = v.inStock === false;
+                          const vOrig = getVariantOriginalPrice(v);
+                          const vDisc = Number(v.discountPercent || 0);
+                          return (
+                            <button
+                              key={v.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedOption1(v.option1);
+                                if (v.option2) setSelectedOption2(v.option2);
+                              }}
+                              className={cn(
+                                "group/plan flex flex-col justify-between gap-2 rounded-2xl border p-3 text-right transition-all cursor-pointer",
+                                isSelected
+                                  ? "border-primary bg-primary/[0.08] dark:bg-primary/15 ring-1 ring-primary/40 shadow-sm"
+                                  : "border-border/80 bg-background/60 dark:bg-white/[0.02] hover:border-primary/45",
+                                isOut && "opacity-60",
+                              )}
+                            >
+                              <div className="flex items-start justify-between gap-2 w-full">
+                                <div className="flex items-center gap-1.5 flex-wrap min-w-0">
+                                  <span className="text-xs font-extrabold text-foreground leading-5">
+                                    {v.option2 || v.option1}
+                                  </span>
+                                  {isOut ? (
+                                    <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+                                      ناموجود
+                                    </span>
+                                  ) : vDisc > 0 ? (
+                                    <span
+                                      dir="ltr"
+                                      className="rounded-full bg-rose-600 px-1.5 py-0.5 font-sans text-[10px] font-extrabold text-white"
+                                    >
+                                      -{toPersianDigits(vDisc)}%
+                                    </span>
+                                  ) : null}
+                                </div>
+                                <span
+                                  className={cn(
+                                    "grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border transition-colors mt-0.5",
+                                    isSelected
+                                      ? "border-primary bg-primary text-white"
+                                      : "border-border bg-background",
+                                  )}
+                                >
+                                  {isSelected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                                </span>
+                              </div>
 
-                  {/* Dropdown 2: مدت زمان / تعداد بسته */}
-                  {showOption2Dropdown && (
-                    <div>
-                      <label
-                        htmlFor="variant-option-2"
-                        className="block text-xs font-bold text-foreground mb-1.5"
-                      >
-                        {product.variantOption2Label || "مدت زمان / بسته"}:
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="variant-option-2"
-                          value={selectedOption2}
-                          onChange={(e) => setSelectedOption2(e.target.value)}
-                          className="w-full appearance-none rounded-2xl border border-border bg-background/90 pr-4 pl-10 py-3 text-xs sm:text-sm font-bold text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer"
-                        >
-                          {option2List.map((opt2) => {
-                            const match = variants.find(
-                              (v) => v.option1 === selectedOption1 && v.option2 === opt2
-                            );
-                            const isOut = match?.inStock === false;
-                            return (
-                              <option key={opt2} value={opt2}>
-                                {opt2}
-                                {isOut
-                                  ? " — ناموجود"
-                                  : match && match.price > 0
-                                    ? ` — ${formatPrice(match.price)}`
-                                    : ""}
-                              </option>
-                            );
-                          })}
-                        </select>
-                        <ChevronDown className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                              <div className="w-full border-t border-dashed border-border/70 pt-2 flex items-baseline justify-between gap-1.5">
+                                {isOut || v.price <= 0 ? (
+                                  <span className="text-xs font-bold text-muted-foreground">
+                                    ناموجود
+                                  </span>
+                                ) : (
+                                  <>
+                                    <span className="text-xs sm:text-[13px] font-black text-foreground">
+                                      {formatPrice(v.price)}
+                                    </span>
+                                    {vOrig && vDisc > 0 ? (
+                                      <span className="text-[10.5px] text-muted-foreground line-through decoration-rose-500/60">
+                                        {formatPrice(vOrig)}
+                                      </span>
+                                    ) : null}
+                                  </>
+                                )}
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -983,7 +1101,7 @@ function ProductDetail() {
                         "rounded-2xl border p-3 text-[11px] sm:text-xs leading-6 flex items-start gap-2",
                         isVariantOutOfStock
                           ? "border-rose-500/30 bg-rose-500/10 text-rose-500"
-                          : "border-primary/25 bg-primary/5 text-muted-foreground"
+                          : "border-primary/20 bg-background/60 text-muted-foreground"
                       )}
                     >
                       <Info className={cn("h-4 w-4 shrink-0 mt-0.5", isVariantOutOfStock ? "text-rose-500" : "text-primary")} />
@@ -1005,6 +1123,7 @@ function ProductDetail() {
                   </label>
                   <input
                     id="product-customer-account"
+                    name="customerAccount"
                     type="text"
                     dir="ltr"
                     value={customerAccount}
@@ -1015,7 +1134,7 @@ function ProductDetail() {
                 </div>
               )}
 
-              {/* Prominent Purple Payment CTA Button */}
+              {/* Prominent CTA Button */}
               <div className="flex flex-col gap-2.5 pt-1">
                 {isPurchaseDisabled ? (
                   <button
@@ -1035,7 +1154,7 @@ function ProductDetail() {
                         ...(customerAccount.trim() ? { account: customerAccount.trim() } : {}),
                       } as any
                     }
-                    className="group/pay w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-purple-600 via-primary to-indigo-600 py-3.5 px-5 text-sm font-black text-white shadow-lg shadow-purple-600/25 hover:shadow-xl hover:shadow-purple-600/40 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer"
+                    className="group/pay w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-primary via-purple-600 to-indigo-600 py-3.5 px-5 text-sm font-black text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer"
                   >
                     <span>{isLifetime ? "پرداخت و دریافت مستقیم فایل" : "ادامه جهت پرداخت و فعال‌سازی"}</span>
                     <ArrowLeft className="h-4 w-4 transition-transform group-hover/pay:-translate-x-0.5" />
@@ -1046,58 +1165,23 @@ function ProductDetail() {
                 </NeonLink>
               </div>
 
-              {/* Conversion Trust Checklist */}
-              <div className="space-y-2 border-t border-border/60 pt-3.5 text-xs text-muted-foreground">
-                {isLifetime ? (
-                  <>
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span>
-                      <span className="text-foreground font-semibold">دسترسی دائمی و مادام‌العمر (بدون هزینه اشتراک ماهانه)</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span>
-                      <span>{isPlanner ? "تحویل آنی لینک کپی اختصاصی در گوگل درایو بلافاصله پس از پرداخت" : "تحویل فوری لینک دسترسی به فایل‌ها بلافاصله پس از پرداخت"}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span>
-                      <span>{isPlanner ? "پشتیبانی اختصاصی و راهنمای جامع راه‌اندازی گام‌به‌گام فارسی" : "پشتیبانی اختصاصی و تضمین مادام‌العمر فایل‌ها"}</span>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span>
-                      <span className="text-foreground font-semibold">تحویل سریع و پشتیبانی مستقیم</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span>
-                      <span>ضمانت کامل تا پایان اشتراک</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span>
-                      <span>راهنمای استفاده بدون بن شدن و پشتیبانی در طول دوره</span>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              {/* High-Trust CRO Strip */}
-              <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-border/70 bg-secondary/30 p-2.5 text-[11px] font-bold text-foreground/90">
+              {/* Compact Trust Strip inside Buy Box (minimal monochrome icons) */}
+              <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-border/70 bg-secondary/25 p-2.5 text-[11px] font-semibold text-foreground/90">
                 <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-primary shrink-0" />
                   <span>دارای اینماد رسمی</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-                  <span>تاییدشده در ترب</span>
+                  <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span>تأییدشده در ترب و ایمالز</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />
                   <span>تحویل قانونی روی ایمیل</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                  <span>پشتیبانی آنلاین</span>
+                  <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span>پشتیبانی واقعی فارسی</span>
                 </div>
               </div>
             </aside>
@@ -1199,6 +1283,18 @@ function ProductDetail() {
                         <p className="mt-2.5 sm:mt-3 text-xs leading-6 text-muted-foreground break-words">
                           {rev.comment}
                         </p>
+
+                        {rev.adminReply && (
+                          <div className="mt-3 mr-3 sm:mr-6 rounded-xl border border-primary/25 bg-primary/[0.06] dark:bg-primary/10 px-3.5 py-2.5 text-xs leading-6">
+                            <div className="flex items-center gap-1.5 text-[11px] font-bold text-primary mb-1">
+                              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                              <span>پاسخ پشتیبانی وایچ</span>
+                            </div>
+                            <p className="text-foreground/90 dark:text-slate-200/90 break-words">
+                              {rev.adminReply}
+                            </p>
+                          </div>
+                        )}
                       </article>
                     ))}
 
@@ -1280,10 +1376,12 @@ function ProductDetail() {
                     </div>
 
                     <div>
-                      <label className="text-[11px] font-medium text-muted-foreground block mb-1">
+                      <label htmlFor="review-author" className="text-[11px] font-medium text-muted-foreground block mb-1">
                         نام شما (اختیاری):
                       </label>
                       <input
+                        id="review-author"
+                        name="reviewAuthor"
                         type="text"
                         value={newAuthor}
                         onChange={(e) => setNewAuthor(e.target.value)}
@@ -1294,10 +1392,12 @@ function ProductDetail() {
                     </div>
 
                     <div>
-                      <label className="text-[11px] font-medium text-muted-foreground block mb-1">
+                      <label htmlFor="review-comment" className="text-[11px] font-medium text-muted-foreground block mb-1">
                         متن دیدگاه یا نظر شما: <span className="text-rose-500">*</span>
                       </label>
                       <textarea
+                        id="review-comment"
+                        name="reviewComment"
                         required
                         rows={3}
                         value={newComment}
@@ -1310,9 +1410,10 @@ function ProductDetail() {
 
                     <button
                       type="submit"
-                      className="w-full rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-md"
+                      disabled={isSubmittingReview}
+                      className="w-full rounded-xl bg-primary py-2.5 text-xs font-extrabold text-white shadow-md hover:bg-primary/90 disabled:opacity-60 transition-all cursor-pointer"
                     >
-                      ثبت و انتشار دیدگاه
+                      {isSubmittingReview ? "در حال ثبت دیدگاه..." : "ثبت دیدگاه و امتیاز"}
                     </button>
                   </form>
                 )}

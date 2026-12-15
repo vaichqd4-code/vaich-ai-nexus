@@ -1,6 +1,6 @@
 import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { getBlogPostBySlug, getRelatedBlogPosts, type BlogPost } from "@/lib/blog-data";
+import { getBlogPostBySlug, getRelatedBlogPosts, useBlogPosts, type BlogPost } from "@/lib/blog-data";
 import { BlogCoverGraphic } from "@/components/blog/BlogCoverGraphic";
 import { ServiceIcon } from "@/components/brand/ServiceIcon";
 import { useDynamicProducts, type InArticleBannerConfig } from "@/lib/products";
@@ -205,7 +205,8 @@ function renderWithInternalLinks(text: string, linkedSet: Set<string>) {
 
 function BlogPostPage() {
   const { post } = Route.useLoaderData();
-  const relatedPosts = getRelatedBlogPosts(post.slug, 3);
+  const allPosts = useBlogPosts();
+  const relatedPosts = getRelatedBlogPosts(post.slug, 3, allPosts);
   const [copied, setCopied] = useState(false);
   const { inArticleBanner } = useDynamicProducts();
   const linkedTargets = new Set<string>();

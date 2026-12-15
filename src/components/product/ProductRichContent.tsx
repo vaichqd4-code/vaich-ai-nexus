@@ -250,17 +250,17 @@ export function ProductRichContent({
     dynamicTabs.find((t) => t.id === activeCustomTabId) || dynamicTabs[0];
 
   const tabs: { key: TabKey; label: string; icon: any }[] = [
-    { key: "features", label: "ویژگی‌ها و مشخصات فنی", icon: Cpu },
-    { key: "usecases", label: "موارد استفاده تخصصی", icon: Briefcase },
-    { key: "comparison", label: "مقایسه پلن‌ها و نسخه رایگان", icon: Layers },
-    { key: "delivery", label: "فعال‌سازی، ضمانت و نکات ایمنی", icon: ShieldCheck },
-    { key: "faq", label: "پرسش‌های متداول", icon: HelpCircle },
+    { key: "features", label: "درباره محصول و مشخصات", icon: Cpu },
+    { key: "usecases", label: "کاربردهای واقعی", icon: Briefcase },
+    { key: "comparison", label: "مقایسه پلن‌ها", icon: Layers },
+    { key: "delivery", label: "تحویل، ضمانت و ایمنی", icon: ShieldCheck },
+    { key: "faq", label: "سوالات متداول", icon: HelpCircle },
   ];
 
   return (
     <div className="mt-8 space-y-6">
       {/* Horizontal Tab Navigation */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-none rounded-2xl bg-secondary/40 p-1.5 border border-border/70 backdrop-blur-md">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-none rounded-2xl bg-card/70 p-1.5 border border-border/80">
         {useDynamicMode
           ? dynamicTabs.map((tab, idx) => {
               const Icon = getCustomTabIcon(tab.title, idx);
@@ -276,7 +276,7 @@ export function ProductRichContent({
                   className={cn(
                     "flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer select-none",
                     isActive
-                      ? "bg-linear-to-r from-primary to-purple-600 text-white shadow-md shadow-primary/25 border border-primary/40"
+                      ? "bg-primary text-white shadow-sm"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                   )}
                 >
@@ -296,7 +296,7 @@ export function ProductRichContent({
                   className={cn(
                     "flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer select-none",
                     isActive
-                      ? "bg-linear-to-r from-primary to-purple-600 text-white shadow-md shadow-primary/25 border border-primary/40"
+                      ? "bg-primary text-white shadow-sm"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                   )}
                 >

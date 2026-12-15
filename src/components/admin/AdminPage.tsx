@@ -120,7 +120,7 @@ function compressAndResizeImage(
 }
 
 
-export function AdminPage() {
+export function AdminPage({ initialConfig }: { initialConfig?: Partial<SiteConfig> } = {}) {
   const {
     products,
     rows,
@@ -145,7 +145,8 @@ export function AdminPage() {
     restoreSnapshot,
     isCloudSyncing,
     lastCloudSync,
-  } = useDynamicProducts();
+    syncFromCloud,
+  } = useDynamicProducts(initialConfig);
 
   // History / Undo / Rollback State
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
@@ -166,6 +167,13 @@ export function AdminPage() {
 
   // Reviews moderation state
   const [selectedReviewFilter, setSelectedReviewFilter] = useState<string>("all");
+  const [selectedReviewStatusFilter, setSelectedReviewStatusFilter] = useState<"all" | "pending" | "approved">("all");
+  const [replyingReviewKey, setReplyingReviewKey] = useState<string | null>(null);
+  const [replyDraftText, setReplyDraftText] = useState("");
+  const [editingReviewKey, setEditingReviewKey] = useState<string | null>(null);
+  const [editReviewAuthor, setEditReviewAuthor] = useState("");
+  const [editReviewRating, setEditReviewRating] = useState(5);
+  const [editReviewComment, setEditReviewComment] = useState("");
   const [isAddingReviewModal, setIsAddingReviewModal] = useState(false);
   const [newReviewAuthor, setNewReviewAuthor] = useState("");
   const [newReviewRating, setNewReviewRating] = useState(5);
@@ -207,6 +215,12 @@ export function AdminPage() {
   useEffect(() => {
     if (instagramUrl) setInstagramInput(instagramUrl);
   }, [instagramUrl]);
+
+  useEffect(() => {
+    if (activeTab === "reviews") {
+      syncFromCloud();
+    }
+  }, [activeTab]);
 
   // Admin Management Modal State
   const [isEditingAdmin, setIsEditingAdmin] = useState(false);
@@ -950,6 +964,70 @@ export function AdminPage() {
     handlePublishCloud({ products: updated });
   };
 
+  const handleSaveReviewReply = async (productSlug: string, reviewId: string) => {
+    const cleanReply = replyDraftText.trim();
+    const updated = products.map((p) => {
+      if (p.slug === productSlug && p.reviews) {
+        const nextReviews = p.reviews.map((r) => {
+          if (r.id === reviewId) {
+            return {
+              ...r,
+              status: "approved" as const,
+              adminReply: cleanReply || undefined,
+              adminReplyAt: cleanReply ? new Date().toISOString() : undefined,
+            };
+          }
+          return r;
+        });
+        const approved = nextReviews.filter((r) => r.status !== "pending");
+        const nextAvg = approved.length > 0 ? Number((approved.reduce((acc, r) => acc + r.rating, 0) / approved.length).toFixed(1)) : 5.0;
+        return {
+          ...p,
+          reviews: nextReviews,
+          rating: nextAvg,
+          reviewCount: approved.length,
+        };
+      }
+      return p;
+    });
+    setProducts(updated);
+    setReplyingReviewKey(null);
+    setReplyDraftText("");
+    await handlePublishCloud({ products: updated });
+  };
+
+  const handleSaveEditedReview = async (productSlug: string, reviewId: string) => {
+    const cleanComment = editReviewComment.trim();
+    if (!cleanComment) return;
+    const updated = products.map((p) => {
+      if (p.slug === productSlug && p.reviews) {
+        const nextReviews = p.reviews.map((r) => {
+          if (r.id === reviewId) {
+            return {
+              ...r,
+              author: editReviewAuthor.trim() || r.author,
+              rating: Math.max(1, Math.min(5, Number(editReviewRating) || 5)),
+              comment: cleanComment,
+            };
+          }
+          return r;
+        });
+        const approved = nextReviews.filter((r) => r.status !== "pending");
+        const nextAvg = approved.length > 0 ? Number((approved.reduce((acc, r) => acc + r.rating, 0) / approved.length).toFixed(1)) : 5.0;
+        return {
+          ...p,
+          reviews: nextReviews,
+          rating: nextAvg,
+          reviewCount: approved.length,
+        };
+      }
+      return p;
+    });
+    setProducts(updated);
+    setEditingReviewKey(null);
+    await handlePublishCloud({ products: updated });
+  };
+
   const handleToggleReviewStatus = (productSlug: string, reviewId: string) => {
     const updated = products.map((p) => {
       if (p.slug === productSlug && p.reviews) {
@@ -1218,7 +1296,7 @@ export function AdminPage() {
   };
 
   // Save Product (Add or Edit)
-  const handleSaveProduct = (e: React.FormEvent) => {
+  const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedVariants: ProductVariant[] = editVariants
       .filter((v) => v.option1.trim() || (v.option2 && v.option2.trim()))
@@ -1321,12 +1399,12 @@ export function AdminPage() {
     }
 
     setProducts(updated);
-    handlePublishCloud({ products: updated });
     setIsEditing(false);
     setEditProduct(null);
     setEditVariants([]);
     setEditCustomTabs([]);
     setOriginalProductSlug(null);
+    await handlePublishCloud({ products: updated });
   };
 
   // Delete Product
@@ -3103,17 +3181,31 @@ export function AdminPage() {
               </div>
 
               <div className="rounded-3xl border border-border/80 bg-card p-4">
-                <span className="text-xs text-muted-foreground">نظرات تأیید شده</span>
-                <p className="mt-1 text-2xl font-black text-emerald-400">
-                  {toPersianDigits(
-                    products.reduce(
-                      (acc, p) =>
-                        acc +
-                        (p.reviews?.filter((r) => r.status !== "pending").length || 0),
-                      0
-                    )
-                  )}
-                </p>
+                <span className="text-xs text-muted-foreground">نظرات تأیید شده / در انتظار بررسی</span>
+                <div className="mt-1 flex items-center gap-3">
+                  <p className="text-2xl font-black text-emerald-400">
+                    {toPersianDigits(
+                      products.reduce(
+                        (acc, p) =>
+                          acc +
+                          (p.reviews?.filter((r) => r.status !== "pending").length || 0),
+                        0
+                      )
+                    )}
+                  </p>
+                  <span className="text-xs text-muted-foreground">/</span>
+                  <p className="text-lg font-black text-amber-400">
+                    {toPersianDigits(
+                      products.reduce(
+                        (acc, p) =>
+                          acc +
+                          (p.reviews?.filter((r) => r.status === "pending").length || 0),
+                        0
+                      )
+                    )}{" "}
+                    <span className="text-[11px] font-semibold">در انتظار</span>
+                  </p>
+                </div>
               </div>
 
               <div className="flex items-center">
@@ -3140,9 +3232,26 @@ export function AdminPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => syncFromCloud()}
+                    className="rounded-xl border border-primary/30 bg-primary/10 px-2.5 py-1.5 text-xs font-bold text-primary hover:bg-primary/20 transition-colors cursor-pointer"
+                  >
+                    بروزرسانی لیست نظرات ↻
+                  </button>
+                  <select
+                    aria-label="فیلتر وضعیت نظر"
+                    value={selectedReviewStatusFilter}
+                    onChange={(e) => setSelectedReviewStatusFilter(e.target.value as any)}
+                    className="rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground outline-none focus:border-primary"
+                  >
+                    <option value="all">همه وضعیت‌ها</option>
+                    <option value="pending">فقط در انتظار بررسی ⏳</option>
+                    <option value="approved">فقط تأیید شده ✓</option>
+                  </select>
                   <label htmlFor="filter-prod-rev" className="text-xs text-muted-foreground shrink-0">
-                    فیلتر بر اساس محصول:
+                    محصول:
                   </label>
                   <select
                     id="filter-prod-rev"
@@ -3173,8 +3282,17 @@ export function AdminPage() {
                   .filter((r) =>
                     selectedReviewFilter === "all" ? true : r.productSlug === selectedReviewFilter
                   )
+                  .filter((r) => {
+                    if (selectedReviewStatusFilter === "pending") return r.status === "pending";
+                    if (selectedReviewStatusFilter === "approved") return r.status !== "pending";
+                    return true;
+                  })
+                  .sort((a, b) => (a.status === "pending" ? -1 : 0) - (b.status === "pending" ? -1 : 0))
                   .map((rev) => {
                     const isApproved = rev.status !== "pending";
+                    const revKey = `${rev.productSlug}:${rev.id}`;
+                    const isReplying = replyingReviewKey === revKey;
+                    const isEditingRev = editingReviewKey === revKey;
                     return (
                       <div
                         key={rev.id}
@@ -3207,8 +3325,8 @@ export function AdminPage() {
 
                           <div className="flex items-center gap-3">
                             <div className="flex text-amber-400 text-xs">
-                              {"★".repeat(rev.rating)}
-                              {"☆".repeat(5 - rev.rating)}
+                              {"★".repeat(Math.round(rev.rating))}
+                              {"☆".repeat(Math.max(0, 5 - Math.round(rev.rating)))}
                             </div>
                             <span className="text-[10px] text-muted-foreground">
                               {rev.createdAt.split("T")[0]}
@@ -3216,11 +3334,125 @@ export function AdminPage() {
                           </div>
                         </div>
 
-                        <p className="text-xs leading-6 text-muted-foreground break-words bg-background/40 p-3 rounded-2xl border border-border/50">
-                          {rev.comment}
-                        </p>
+                        {isEditingRev ? (
+                          <div className="space-y-2.5 rounded-2xl border border-primary/30 bg-background/60 p-3.5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              <input
+                                type="text"
+                                value={editReviewAuthor}
+                                onChange={(e) => setEditReviewAuthor(e.target.value)}
+                                placeholder="نام نویسنده"
+                                className="rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground outline-none focus:border-primary"
+                              />
+                              <select
+                                value={editReviewRating}
+                                onChange={(e) => setEditReviewRating(Number(e.target.value))}
+                                className="rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground outline-none focus:border-primary"
+                              >
+                                {[5, 4, 3, 2, 1].map((n) => (
+                                  <option key={n} value={n}>{toPersianDigits(n)} ستاره</option>
+                                ))}
+                              </select>
+                            </div>
+                            <textarea
+                              rows={2}
+                              value={editReviewComment}
+                              onChange={(e) => setEditReviewComment(e.target.value)}
+                              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary resize-none"
+                            />
+                            <div className="flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                onClick={() => setEditingReviewKey(null)}
+                                className="rounded-xl border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-secondary cursor-pointer"
+                              >
+                                انصراف
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleSaveEditedReview(rev.productSlug, rev.id)}
+                                className="rounded-xl bg-primary px-3 py-1 text-xs font-bold text-white hover:bg-primary/90 cursor-pointer"
+                              >
+                                ذخیره ویرایش
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <p className="text-xs leading-6 text-muted-foreground break-words bg-background/40 p-3 rounded-2xl border border-border/50">
+                            {rev.comment}
+                          </p>
+                        )}
 
-                        <div className="flex items-center justify-end gap-2 pt-1">
+                        {rev.adminReply && !isReplying && (
+                          <div className="rounded-2xl border border-primary/25 bg-primary/5 p-3 text-xs leading-6 text-foreground/90">
+                            <span className="font-bold text-primary block mb-0.5 text-[11px]">
+                              پاسخ پشتیبانی وایچ:
+                            </span>
+                            {rev.adminReply}
+                          </div>
+                        )}
+
+                        {isReplying && (
+                          <div className="space-y-2 rounded-2xl border border-primary/30 bg-primary/5 p-3">
+                            <label className="block text-[11px] font-bold text-primary">
+                              پاسخ رسمی پشتیبانی وایچ به این دیدگاه:
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={replyDraftText}
+                              onChange={(e) => setReplyDraftText(e.target.value)}
+                              placeholder="پاسخ صمیمی و دقیق خود را بنویسید (با ثبت پاسخ، نظر نیز به‌صورت خودکار تأیید می‌شود)..."
+                              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary resize-none"
+                            />
+                            <div className="flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setReplyingReviewKey(null);
+                                  setReplyDraftText("");
+                                }}
+                                className="rounded-xl border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-secondary cursor-pointer"
+                              >
+                                بستن
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleSaveReviewReply(rev.productSlug, rev.id)}
+                                className="rounded-xl bg-primary px-3.5 py-1 text-xs font-bold text-white hover:bg-primary/90 cursor-pointer"
+                              >
+                                ثبت و انتشار پاسخ ✓
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingReviewKey(null);
+                              setReplyingReviewKey(isReplying ? null : revKey);
+                              setReplyDraftText(rev.adminReply || "");
+                            }}
+                            className="rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors cursor-pointer"
+                          >
+                            {rev.adminReply ? "ویرایش پاسخ" : "پاسخ پشتیبانی ↩"}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setReplyingReviewKey(null);
+                              setEditingReviewKey(isEditingRev ? null : revKey);
+                              setEditReviewAuthor(rev.author);
+                              setEditReviewRating(rev.rating);
+                              setEditReviewComment(rev.comment);
+                            }}
+                            className="rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer"
+                          >
+                            ویرایش نظر
+                          </button>
+
                           <button
                             type="button"
                             onClick={() => handleToggleReviewStatus(rev.productSlug, rev.id)}

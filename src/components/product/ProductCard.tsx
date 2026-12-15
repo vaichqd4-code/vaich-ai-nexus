@@ -118,11 +118,11 @@ export function ProductCard({
   const badgeLabel = rawBadge.replace("🔥", "").trim();
 
   const badgeColorMap: Record<string, string> = {
-    fire: "bg-linear-to-r from-rose-500 to-amber-500 text-white",
-    purple: "bg-linear-to-r from-primary to-accent text-white",
+    fire: "bg-linear-to-r from-indigo-600 to-violet-600 text-white",
+    purple: "bg-linear-to-r from-primary to-indigo-600 text-white",
     emerald: "bg-emerald-600 text-white",
     blue: "bg-blue-600 text-white",
-    amber: "bg-amber-400 text-slate-950 font-black",
+    amber: "bg-indigo-600 text-white font-bold",
   };
   const badgeClass =
     (product.badgeColor && badgeColorMap[product.badgeColor]) || badgeColorMap["purple"];
@@ -200,13 +200,13 @@ export function ProductCard({
         aria-label={`مشاهده و خرید ${product.name}`}
         className="group/link flex flex-col gap-2.5 focus:outline-none"
       >
-        {/* Top Image Frame: Rectangular 16:10 for Planners, bodocp.com Square Frame for Standard Products */}
+        {/* Top Image Frame: Rectangular 16:10 for Planners, bodocp.com Larger Full-Frame Square for Standard Products (same outer card size) */}
         <div
           className={cn(
-            "relative mx-auto overflow-hidden rounded-2xl bg-linear-to-b from-secondary/80 via-secondary/40 to-background/60 dark:from-[#161f35] dark:via-[#0f172a] dark:to-[#090d18] flex items-center justify-center border border-border/70 dark:border-white/10 group-hover:border-primary/40 transition-colors",
+            "relative mx-auto overflow-hidden rounded-2xl bg-linear-to-b from-secondary/75 via-secondary/35 to-background/60 dark:from-[#151e34] dark:via-[#0e1629] dark:to-[#090d18] flex items-center justify-center border border-border/70 dark:border-white/10 group-hover:border-primary/40 transition-colors",
             isPlanner
               ? "w-full aspect-[16/10] p-0"
-              : "w-full aspect-square p-3 sm:p-4"
+              : "w-full aspect-square p-1 sm:p-1.5"
           )}
         >
           <div
@@ -232,18 +232,18 @@ export function ProductCard({
               </span>
             )
           ) : (
-            /* Full-Frame Square Product Logo Container (bodocp.com proportions) */
+            /* Full-Frame Large Square Product Logo Container (bodocp.com proportions) */
             <div
-              className="relative flex h-full w-full items-center justify-center rounded-xl sm:rounded-2xl bg-background/75 dark:bg-[#0b1120]/90 border border-border/60 dark:border-white/10 p-2.5 sm:p-3.5 shadow-sm group-hover:scale-[1.03] transition-transform duration-300 overflow-hidden"
+              className="relative flex h-full w-full items-center justify-center rounded-xl bg-background/60 dark:bg-[#0b1120]/85 overflow-hidden group-hover:scale-[1.03] transition-transform duration-300"
             >
               {logoUrl ? (
                 <img
                   src={logoUrl}
                   alt={product.name}
-                  width={180}
-                  height={180}
+                  width={220}
+                  height={220}
                   decoding="async"
-                  className="h-full w-full object-contain object-center rounded-xl drop-shadow-sm"
+                  className="h-full w-full object-contain object-center p-1 sm:p-1.5 drop-shadow-sm"
                   loading={eager ? "eager" : "lazy"}
                   fetchPriority={eager ? "high" : "auto"}
                 />
@@ -262,16 +262,17 @@ export function ProductCard({
             </span>
           )}
 
-          {/* Floating Max Discount Badge (only when > 0 and in stock) */}
+          {/* Crisp Red Discount Badge (-XX%) in top-left corner (bodocp.com style) */}
           {!isOutOfStock && pricing.maxDiscountPercent > 0 && (
             <span
-              className="absolute left-2 top-2 z-10 rounded-xl bg-rose-500 font-sans text-[10px] sm:text-xs font-black text-white px-2 py-0.5 shadow-md tracking-tight select-none"
+              dir="ltr"
+              className="absolute left-2 top-2 z-10 rounded-full bg-rose-600 dark:bg-rose-500 font-sans text-[10px] sm:text-xs font-extrabold text-white px-2 py-0.5 shadow-md tracking-tight select-none"
             >
-              %{toPersianDigits(pricing.maxDiscountPercent)} تخفیف
+              -{toPersianDigits(pricing.maxDiscountPercent)}%
             </span>
           )}
 
-          {/* Floating Special / Featured Badge */}
+          {/* Floating Special / Featured Badge (top-right corner) */}
           {hasBadge && badgeLabel && !isOutOfStock && (
             <span
               className={cn(
@@ -316,42 +317,35 @@ export function ProductCard({
         </div>
       </Link>
 
-      {/* Pricing Block: شروع از [کمترین قیمت] + Highest Duration Pill */}
+      {/* Pricing Block: شروع از [کمترین قیمت] + Strikethrough Original Price + Max Duration Pill */}
       <div className="rounded-xl border border-border/70 dark:border-white/10 bg-secondary/50 dark:bg-white/[0.03] p-2 sm:p-2.5 mt-auto flex flex-col justify-between gap-1">
-        <div className="flex items-center justify-between gap-1 flex-wrap">
-          <span className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground">
+        <div className="flex items-center justify-between gap-1">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground shrink-0">
             {pricing.isRange || (hasVariants && pricing.activeVariantsCount > 1) ? "شروع از:" : "قیمت:"}
           </span>
-          <div className="flex items-center gap-1">
-            {!isOutOfStock && !pricing.isRange && pricing.singleOriginalPrice ? (
-              <span className="text-[10px] text-muted-foreground/80 line-through">
-                {formatPrice(pricing.singleOriginalPrice)}
-              </span>
-            ) : null}
-            {!isOutOfStock && pricing.maxDiscountPercent > 0 ? (
-              <span
-                className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-sans text-[9.5px] sm:text-[11px] font-black px-1.5 py-0.5"
-              >
-                <span dir="ltr">-{toPersianDigits(pricing.maxDiscountPercent)}%</span>
-              </span>
-            ) : null}
-            {maxDurationBadge && !isOutOfStock ? (
-              <span className="rounded-full bg-primary/12 border border-primary/25 px-2 py-0.5 text-[9.5px] sm:text-[10.5px] text-primary font-bold truncate max-w-[92px]">
-                {maxDurationBadge}
-              </span>
-            ) : null}
-          </div>
+          {maxDurationBadge && !isOutOfStock ? (
+            <span className="rounded-full bg-primary/12 border border-primary/25 px-2 py-0.5 text-[9.5px] sm:text-[10.5px] text-primary font-bold truncate max-w-[105px]">
+              {maxDurationBadge}
+            </span>
+          ) : null}
         </div>
 
-        <div className="mt-0.5 flex items-baseline justify-between gap-1">
+        <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-1.5 gap-y-0.5">
           {isOutOfStock ? (
             <p className="text-xs sm:text-sm font-black text-rose-500 dark:text-rose-400">
               ناموجود
             </p>
           ) : (
-            <p className="gradient-text text-[12.5px] sm:text-[15px] font-black tracking-tight">
-              {formatPrice(pricing.minPrice)}
-            </p>
+            <>
+              <p className="gradient-text text-[12.5px] sm:text-[15px] font-black tracking-tight">
+                {formatPrice(pricing.minPrice)}
+              </p>
+              {(pricing.singleOriginalPrice || pricing.minOriginalPrice) ? (
+                <span className="text-[10px] sm:text-[11px] text-muted-foreground/75 line-through decoration-rose-500/70">
+                  {formatPrice((pricing.singleOriginalPrice || pricing.minOriginalPrice)!)}
+                </span>
+              ) : null}
+            </>
           )}
         </div>
       </div>
