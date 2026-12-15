@@ -47,19 +47,8 @@
       "imageFit": "contain",
       "inStock": true,
       "rating": 4.7,
-      "reviewCount": 7,
+      "reviewCount": 6,
       "reviews": [
-        {
-          "id": "usr-1797348404130-xb1x",
-          "author": "تست خودکار QA",
-          "rating": 5,
-          "comment": "تست ثبت و تایید نظر در پنل ادمین",
-          "createdAt": "2026-12-15T15:26:44.146Z",
-          "verified": false,
-          "status": "approved",
-          "adminReply": "پاسخ تست پشتیبانی وایچ",
-          "adminReplyAt": "2026-12-15T15:30:35.764Z"
-        },
         {
           "id": "rev-adm-mxkfx1si",
           "author": "عرفان",
@@ -4893,5 +4882,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-15T15:30:35.900Z"
+  "updatedAt": "2026-12-15T15:33:14.379Z"
 }
