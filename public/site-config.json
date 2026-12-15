@@ -56,7 +56,9 @@
           "comment": "تست ثبت و تایید نظر در پنل ادمین",
           "createdAt": "2026-12-15T15:26:44.146Z",
           "verified": false,
-          "status": "approved"
+          "status": "approved",
+          "adminReply": "پاسخ تست پشتیبانی وایچ",
+          "adminReplyAt": "2026-12-15T15:30:35.764Z"
         },
         {
           "id": "rev-adm-mxkfx1si",
@@ -4891,5 +4893,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-15T15:29:43.777Z"
+  "updatedAt": "2026-12-15T15:30:35.900Z"
 }
