@@ -64,6 +64,10 @@ export function getProductLogo(slug: string, iconUrl?: string): string | undefin
   return undefined;
 }
 
+export function isSquareStorefrontLogo(logo?: string) {
+  return Boolean(logo?.startsWith("/product-logos/") && logo.endsWith("-square.webp"));
+}
+
 export function ServiceIcon({
   slug,
   iconUrl,
@@ -80,6 +84,8 @@ export function ServiceIcon({
   imageFit?: ("contain" | "cover") | undefined;
 }) {
   const logo = getProductLogo(slug, iconUrl);
+  const squareLogo = isSquareStorefrontLogo(logo);
+  const fill = imageFit === "cover" || squareLogo;
   const cleanSlug = slug ? slug.replace(/^vaich[-_]?/i, "") : "";
   const initial = cleanSlug ? cleanSlug.charAt(0).toUpperCase() : "AI";
 
@@ -87,7 +93,7 @@ export function ServiceIcon({
     <span
       className={cn(
         "grid h-14 w-14 shrink-0 place-items-center rounded-2xl sm:rounded-3xl border border-border/80 bg-linear-to-b from-secondary/70 to-secondary/40 shadow-[0_0_28px_-16px_var(--neon-blue)] transition-all overflow-hidden",
-        imageFit === "cover" ? "p-0" : "p-1.5 sm:p-2",
+        fill ? "p-0" : "p-1.5 sm:p-2",
         className,
       )}
       style={{
@@ -100,7 +106,7 @@ export function ServiceIcon({
         <span
           className={cn(
             "h-full w-full overflow-hidden flex items-center justify-center",
-            imageFit === "cover" ? "rounded-2xl sm:rounded-3xl" : "rounded-xl sm:rounded-2xl",
+            fill ? "rounded-2xl sm:rounded-3xl" : "rounded-xl sm:rounded-2xl",
           )}
           style={{
             WebkitMaskImage: "-webkit-radial-gradient(white, black)",
@@ -112,10 +118,10 @@ export function ServiceIcon({
             src={logo}
             alt={alt ?? slug}
             width={logo.startsWith("/product-logos/") ? 640 : 96}
-            height={logo.startsWith("/product-logos/") ? 448 : 96}
+            height={squareLogo ? 640 : logo.startsWith("/product-logos/") ? 448 : 96}
             decoding="async"
             className={cn(
-              imageFit === "cover"
+              fill
                 ? "h-full w-full object-cover object-center"
                 : "h-full w-full object-contain object-center rounded-xl sm:rounded-2xl drop-shadow-sm",
               imgClassName,

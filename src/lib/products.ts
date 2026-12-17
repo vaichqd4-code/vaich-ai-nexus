@@ -227,7 +227,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       "دسترسی به مدل، سطح تفکر و سقف مصرف را گوگل براساس سطح عضویت، منطقه و حساب تعیین می‌کند."
     ],
     "categoryId": "ai",
-    "iconUrl": "/product-logos/antigravity-gemini-pro.webp",
+    "iconUrl": "/product-logos/antigravity-gemini-pro-square.webp",
     "imageFit": "contain",
     "inStock": true,
     "updatedAt": "2026-12-17",
@@ -262,7 +262,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       "فضای باقی‌مانده را در مدیر فضای گوگل ببینید و از بزرگ‌ترین فایل‌ها و پیوست‌ها شروع کنید."
     ],
     "categoryId": "premium-apps",
-    "iconUrl": "/product-logos/google-one.webp",
+    "iconUrl": "/product-logos/google-one-square.webp",
     "imageFit": "contain",
     "inStock": true,
     "updatedAt": "2026-12-17",
@@ -304,7 +304,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       "Premium+ برای کسی ارزش بررسی دارد که کمترشدن تبلیغات یا سقف بالاتر Grok برایش اهمیت دارد."
     ],
     "categoryId": "premium-apps",
-    "iconUrl": "/product-logos/x-premium.webp",
+    "iconUrl": "/product-logos/x-premium-square.webp",
     "imageFit": "contain",
     "inStock": true,
     "updatedAt": "2026-12-17",
@@ -339,7 +339,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       "تکمیل Tab برای تغییرهای کوتاه است؛ کارهای بلند ایجنتی و مدل‌های خاص ممکن است از سهمیهٔ متفاوت استفاده کنند."
     ],
     "categoryId": "ai",
-    "iconUrl": "/product-logos/cursor-pro.webp",
+    "iconUrl": "/product-logos/cursor-pro-square.webp",
     "imageFit": "contain",
     "inStock": true,
     "updatedAt": "2026-12-17",

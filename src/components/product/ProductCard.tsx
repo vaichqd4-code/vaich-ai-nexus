@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Star, ArrowLeft } from "lucide-react";
-import { getProductLogo } from "@/components/brand/ServiceIcon";
+import { getProductLogo, isSquareStorefrontLogo } from "@/components/brand/ServiceIcon";
 import {
   formatPrice,
   formatPriceNumber,
@@ -130,6 +130,7 @@ export function ProductCard({
     (product.badgeColor && badgeColorMap[product.badgeColor]) || badgeColorMap["purple"];
 
   const logoUrl = getProductLogo(product.slug, product.iconUrl);
+  const squareLogo = isSquareStorefrontLogo(logoUrl);
   const initial = product.slug ? product.slug.charAt(0).toUpperCase() : "AI";
   const isLifetime = isProductLifetime(product);
   const isPlanner = product.slug.includes("planner") || product.imageFit === "cover";
@@ -208,7 +209,7 @@ export function ProductCard({
             "relative mx-auto overflow-hidden rounded-2xl bg-linear-to-b from-secondary/75 via-secondary/35 to-background/60 dark:from-[#151e34] dark:via-[#0e1629] dark:to-[#090d18] flex items-center justify-center border border-border/70 dark:border-white/10 group-hover:border-primary/40 transition-colors",
             isPlanner
               ? "w-full aspect-[16/10] p-0"
-              : "w-full aspect-square p-1 sm:p-1.5"
+              : squareLogo ? "w-full aspect-square p-0" : "w-full aspect-square p-1 sm:p-1.5"
           )}
         >
           <div
@@ -245,7 +246,7 @@ export function ProductCard({
                   width={220}
                   height={220}
                   decoding="async"
-                  className="h-full w-full object-contain object-center p-1 sm:p-1.5 drop-shadow-sm"
+                  className={cn("h-full w-full object-center", squareLogo ? "object-cover" : "object-contain p-1 sm:p-1.5 drop-shadow-sm")}
                   loading={eager ? "eager" : "lazy"}
                   fetchPriority={eager ? "high" : "auto"}
                 />
