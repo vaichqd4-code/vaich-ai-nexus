@@ -9,7 +9,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { SupportCta } from "@/components/sections/SupportCta";
 import { useDynamicProducts } from "@/lib/products";
-import { getLiveSiteConfigFn } from "@/lib/site-config.server";
+import { getStorefrontCatalogConfig } from "@/lib/site-config.server";
 
 type ProductsSearch = {
   q?: string;
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/products/")({
       scripts: [jsonLdScript(breadcrumbSchema(crumbs))],
     };
   },
-  loader: async () => await getLiveSiteConfigFn(),
+  loader: async () => await getStorefrontCatalogConfig(),
   component: ProductsPage,
 });
 

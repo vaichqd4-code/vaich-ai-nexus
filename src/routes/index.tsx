@@ -14,7 +14,7 @@ import {
   type HeroSlide,
   DEFAULT_HERO_SLIDES,
 } from "@/lib/products";
-import { getLiveSiteConfigFn } from "@/lib/site-config.server";
+import { getStorefrontCatalogConfig } from "@/lib/site-config.server";
 import { ArrowLeft, ChevronLeft, ChevronRight, ShieldCheck, Award, Zap, Headphones, Sparkles } from "lucide-react";
 
 // Code splitting below-the-fold landing page sections for high Lighthouse Performance
@@ -58,7 +58,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [{ rel: "canonical", href: "https://vaich.ir/" }],
   }),
-  loader: async () => await getLiveSiteConfigFn(),
+  loader: async () => await getStorefrontCatalogConfig(),
   component: Home,
 });
 
@@ -92,15 +92,11 @@ function HeroSlider({
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
-  // Preload all slide images so switching slides is instantaneous
+  const activeIdx = currentIdx % slides.length;
+  const [visitedSlides, setVisitedSlides] = useState<Set<number>>(() => new Set([0]));
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    slides.forEach((s) => {
-      if (!s.imageUrl) return;
-      const img = new Image();
-      img.src = s.imageUrl;
-    });
-  }, [slides]);
+    setVisitedSlides((visited) => visited.has(activeIdx) ? visited : new Set([...visited, activeIdx]));
+  }, [activeIdx]);
 
   useEffect(() => {
     if (slides.length <= 1 || paused) return;
@@ -110,7 +106,7 @@ function HeroSlider({
     return () => clearInterval(timer);
   }, [slides.length, paused]);
 
-  const activeSlide = slides[currentIdx % slides.length] || slides[0];
+  const activeSlide = slides[activeIdx] || slides[0];
   const goNext = () => {
     setPaused(true);
     setCurrentIdx((prev) => (prev + 1) % slides.length);
@@ -156,9 +152,9 @@ function HeroSlider({
       onTouchEnd={handleTouchEnd}
     >
       <div className="vaich-light-sweep relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#070b1a] text-white shadow-2xl min-h-[148px] sm:min-h-[255px] lg:min-h-[295px] flex flex-col justify-between">
-        {/* Stacked Preloaded 3D Artwork: occupies left half cleanly on mobile so zero text overlaps artwork, full-bleed on desktop */}
+        {/* Hero artwork: occupies left half cleanly on mobile so zero text overlaps artwork, full-bleed on desktop */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-[50%] sm:w-full sm:inset-0 overflow-hidden">
-          {slides.map((s, idx) => (
+          {slides.map((s, idx) => (idx === activeIdx || visitedSlides.has(idx)) && (
             <img
               key={s.id || idx}
               src={s.imageUrl || "/images/banners/life-planner-hero-3d.webp"}
@@ -167,10 +163,11 @@ function HeroSlider({
               height={620}
               loading="eager"
               fetchPriority={idx === 0 ? "high" : "auto"}
-              decoding="sync"
+              decoding="async"
+              aria-hidden={idx !== activeIdx}
               className={cn(
                 "absolute inset-0 h-full w-full object-cover object-left transition-opacity duration-500",
-                idx === currentIdx ? "opacity-100" : "opacity-0",
+                idx === activeIdx ? "opacity-100" : "opacity-0",
               )}
             />
           ))}
@@ -371,7 +368,8 @@ function QuickAccessBar({ products }: { products?: Product[] }) {
                   alt=""
                   width={32}
                   height={32}
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                   className={cn("h-full w-full rounded-lg", isCover ? "object-cover" : "object-contain")}
                 />
               </div>
@@ -551,8 +549,8 @@ function ProductRowSection({
         style={{ overflowAnchor: "none", WebkitOverflowScrolling: "touch" }}
         className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-proximity py-1.5 scrollbar-none overscroll-x-contain"
       >
-        {products.map((p, idx) => (
-          <ProductCard key={p.slug} product={p} variant="carousel" eager={idx < 4 && !deferPaint} />
+        {products.map((p) => (
+          <ProductCard key={p.slug} product={p} variant="carousel" />
         ))}
       </div>
     </section>
