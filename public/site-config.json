@@ -1,160 +1,6 @@
 {
   "products": [
     {
-      "slug": "antigravity-gemini-pro",
-      "name": "آنتی‌گرویتی + جمنای پرو",
-      "description": "عضویت فمیلی پلن پولی Google AI Pro برای کار با Google Antigravity و قابلیت‌های واجد شرایط Gemini. دو گزینه از نظر مدت تفاوت دارند، نه ابزارهای وعده‌داده‌شده.",
-      "price": 1199000,
-      "purchaseInfo": [
-        "عضویت در گروه خانوادگی Google؛ پیش از پرداخت، صلاحیت جیمیل و دسترسی موردنیاز را بررسی کنید.",
-        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
-      ],
-      "features": [
-        "مناسب توسعه‌دهنده‌ای که می‌خواهد یک کار را به ایجنت بسپارد و قبل از اعمال، طرح و تغییرات را بازبینی کند.",
-        "دسترسی به مدل، سطح تفکر و سقف مصرف را گوگل براساس سطح عضویت، منطقه و حساب تعیین می‌کند."
-      ],
-      "categoryId": "ai",
-      "iconUrl": "/product-logos/antigravity-gemini-pro-square.webp",
-      "imageFit": "contain",
-      "inStock": true,
-      "updatedAt": "2026-12-17",
-      "variants": [
-        {
-          "id": "family-1m",
-          "option1": "Google AI Pro فمیلی",
-          "option2": "۱ ماهه",
-          "price": 1199000,
-          "inStock": true
-        },
-        {
-          "id": "family-2m",
-          "option1": "Google AI Pro فمیلی",
-          "option2": "۲ ماهه",
-          "price": 1899000,
-          "inStock": true
-        }
-      ]
-    },
-    {
-      "slug": "google-one",
-      "name": "گوگل وان (Google One)",
-      "description": "فضای بیشتر برای Gmail، Drive و Photos. پلن ۱۰۰ گیگابایتی برای افزایش فضای حساب است؛ پلن‌های Google AI Pro برای نیاز ترکیبی فضای ابری و ابزارهای واجد شرایط Gemini هستند.",
-      "price": 1110000,
-      "purchaseInfo": [
-        "فعال‌سازی برای حساب گوگل مدنظر؛ پیش از پرداخت، روش فعال‌سازی و ظرفیت دقیق پلن AI Pro را تأیید کنید.",
-        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
-      ],
-      "features": [
-        "فضا بین ایمیل، فایل‌ها و نسخه‌های پشتیبان عکس مشترک است.",
-        "فضای باقی‌مانده را در مدیر فضای گوگل ببینید و از بزرگ‌ترین فایل‌ها و پیوست‌ها شروع کنید."
-      ],
-      "categoryId": "premium-apps",
-      "iconUrl": "/product-logos/google-one-square.webp",
-      "imageFit": "contain",
-      "inStock": true,
-      "updatedAt": "2026-12-17",
-      "variants": [
-        {
-          "id": "100gb-1m",
-          "option1": "۱۰۰ گیگابایت",
-          "option2": "۱ ماهه",
-          "price": 1110000,
-          "inStock": true
-        },
-        {
-          "id": "ai-pro-6m",
-          "option1": "Google AI Pro",
-          "option2": "۶ ماهه",
-          "price": 5080000,
-          "inStock": true
-        },
-        {
-          "id": "ai-pro-12m",
-          "option1": "Google AI Pro",
-          "option2": "۱۲ ماهه",
-          "price": 6690000,
-          "inStock": true
-        }
-      ]
-    },
-    {
-      "slug": "x-premium",
-      "name": "ایکس پریمیوم (توییتر)",
-      "description": "اشتراک یک‌ماهه برای حساب ایکس؛ انتخاب میان Premium و Premium+ بر اساس میزان استفاده از ابزارهای انتشار، نمایش تبلیغات و دسترسی به Grok. تأیید تیک آبی در اختیار ایکس است.",
-      "price": 4120000,
-      "purchaseInfo": [
-        "فعال‌سازی روی حساب ایکس شما؛ اشتراک با تأیید تیک آبی یا درآمدزایی تضمین‌شده یکی نیست.",
-        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
-      ],
-      "features": [
-        "Premium مناسب کسی است که ویرایش پست و امکانات انتشار را مرتب استفاده می‌کند.",
-        "Premium+ برای کسی ارزش بررسی دارد که کمترشدن تبلیغات یا سقف بالاتر Grok برایش اهمیت دارد."
-      ],
-      "categoryId": "premium-apps",
-      "iconUrl": "/product-logos/x-premium-square.webp",
-      "imageFit": "contain",
-      "inStock": true,
-      "updatedAt": "2026-12-17",
-      "variants": [
-        {
-          "id": "premium-1m",
-          "option1": "Premium",
-          "option2": "۱ ماهه",
-          "price": 4120000,
-          "inStock": true
-        },
-        {
-          "id": "premium-plus-1m",
-          "option1": "Premium+",
-          "option2": "۱ ماهه",
-          "price": 15420000,
-          "inStock": true
-        }
-      ]
-    },
-    {
-      "slug": "cursor-pro",
-      "name": "کرسر پرو (Cursor)",
-      "description": "ویرایشگر کد با تکمیل زمینه‌محور Tab و ایجنت پروژه. سه گزینهٔ یک‌ماهه برای پروژه‌های سبک تا کار سنگین، با مصرف وابسته به مدل و اندازهٔ کار.",
-      "price": 3770000,
-      "purchaseInfo": [
-        "پیش از پرداخت، روش فعال‌سازی یا تحویل حساب، کشور قابل استفاده و دسترسی مدل لازم را با پشتیبانی هماهنگ کنید.",
-        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
-      ],
-      "features": [
-        "ایجنت می‌تواند تغییر چند فایل را پیشنهاد کند؛ پیش از پذیرش، اختلاف کد و تست‌ها را بررسی کنید.",
-        "تکمیل Tab برای تغییرهای کوتاه است؛ کارهای بلند ایجنتی و مدل‌های خاص ممکن است از سهمیهٔ متفاوت استفاده کنند."
-      ],
-      "categoryId": "ai",
-      "iconUrl": "/product-logos/cursor-pro-square.webp",
-      "imageFit": "contain",
-      "inStock": true,
-      "updatedAt": "2026-12-17",
-      "variants": [
-        {
-          "id": "pro-1m",
-          "option1": "Pro",
-          "option2": "۱ ماهه",
-          "price": 3770000,
-          "inStock": true
-        },
-        {
-          "id": "pro-plus-1m",
-          "option1": "Pro+",
-          "option2": "۱ ماهه",
-          "price": 10740000,
-          "inStock": true
-        },
-        {
-          "id": "ultra-1m",
-          "option1": "Ultra",
-          "option2": "۱ ماهه",
-          "price": 106340000,
-          "inStock": true
-        }
-      ]
-    },
-    {
       "slug": "chatgpt-plus",
       "name": "ChatGPT Plus",
       "price": 5200000,
@@ -272,6 +118,291 @@
       "enableFullscreenGallery": false,
       "badge": "آفر ویژه 🔥",
       "originalPrice": 6500000
+    },
+    {
+      "slug": "gemini",
+      "name": "جمنای پرو",
+      "price": 480000,
+      "discountPercent": 22,
+      "duration": "دوماهه",
+      "description": "اشتراک رسمی دوماهه Google AI Pro (Gemini Pro)؛ مجهز به جدیدترین مدل‌های نسل جدید گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، استدلال عمیق Deep Reasoning & Decision، محیط برنامه‌نویسی Google Antigravity IDE / CLI، پلتفرم ویدیوسازی Google Flow همراه با ۱۰۰۰ کردیت اختصاصی، ۵ ترابایت فضای ابری Google One و ادغام کامل با Google Workspace.",
+      "isLifetime": false,
+      "featured": false,
+      "badgeColor": "purple",
+      "categoryId": "ai",
+      "variantOption1Label": "نوع اکانت",
+      "variantOption2Label": "مدت زمان",
+      "requiredFieldLabel": "جیمیل شخصی شما (Gmail)",
+      "requiredFieldPlaceholder": "yourname@gmail.com",
+      "variants": [
+        {
+          "id": "gem60-fam-1m",
+          "option1": "فمیلی پرو",
+          "option2": "۱ ماهه",
+          "price": 480000,
+          "discountPercent": 20,
+          "inStock": true,
+          "shortNote": "فعال‌سازی قانونی ۱ ماهه Google AI Pro از طریق عضویت فمیلی؛ مجهز به مدل‌های پرچمدار Gemini 4 Hydrogen و Neon، استدلال عمیق، Google Antigravity و ۵ ترابایت فضا.",
+          "originalPrice": 600000
+        },
+        {
+          "id": "gem60-fam-2m",
+          "option1": "فمیلی پرو",
+          "option2": "۲ ماهه",
+          "price": 620000,
+          "discountPercent": 22,
+          "inStock": true,
+          "shortNote": "به‌صرفه‌ترین پلن ۲ ماهه کامل Google AI Pro از طریق فمیلی؛ دسترسی نامحدود به مدل‌های Gemini 4 Hydrogen و Neon، محیط توسعه Antigravity، ۱۰۰۰ کردیت Flow و ۵ ترابایت فضا.",
+          "originalPrice": 790000
+        },
+        {
+          "id": "gem60-plus-fam-1m",
+          "option1": "جمنای پلاس (فمیلی)",
+          "option2": "۱ ماهه",
+          "price": 250000,
+          "discountPercent": 19,
+          "inStock": false,
+          "shortNote": "فعال‌سازی قانونی ۱ ماهه جمنای پلاس (فمیلی) روی ایمیل شخصی شما.",
+          "originalPrice": 310000
+        },
+        {
+          "id": "gem60-plus-fam-2m",
+          "option1": "جمنای پلاس (فمیلی)",
+          "option2": "۲ ماهه",
+          "price": 360000,
+          "discountPercent": 22,
+          "inStock": false,
+          "shortNote": "فعال‌سازی قانونی ۲ ماهه جمنای پلاس (فمیلی) روی ایمیل شخصی شما.",
+          "originalPrice": 460000
+        },
+        {
+          "id": "gem60-ded",
+          "option1": "اختصاصی پرو",
+          "option2": "دوماهه",
+          "price": 0,
+          "discountPercent": 0,
+          "inStock": false,
+          "shortNote": "اکانت اختصاصی جمنای در حال حاضر موقتاً ناموجود است. لطفاً پلن‌های فمیلی را انتخاب فرمایید."
+        },
+        {
+          "id": "gem60-plus-ded",
+          "option1": "جمنای پلاس (اختصاصی)",
+          "option2": "ناموجود",
+          "price": 0,
+          "discountPercent": 0,
+          "inStock": false,
+          "shortNote": "اکانت اختصاصی جمنای پلاس در حال حاضر ناموجود است. لطفاً پلن‌های فمیلی را انتخاب فرمایید."
+        }
+      ],
+      "features": [
+        "دسترسی رسمی Google AI Pro به جدیدترین مدل‌های نسل جدید شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)",
+        "دسترسی تخصصی به مدل پژوهشی Gemini 4 Argon در محیط Google AI Studio جهت تحلیل داده و پژوهش‌های سنگین",
+        "قابلیت استدلال عمیق و مدل‌های تصمیم‌گیری پیشرفته (Deep Reasoning & Decision Models) برای حل مسائل پیچیده منطقی و برنامه‌نویسی",
+        "دسترسی کامل و یکپارچه به پلتفرم توسعه هوش مصنوعی Google AI Studio و محیط برنامه‌نویسی نسل جدید Google Antigravity IDE / CLI",
+        "دسترسی به پلتفرم ویدیوسازی هوش مصنوعی Google Flow به همراه ۱۰۰۰ کردیت اختصاصی (1000 Flow Credits)",
+        "۵ ترابایت فضای ابری عظیم Google One (مشترک در Google Drive، Gmail و Google Photos) به همراه امکانات کامل Google Workspace",
+        "دسترسی نامحدود به ابزار تحقیقاتی NotebookLM با قابلیت Audio Overviews، بوم تعاملی Canvas و سفارشی‌سازی دستیارهای هوشمند Gems",
+        "پلن اقتصادی دوماهه قانونی با ضمانت فعال‌سازی سالم اولیه و پشتیبانی سریع در تلگرام"
+      ],
+      "purchaseInfo": [
+        "اشتراک رسمی Google AI Pro (Gemini Pro) به مدت ۶۰ روز کامل ارائه می‌شود.",
+        "فعال‌سازی قانونی با ضمانت تحویل سالم اولیه و تست کامل دسترسی در لحظه تحویل انجام می‌گردد.",
+        "اطلاعات ورود و راهنمای استفاده ایمن پس از تایید رسید در اولین فرصت از طریق تلگرام ارسال می‌شود.",
+        "رعایت نکات پایداری پس از تحویل (استفاده با IP تمیز و پایدار و مطابق با قوانین گوگل) بر عهده کاربر است."
+      ],
+      "iconUrl": "/gemini-60d-icon.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "rating": 4.8,
+      "reviewCount": 6,
+      "reviews": [
+        {
+          "id": "usr-1797526798588-wdul",
+          "author": "سهیل",
+          "rating": 5,
+          "comment": "سلام ، واقعا خیلی عالی هست فقط لطفا دوباره اشتراک ۱۸ ماهه رو موجود کنید",
+          "createdAt": "2026-12-17T17:00:00.017Z",
+          "verified": false,
+          "status": "pending"
+        },
+        {
+          "id": "rev-gem-1",
+          "author": "Erfan",
+          "rating": 5,
+          "comment": "سریع وصل شد پشتیبانی تلگرامتون واقعا عالی و باحوصله بود❤️",
+          "createdAt": "2026-10-19T16:30:00.000Z",
+          "verified": true,
+          "status": "approved",
+          "adminReply": "ممنون از انرژی مثبتت عرفان عزیز ❤️",
+          "adminReplyAt": "2026-10-22T15:20:00.000Z"
+        },
+        {
+          "id": "rev-gem-2",
+          "author": "کاربر ناشناس",
+          "rating": 5,
+          "comment": "عالی بود",
+          "createdAt": "2026-10-28T18:15:00.000Z",
+          "verified": true,
+          "status": "approved"
+        },
+        {
+          "id": "rev-gem-3",
+          "author": "سینا رضایی",
+          "rating": 5,
+          "comment": "کردیت‌های ویدیو و فلو به درستی کار میکنه، قیمتش هم نسبت به بقیه پیجا خیلی مناسبتر بود",
+          "createdAt": "2026-10-23T12:00:00.000Z",
+          "verified": true,
+          "status": "approved",
+          "adminReply": "مرسی سینا جان، خوشحالیم کیفیت گوگل فلو و کردیت‌ها رضایتت رو جلب کرده 🙏",
+          "adminReplyAt": "2026-10-25T13:10:00.000Z"
+        },
+        {
+          "id": "rev-gem-4",
+          "author": "م.",
+          "rating": 4,
+          "comment": "اوکی بود",
+          "createdAt": "2026-10-27T17:40:00.000Z",
+          "verified": true,
+          "status": "approved"
+        },
+        {
+          "id": "rev-gem-5",
+          "author": "A.K",
+          "rating": 4,
+          "comment": "حدود یه ربع طول کشید تا تحویل بدن ولی اکانت سالمه و قطعی نداشته تا الان🙏",
+          "createdAt": "2026-10-26T09:15:00.000Z",
+          "verified": true,
+          "status": "approved",
+          "adminReply": "ممنون از صبوری و همراهیت 🙏 سعی می‌کنیم همیشه سریع‌تر هم تحویل بدیم.",
+          "adminReplyAt": "2026-10-27T19:00:00.000Z"
+        },
+        {
+          "id": "rev-gem-6",
+          "author": "کاربر وایچ",
+          "rating": 5,
+          "comment": "ممنون فعال شد",
+          "createdAt": "2026-10-28T22:00:00.000Z",
+          "verified": true,
+          "status": "approved"
+        }
+      ],
+      "gallery": [
+        "/gemini-60d-icon.webp"
+      ],
+      "enableFullscreenGallery": false,
+      "originalPrice": 600000
+    },
+    {
+      "slug": "antigravity-gemini-pro",
+      "name": "آنتی‌گرویتی + جمنای پرو",
+      "description": "عضویت فمیلی پلن پولی Google AI Pro برای کار با Google Antigravity و قابلیت‌های واجد شرایط Gemini. دو گزینه از نظر مدت تفاوت دارند، نه ابزارهای وعده‌داده‌شده.",
+      "price": 1199000,
+      "purchaseInfo": [
+        "عضویت در گروه خانوادگی Google؛ پیش از پرداخت، صلاحیت جیمیل و دسترسی موردنیاز را بررسی کنید.",
+        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
+      ],
+      "features": [
+        "مناسب توسعه‌دهنده‌ای که می‌خواهد یک کار را به ایجنت بسپارد و قبل از اعمال، طرح و تغییرات را بازبینی کند.",
+        "دسترسی به مدل، سطح تفکر و سقف مصرف را گوگل براساس سطح عضویت، منطقه و حساب تعیین می‌کند."
+      ],
+      "categoryId": "ai",
+      "iconUrl": "/product-logos/antigravity-gemini-pro-square.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "updatedAt": "2026-12-17",
+      "variants": [
+        {
+          "id": "family-1m",
+          "option1": "Google AI Pro فمیلی",
+          "option2": "۱ ماهه",
+          "price": 1199000,
+          "inStock": true
+        },
+        {
+          "id": "family-2m",
+          "option1": "Google AI Pro فمیلی",
+          "option2": "۲ ماهه",
+          "price": 1899000,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "google-one",
+      "name": "گوگل وان (Google One)",
+      "description": "فضای بیشتر برای Gmail، Drive و Photos. پلن ۱۰۰ گیگابایتی برای افزایش فضای حساب است؛ پلن‌های Google AI Pro برای نیاز ترکیبی فضای ابری و ابزارهای واجد شرایط Gemini هستند.",
+      "price": 1110000,
+      "purchaseInfo": [
+        "فعال‌سازی برای حساب گوگل مدنظر؛ پیش از پرداخت، روش فعال‌سازی و ظرفیت دقیق پلن AI Pro را تأیید کنید.",
+        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
+      ],
+      "features": [
+        "فضا بین ایمیل، فایل‌ها و نسخه‌های پشتیبان عکس مشترک است.",
+        "فضای باقی‌مانده را در مدیر فضای گوگل ببینید و از بزرگ‌ترین فایل‌ها و پیوست‌ها شروع کنید."
+      ],
+      "categoryId": "premium-apps",
+      "iconUrl": "/product-logos/google-one-square.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "updatedAt": "2026-12-17",
+      "variants": [
+        {
+          "id": "100gb-1m",
+          "option1": "۱۰۰ گیگابایت",
+          "option2": "۱ ماهه",
+          "price": 1110000,
+          "inStock": true
+        },
+        {
+          "id": "ai-pro-6m",
+          "option1": "Google AI Pro",
+          "option2": "۶ ماهه",
+          "price": 5080000,
+          "inStock": true
+        },
+        {
+          "id": "ai-pro-12m",
+          "option1": "Google AI Pro",
+          "option2": "۱۲ ماهه",
+          "price": 6690000,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "x-premium",
+      "name": "ایکس پریمیوم (توییتر)",
+      "description": "اشتراک یک‌ماهه برای حساب ایکس؛ انتخاب میان Premium و Premium+ بر اساس میزان استفاده از ابزارهای انتشار، نمایش تبلیغات و دسترسی به Grok. تأیید تیک آبی در اختیار ایکس است.",
+      "price": 4120000,
+      "purchaseInfo": [
+        "فعال‌سازی روی حساب ایکس شما؛ اشتراک با تأیید تیک آبی یا درآمدزایی تضمین‌شده یکی نیست.",
+        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
+      ],
+      "features": [
+        "Premium مناسب کسی است که ویرایش پست و امکانات انتشار را مرتب استفاده می‌کند.",
+        "Premium+ برای کسی ارزش بررسی دارد که کمترشدن تبلیغات یا سقف بالاتر Grok برایش اهمیت دارد."
+      ],
+      "categoryId": "premium-apps",
+      "iconUrl": "/product-logos/x-premium-square.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "updatedAt": "2026-12-17",
+      "variants": [
+        {
+          "id": "premium-1m",
+          "option1": "Premium",
+          "option2": "۱ ماهه",
+          "price": 4120000,
+          "inStock": true
+        },
+        {
+          "id": "premium-plus-1m",
+          "option1": "Premium+",
+          "option2": "۱ ماهه",
+          "price": 15420000,
+          "inStock": true
+        }
+      ]
     },
     {
       "slug": "vaich-life-planner",
@@ -601,179 +732,6 @@
       ],
       "variantOption1Label": "نوع اکانت / اشتراک",
       "variantOption2Label": "مدت زمان / بسته"
-    },
-    {
-      "slug": "gemini",
-      "name": "جمنای پرو",
-      "price": 480000,
-      "discountPercent": 22,
-      "duration": "دوماهه",
-      "description": "اشتراک رسمی دوماهه Google AI Pro (Gemini Pro)؛ مجهز به جدیدترین مدل‌های نسل جدید گوگل شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)، استدلال عمیق Deep Reasoning & Decision، محیط برنامه‌نویسی Google Antigravity IDE / CLI، پلتفرم ویدیوسازی Google Flow همراه با ۱۰۰۰ کردیت اختصاصی، ۵ ترابایت فضای ابری Google One و ادغام کامل با Google Workspace.",
-      "isLifetime": false,
-      "featured": false,
-      "badgeColor": "purple",
-      "categoryId": "ai",
-      "variantOption1Label": "نوع اکانت",
-      "variantOption2Label": "مدت زمان",
-      "requiredFieldLabel": "جیمیل شخصی شما (Gmail)",
-      "requiredFieldPlaceholder": "yourname@gmail.com",
-      "variants": [
-        {
-          "id": "gem60-fam-1m",
-          "option1": "فمیلی پرو",
-          "option2": "۱ ماهه",
-          "price": 480000,
-          "discountPercent": 20,
-          "inStock": true,
-          "shortNote": "فعال‌سازی قانونی ۱ ماهه Google AI Pro از طریق عضویت فمیلی؛ مجهز به مدل‌های پرچمدار Gemini 4 Hydrogen و Neon، استدلال عمیق، Google Antigravity و ۵ ترابایت فضا.",
-          "originalPrice": 600000
-        },
-        {
-          "id": "gem60-fam-2m",
-          "option1": "فمیلی پرو",
-          "option2": "۲ ماهه",
-          "price": 620000,
-          "discountPercent": 22,
-          "inStock": true,
-          "shortNote": "به‌صرفه‌ترین پلن ۲ ماهه کامل Google AI Pro از طریق فمیلی؛ دسترسی نامحدود به مدل‌های Gemini 4 Hydrogen و Neon، محیط توسعه Antigravity، ۱۰۰۰ کردیت Flow و ۵ ترابایت فضا.",
-          "originalPrice": 790000
-        },
-        {
-          "id": "gem60-plus-fam-1m",
-          "option1": "جمنای پلاس (فمیلی)",
-          "option2": "۱ ماهه",
-          "price": 250000,
-          "discountPercent": 19,
-          "inStock": false,
-          "shortNote": "فعال‌سازی قانونی ۱ ماهه جمنای پلاس (فمیلی) روی ایمیل شخصی شما.",
-          "originalPrice": 310000
-        },
-        {
-          "id": "gem60-plus-fam-2m",
-          "option1": "جمنای پلاس (فمیلی)",
-          "option2": "۲ ماهه",
-          "price": 360000,
-          "discountPercent": 22,
-          "inStock": false,
-          "shortNote": "فعال‌سازی قانونی ۲ ماهه جمنای پلاس (فمیلی) روی ایمیل شخصی شما.",
-          "originalPrice": 460000
-        },
-        {
-          "id": "gem60-ded",
-          "option1": "اختصاصی پرو",
-          "option2": "دوماهه",
-          "price": 0,
-          "discountPercent": 0,
-          "inStock": false,
-          "shortNote": "اکانت اختصاصی جمنای در حال حاضر موقتاً ناموجود است. لطفاً پلن‌های فمیلی را انتخاب فرمایید."
-        },
-        {
-          "id": "gem60-plus-ded",
-          "option1": "جمنای پلاس (اختصاصی)",
-          "option2": "ناموجود",
-          "price": 0,
-          "discountPercent": 0,
-          "inStock": false,
-          "shortNote": "اکانت اختصاصی جمنای پلاس در حال حاضر ناموجود است. لطفاً پلن‌های فمیلی را انتخاب فرمایید."
-        }
-      ],
-      "features": [
-        "دسترسی رسمی Google AI Pro به جدیدترین مدل‌های نسل جدید شامل نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen) و اُمنی ۱.۲ فلش (Omni 1.2 Flash)",
-        "دسترسی تخصصی به مدل پژوهشی Gemini 4 Argon در محیط Google AI Studio جهت تحلیل داده و پژوهش‌های سنگین",
-        "قابلیت استدلال عمیق و مدل‌های تصمیم‌گیری پیشرفته (Deep Reasoning & Decision Models) برای حل مسائل پیچیده منطقی و برنامه‌نویسی",
-        "دسترسی کامل و یکپارچه به پلتفرم توسعه هوش مصنوعی Google AI Studio و محیط برنامه‌نویسی نسل جدید Google Antigravity IDE / CLI",
-        "دسترسی به پلتفرم ویدیوسازی هوش مصنوعی Google Flow به همراه ۱۰۰۰ کردیت اختصاصی (1000 Flow Credits)",
-        "۵ ترابایت فضای ابری عظیم Google One (مشترک در Google Drive، Gmail و Google Photos) به همراه امکانات کامل Google Workspace",
-        "دسترسی نامحدود به ابزار تحقیقاتی NotebookLM با قابلیت Audio Overviews، بوم تعاملی Canvas و سفارشی‌سازی دستیارهای هوشمند Gems",
-        "پلن اقتصادی دوماهه قانونی با ضمانت فعال‌سازی سالم اولیه و پشتیبانی سریع در تلگرام"
-      ],
-      "purchaseInfo": [
-        "اشتراک رسمی Google AI Pro (Gemini Pro) به مدت ۶۰ روز کامل ارائه می‌شود.",
-        "فعال‌سازی قانونی با ضمانت تحویل سالم اولیه و تست کامل دسترسی در لحظه تحویل انجام می‌گردد.",
-        "اطلاعات ورود و راهنمای استفاده ایمن پس از تایید رسید در اولین فرصت از طریق تلگرام ارسال می‌شود.",
-        "رعایت نکات پایداری پس از تحویل (استفاده با IP تمیز و پایدار و مطابق با قوانین گوگل) بر عهده کاربر است."
-      ],
-      "iconUrl": "/gemini-60d-icon.webp",
-      "imageFit": "contain",
-      "inStock": true,
-      "rating": 4.8,
-      "reviewCount": 6,
-      "reviews": [
-        {
-          "id": "usr-1797526798588-wdul",
-          "author": "سهیل",
-          "rating": 5,
-          "comment": "سلام ، واقعا خیلی عالی هست فقط لطفا دوباره اشتراک ۱۸ ماهه رو موجود کنید",
-          "createdAt": "2026-12-17T17:00:00.017Z",
-          "verified": false,
-          "status": "pending"
-        },
-        {
-          "id": "rev-gem-1",
-          "author": "Erfan",
-          "rating": 5,
-          "comment": "سریع وصل شد پشتیبانی تلگرامتون واقعا عالی و باحوصله بود❤️",
-          "createdAt": "2026-10-19T16:30:00.000Z",
-          "verified": true,
-          "status": "approved",
-          "adminReply": "ممنون از انرژی مثبتت عرفان عزیز ❤️",
-          "adminReplyAt": "2026-10-22T15:20:00.000Z"
-        },
-        {
-          "id": "rev-gem-2",
-          "author": "کاربر ناشناس",
-          "rating": 5,
-          "comment": "عالی بود",
-          "createdAt": "2026-10-28T18:15:00.000Z",
-          "verified": true,
-          "status": "approved"
-        },
-        {
-          "id": "rev-gem-3",
-          "author": "سینا رضایی",
-          "rating": 5,
-          "comment": "کردیت‌های ویدیو و فلو به درستی کار میکنه، قیمتش هم نسبت به بقیه پیجا خیلی مناسبتر بود",
-          "createdAt": "2026-10-23T12:00:00.000Z",
-          "verified": true,
-          "status": "approved",
-          "adminReply": "مرسی سینا جان، خوشحالیم کیفیت گوگل فلو و کردیت‌ها رضایتت رو جلب کرده 🙏",
-          "adminReplyAt": "2026-10-25T13:10:00.000Z"
-        },
-        {
-          "id": "rev-gem-4",
-          "author": "م.",
-          "rating": 4,
-          "comment": "اوکی بود",
-          "createdAt": "2026-10-27T17:40:00.000Z",
-          "verified": true,
-          "status": "approved"
-        },
-        {
-          "id": "rev-gem-5",
-          "author": "A.K",
-          "rating": 4,
-          "comment": "حدود یه ربع طول کشید تا تحویل بدن ولی اکانت سالمه و قطعی نداشته تا الان🙏",
-          "createdAt": "2026-10-26T09:15:00.000Z",
-          "verified": true,
-          "status": "approved",
-          "adminReply": "ممنون از صبوری و همراهیت 🙏 سعی می‌کنیم همیشه سریع‌تر هم تحویل بدیم.",
-          "adminReplyAt": "2026-10-27T19:00:00.000Z"
-        },
-        {
-          "id": "rev-gem-6",
-          "author": "کاربر وایچ",
-          "rating": 5,
-          "comment": "ممنون فعال شد",
-          "createdAt": "2026-10-28T22:00:00.000Z",
-          "verified": true,
-          "status": "approved"
-        }
-      ],
-      "gallery": [
-        "/gemini-60d-icon.webp"
-      ],
-      "enableFullscreenGallery": false,
-      "originalPrice": 600000
     },
     {
       "slug": "claude",
@@ -2071,6 +2029,48 @@
           "adminReplyAt": "2026-11-25T15:30:00.000Z"
         }
       ]
+    },
+    {
+      "slug": "cursor-pro",
+      "name": "کرسر پرو (Cursor)",
+      "description": "ویرایشگر کد با تکمیل زمینه‌محور Tab و ایجنت پروژه. سه گزینهٔ یک‌ماهه برای پروژه‌های سبک تا کار سنگین، با مصرف وابسته به مدل و اندازهٔ کار.",
+      "price": 3770000,
+      "purchaseInfo": [
+        "پیش از پرداخت، روش فعال‌سازی یا تحویل حساب، کشور قابل استفاده و دسترسی مدل لازم را با پشتیبانی هماهنگ کنید.",
+        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
+      ],
+      "features": [
+        "ایجنت می‌تواند تغییر چند فایل را پیشنهاد کند؛ پیش از پذیرش، اختلاف کد و تست‌ها را بررسی کنید.",
+        "تکمیل Tab برای تغییرهای کوتاه است؛ کارهای بلند ایجنتی و مدل‌های خاص ممکن است از سهمیهٔ متفاوت استفاده کنند."
+      ],
+      "categoryId": "premium-apps",
+      "iconUrl": "/product-logos/cursor-pro-square.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "updatedAt": "2026-12-17",
+      "variants": [
+        {
+          "id": "pro-1m",
+          "option1": "Pro",
+          "option2": "۱ ماهه",
+          "price": 3770000,
+          "inStock": true
+        },
+        {
+          "id": "pro-plus-1m",
+          "option1": "Pro+",
+          "option2": "۱ ماهه",
+          "price": 10740000,
+          "inStock": true
+        },
+        {
+          "id": "ultra-1m",
+          "option1": "Ultra",
+          "option2": "۱ ماهه",
+          "price": 106340000,
+          "inStock": true
+        }
+      ]
     }
   ],
   "categoryRows": [
@@ -2086,7 +2086,7 @@
     },
     {
       "id": "premium-apps",
-      "title": "اشتراک‌های پرمیوم طراحی، ویدیو و سرگرمی",
+      "title": "اشتراک‌های پرمیوم و کاربردی",
       "subtitle": "خرید قانونی تلگرام پرمیوم، استارز، کانوا پرو، کپ‌کات پرو، نتفلیکس و اسپاتیفای با ضمانت کامل"
     }
   ],

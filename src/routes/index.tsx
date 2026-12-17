@@ -316,8 +316,8 @@ function HeroSlider({
 // Quick Access Bar
 const QUICK_ORDER_PRIORITY: Record<string, number> = {
   "chatgpt-plus": 1,
-  claude: 2,
-  gemini: 3,
+  gemini: 2,
+  claude: 3,
   "gemini-plus": 4,
   "super-grok": 5,
   "higgsfield-ai": 6,
@@ -677,7 +677,7 @@ function Home() {
     return [
       { id: "all", label: "همه محصولات", count: products.length },
       { id: "ai", label: "اشتراک‌های هوش مصنوعی", count: aiCount },
-      { id: "premium-apps", label: "تلگرام، طراحی و سرگرمی", count: premiumCount },
+      { id: "premium-apps", label: "اشتراک‌های پرمیوم و کاربردی", count: premiumCount },
       { id: "row-mvampt3r", label: "پلنرهای دیجیتال", count: plannerCount },
     ];
   }, [products]);
