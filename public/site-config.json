@@ -546,6 +546,15 @@
       "reviewCount": 6,
       "reviews": [
         {
+          "id": "usr-1797526798588-wdul",
+          "author": "سهیل",
+          "rating": 5,
+          "comment": "سلام ، واقعا خیلی عالی هست فقط لطفا دوباره اشتراک ۱۸ ماهه رو موجود کنید",
+          "createdAt": "2026-12-17T17:00:00.017Z",
+          "verified": false,
+          "status": "pending"
+        },
+        {
           "id": "rev-gem-1",
           "author": "Erfan",
           "rating": 5,
@@ -4882,5 +4891,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-16T21:26:43.073Z"
+  "updatedAt": "2026-12-17T17:00:00.018Z"
 }
