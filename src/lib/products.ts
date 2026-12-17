@@ -1246,11 +1246,10 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "id": "tg-stars-150",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۱۵۰ استارز فوری",
-        "price": 860000,
-        "discountPercent": 9,
+        "price": 1140000,
+        "discountPercent": 0,
         "inStock": true,
-        "shortNote": "واریز آنی ۱۵۰ استارز رسمی تلگرام؛ مناسب خرید گیفت‌های ویژه و پرداخت در مینی‌اپ‌ها.",
-        "originalPrice": 950000
+        "shortNote": "واریز آنی ۱۵۰ استارز رسمی تلگرام؛ مناسب خرید گیفت‌های ویژه و پرداخت در مینی‌اپ‌ها."
       },
       {
         "id": "tg-stars-250",
@@ -1326,11 +1325,10 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "id": "tg-stars-10000",
         "option1": "شارژ مستقیم با آیدی",
         "option2": "۱۰,۰۰۰ استارز فوری",
-        "price": 54900000,
-        "discountPercent": 9,
+        "price": 74000000,
+        "discountPercent": 0,
         "inStock": true,
-        "shortNote": "بزرگ‌ترین بسته ۱۰,۰۰۰ استارز فوری تلگرام با بهترین ارزش خرید و واریز رسمی مستقیم به آیدی شما.",
-        "originalPrice": 60500000
+        "shortNote": "بزرگ‌ترین بسته ۱۰,۰۰۰ استارز فوری تلگرام با واریز رسمی مستقیم به آیدی شما."
       }
     ],
     "features": [
@@ -1930,7 +1928,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
   {
     "slug": "spotify",
     "name": "اشتراک اسپاتیفای پرمیوم Spotify Premium",
-    "price": 350000,
+    "price": 800000,
     "discountPercent": 0,
     "duration": "۱ تا ۱۲ ماهه",
     "description": "خرید قانونی اکانت اسپاتیفای پرمیوم (Spotify Premium) روی ایمیل شخصی شما؛ پخش نامحدود موسیقی و پادکست با بالاترین کیفیت 320kbps بدون تبلیغات، دانلود آفلاین و اسکیپ نامحدود در گوشی، کامپیوتر و خودرو با ضمانت کامل تا پایان اشتراک در فروشگاه وایچ.",
@@ -1949,7 +1947,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option2": "۱ ماهه",
         "price": 350000,
         "discountPercent": 0,
-        "inStock": true,
+        "inStock": false,
         "shortNote": "اقتصادی‌ترین پلن پرمیوم؛ دعوت به خانواده قانونی اسپاتیفای روی ایمیل شخصی شما با حفظ تمام پلی‌لیست‌ها."
       },
       {
@@ -1958,7 +1956,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option2": "۱ ماهه",
         "price": 1100000,
         "discountPercent": 0,
-        "inStock": true,
+        "inStock": false,
         "shortNote": "اشتراک ۱ ماهه اختصاصی Spotify Premium روی اکانت شخصی شما با ضمانت کامل."
       },
       {
@@ -1976,7 +1974,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option2": "۶ ماهه",
         "price": 1350000,
         "discountPercent": 0,
-        "inStock": true,
+        "inStock": false,
         "shortNote": "اشتراک ۶ ماهه Spotify Premium روی اکانت شخصی بدون حذف پلی‌لیست‌های قبلی."
       },
       {
@@ -1994,7 +1992,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "option2": "۱ ماهه",
         "price": 2050000,
         "discountPercent": 0,
-        "inStock": true,
+        "inStock": false,
         "shortNote": "پنل کامل Spotify Family با امکان افزودن ۵ عضو دیگر توسط شما."
       }
     ],
