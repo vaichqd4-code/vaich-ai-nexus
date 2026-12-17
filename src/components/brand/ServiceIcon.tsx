@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 export const PRESET_LOGOS: Record<string, string> = {
   gemini: "/gemini-60d-icon.webp",
   "gemini-pro": "/gemini-pro-18m-icon.webp",
-  "gemini-plus": "/gemini-plus-logo.jpg",
+  "gemini-plus": "/gemini-plus-icon.webp",
   "super-grok": "/grok-logo.jpg",
   grok: "/grok-logo.jpg",
   "higgsfield-ai": "/higgsfield-logo.jpg",
@@ -29,7 +29,7 @@ export function getProductLogo(slug: string, iconUrl?: string): string | undefin
     const raw = iconUrl.trim();
     if (raw.includes("Claude-") || raw.includes("claude-icon") || raw.toLowerCase().includes("claude")) return "/claude-icon.webp";
     if (raw.toLowerCase().includes("copilot")) return "/microsoft-copilot-logo.svg";
-    if (raw.includes("gemini-plus")) return "/gemini-plus-logo.jpg";
+    if (raw.includes("gemini-plus")) return "/gemini-plus-icon.webp";
     if (raw.includes("377481f6") || raw.includes("gemini-pro-18m-icon") || raw.includes("gemini-pro")) return "/gemini-pro-18m-icon.webp";
     if (raw.includes("7ea4822f") || raw.includes("gemini-60d-icon") || raw.includes("gemini")) return "/gemini-60d-icon.webp";
     if (raw.includes("grok")) return "/grok-logo.jpg";

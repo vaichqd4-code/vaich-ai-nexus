@@ -60,3 +60,10 @@ export async function getLiveSiteConfigFn(): Promise<SiteConfig> {
     inArticleBanner: DEFAULT_IN_ARTICLE_BANNER,
   };
 }
+
+// Only serialize settings used by the customer-facing catalog on its first render.
+export async function getStorefrontCatalogConfig() {
+  const { products, categoryRows, layout, promoBanner, heroSlides, instagramUrl, inArticleBanner, updatedAt } =
+    await getLiveSiteConfigFn();
+  return { products, categoryRows, layout, promoBanner, heroSlides, instagramUrl, inArticleBanner, updatedAt };
+}

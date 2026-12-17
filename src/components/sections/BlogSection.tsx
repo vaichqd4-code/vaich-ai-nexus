@@ -191,7 +191,7 @@ export function BlogSection() {
                   alt={`تصویر جلد مقالهٔ ${post.title}`}
                   width={600}
                   height={375}
-                  loading={idx === 0 ? "eager" : "lazy"}
+                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 block"
                   onError={(e) => {
                     (e.currentTarget as HTMLElement).style.display = "none";
