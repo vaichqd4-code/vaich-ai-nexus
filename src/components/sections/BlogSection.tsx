@@ -188,7 +188,7 @@ export function BlogSection() {
               <div className="relative md:col-span-5 aspect-16/10 md:aspect-auto md:min-h-[210px] overflow-hidden bg-neutral-950 w-full">
                 <img
                   src={post.coverImage.includes("?") ? post.coverImage : `${post.coverImage}?v=20261113`}
-                  alt={post.title}
+                  alt={`تصویر جلد مقالهٔ ${post.title}`}
                   width={600}
                   height={375}
                   loading={idx === 0 ? "eager" : "lazy"}

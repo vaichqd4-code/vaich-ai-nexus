@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Home, ShoppingBag, ArrowRight, AlertCircle } from "lucide-react";
 
@@ -9,7 +9,8 @@ export const Route = createFileRoute("/$")({
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
-  component: NotFoundRoute,
+  loader: () => { throw notFound({ routeId: "/$" }); },
+  notFoundComponent: NotFoundRoute,
 });
 
 function NotFoundRoute() {
@@ -17,16 +18,6 @@ function NotFoundRoute() {
   const [countdown, setCountdown] = useState(5);
 
   useEffect(() => {
-    // Ensure document has noindex meta on client-side
-    document.title = "صفحه پیدا نشد (۴۰۴) | VAICH";
-    let meta = document.querySelector('meta[name="robots"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "robots");
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute("content", "noindex, nofollow");
-
     const timer = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {

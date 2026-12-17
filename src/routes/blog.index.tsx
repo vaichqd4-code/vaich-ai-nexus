@@ -1,7 +1,9 @@
+import { getLiveSiteConfigFn } from "@/lib/site-config.server";
+import { breadcrumbSchema, jsonLdScript, pageHead } from "@/lib/seo-pages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { Section } from "@/components/layout/Section";
-import { useBlogPosts, BLOG_POSTS, type BlogPost } from "@/lib/blog-data";
+import { useBlogPosts, BLOG_POSTS, mergeBlogPosts, type BlogPost } from "@/lib/blog-data";
 import { BlogCoverGraphic } from "@/components/blog/BlogCoverGraphic";
 import { Clock, ArrowLeft, BookOpen, Search, Sparkles, ChevronRight, ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,7 +17,7 @@ type BlogSearch = {
 export const Route = createFileRoute("/blog/")({
   validateSearch: (search: Record<string, unknown>): BlogSearch => {
     const rawPage = Number(search.page);
-    const validPage = Number.isInteger(rawPage) && rawPage > 1 ? rawPage : undefined;
+    const validPage = Number.isSafeInteger(rawPage) && rawPage > 1 ? rawPage : undefined;
     const cat = typeof search.category === "string" && search.category.trim() && search.category !== "همه"
       ? search.category.trim()
       : undefined;
@@ -27,64 +29,30 @@ export const Route = createFileRoute("/blog/")({
       ...(query ? { q: query } : {}),
     };
   },
-  head: () => ({
-    meta: [
-      { title: "مجله تخصصی و مقالات آموزشی | وایچ (VAICH)" },
-      {
-        name: "description",
-        content:
-          "آرشیو مقالات تخصصی، راهنماهای کاربردی و یادداشت‌های تحلیلی هوش مصنوعی، مدل‌های پیشرفته و روش‌های بهره‌وری فردی در مجله وایچ.",
-      },
-      { property: "og:title", content: "مجله تخصصی و مقالات آموزشی | وایچ" },
-      {
-        property: "og:description",
-        content:
-          "آرشیو مقالات تخصصی، راهنماهای کاربردی و یادداشت‌های تحلیلی هوش مصنوعی، مدل‌های پیشرفته و روش‌های بهره‌وری فردی در مجله وایچ.",
-      },
-      { property: "og:url", content: "https://vaich.ir/blog" },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://vaich.ir/vaich-logo.png" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "مجله تخصصی و مقالات آموزشی | وایچ (VAICH)" },
-      {
-        name: "twitter:description",
-        content:
-          "آرشیو مقالات تخصصی، راهنماهای کاربردی و یادداشت‌های تحلیلی هوش مصنوعی، مدل‌های پیشرفته و روش‌های بهره‌وری فردی در مجله وایچ.",
-      },
-      { name: "twitter:image", content: "https://vaich.ir/vaich-logo.png" },
-    ],
-    links: [{ rel: "canonical", href: "https://vaich.ir/blog" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "مجله تخصصی و مقالات آموزشی وایچ",
-          description:
-            "آرشیو مقالات تخصصی، راهنماهای کاربردی و یادداشت‌های تحلیلی هوش مصنوعی و بهره‌وری فردی در مجله وایچ.",
-          url: "https://vaich.ir/blog",
-          breadcrumb: {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "صفحه اصلی",
-                item: "https://vaich.ir",
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "مجله و مقالات",
-                item: "https://vaich.ir/blog",
-              },
-            ],
-          },
-        }),
-      },
-    ],
-  }),
+  loader: async () => mergeBlogPosts(BLOG_POSTS, (await getLiveSiteConfigFn()).blogPosts ?? []),
+  head: ({ match, loaderData }) => {
+    const search = match.search;
+    const allPosts = loaderData ?? BLOG_POSTS;
+    const category = allPosts.some((p) => p.category.trim() === search.category) ? search.category : undefined;
+    const count = category ? allPosts.filter((p) => p.category.trim() === category).length : allPosts.length;
+    const beyondArchive = Boolean(search.page && search.page > Math.max(1, Math.ceil(count / PAGE_SIZE)));
+    const parts = [
+      ...(category ? [`category=${encodeURIComponent(category)}`] : []),
+      ...(search.page && Number(search.page) > 1 ? [`page=${Number(search.page)}`] : []),
+    ];
+    const href = `/blog${parts.length ? `?${parts.join("&")}` : ""}`;
+    const title = category ? `مقالات ${category}` : "مجلهٔ هوش مصنوعی و بهره‌وری دیجیتال";
+    const page = parts.some((part) => part.startsWith("page=")) ? `، صفحهٔ ${search.page}` : "";
+    return {
+      ...pageHead(href, `${title}${page} | وایچ`,
+        category ? `آرشیو راهنماها و مقاله‌های «${category}» در مجلهٔ وایچ${page}.`
+          : `راهنماهای عملی انتخاب ابزارهای هوش مصنوعی و برنامه‌ریزی دیجیتال در مجلهٔ وایچ${page}.`,
+        beyondArchive || Boolean(search.q) || Boolean(search.category && !category)),
+      scripts: [jsonLdScript(breadcrumbSchema(category
+        ? [{ name: "مجله و مقالات آموزشی", href: "/blog" }, { name: `${category}${page}`, href }]
+        : [{ name: `مجله و مقالات آموزشی${page}`, href }]))],
+    };
+  },
   component: BlogArchivePage,
 });
 
@@ -93,7 +61,7 @@ const PAGE_SIZE = 6;
 function BlogArchivePage() {
   const { page = 1, category, q } = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
-  const posts = useBlogPosts();
+  const posts = useBlogPosts(Route.useLoaderData());
   const postList = posts && posts.length > 0 ? posts : BLOG_POSTS;
 
   const [searchInput, setSearchInput] = useState(q || "");
@@ -110,7 +78,7 @@ function BlogArchivePage() {
   // Filter posts by category and search query
   const filteredPosts = useMemo(() => {
     return postList.filter((post) => {
-      if (category && category !== "همه" && post.category !== category) {
+      if (category && category !== "همه" && post.category.trim() !== category) {
         return false;
       }
       if (q && q.trim()) {
@@ -143,16 +111,6 @@ function BlogArchivePage() {
     });
   };
 
-  const handleCategorySelect = (cat: string) => {
-    navigate({
-      search: (prev) => ({
-        ...prev,
-        page: undefined,
-        category: cat === "همه" ? undefined : cat,
-      }),
-    });
-  };
-
   return (
     <div className="min-h-screen py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -165,7 +123,11 @@ function BlogArchivePage() {
             صفحه اصلی
           </Link>
           <span>/</span>
-          <span className="font-semibold text-foreground">مجله و مقالات آموزشی</span>
+          {category ? <>
+            <Link to="/blog" search={{}} className="hover:text-primary">مجله و مقالات آموزشی</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="font-semibold text-foreground">{category}{page > 1 ? `، صفحهٔ ${page}` : ""}</span>
+          </> : <span aria-current="page" className="font-semibold text-foreground">مجله و مقالات آموزشی{page > 1 ? `، صفحهٔ ${page}` : ""}</span>}
         </nav>
 
         {/* Hero Section */}
@@ -176,7 +138,7 @@ function BlogArchivePage() {
               <span>پایگاه دانش، راهنماهای کاربردی و یادداشت‌های تخصصی</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-              مجله تخصصی هوش مصنوعی و بهره‌وری دیجیتال
+              {category ? `مقالات ${category}` : "مجلهٔ تخصصی هوش مصنوعی و بهره‌وری دیجیتال"}
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               تحلیل‌های عمیق درباره تازه‌ترین مدل‌های زبان بزرگ، راهنماهای گام‌به‌گام برنامه‌ریزی دیجیتال و ترفندهای عملی برای ارتقای راندمان کاری و تحصیلی
@@ -214,10 +176,11 @@ function BlogArchivePage() {
           {categories.map((cat) => {
             const isSelected = (!category && cat === "همه") || category === cat;
             return (
-              <button
+              <Link
                 key={cat}
-                type="button"
-                onClick={() => handleCategorySelect(cat)}
+                to="/blog"
+                search={{ ...(cat === "همه" ? {} : { category: cat }), ...(q ? { q } : {}) }}
+                aria-current={isSelected ? "page" : undefined}
                 className={cn(
                   "rounded-full px-4 py-2 text-xs font-bold transition-all whitespace-nowrap cursor-pointer shadow-xs",
                   isSelected
@@ -226,7 +189,7 @@ function BlogArchivePage() {
                 )}
               >
                 {cat}
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -256,7 +219,7 @@ function BlogArchivePage() {
         {paginatedPosts.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-border p-12 text-center space-y-3">
             <BookOpen className="mx-auto h-8 w-8 text-muted-foreground/60" />
-            <h3 className="text-base font-bold text-foreground">مقاله‌ای با این مشخصات یافت نشد</h3>
+            <p className="text-base font-bold text-foreground">مقاله‌ای با این مشخصات یافت نشد</p>
             <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               می‌توانید کلمه کلیدی دیگری را جستجو کنید یا فیلتر دسته‌بندی را به «همه» تغییر دهید.
             </p>
@@ -282,7 +245,7 @@ function BlogArchivePage() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-950">
                   <img
                     src={post.coverImage}
-                    alt={post.title}
+                    alt={`تصویر جلد مقالهٔ ${post.title}`}
                     width={340}
                     height={212}
                     loading="lazy"

@@ -1,28 +1,19 @@
+import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
+import { breadcrumbSchema, jsonLdScript, pageHead } from "@/lib/seo-pages";
 import { createFileRoute } from "@tanstack/react-router";
 import { Section } from "@/components/layout/Section";
 
+const crumbs = [{ name: "حریم خصوصی", href: "/privacy" }];
+
 export const Route = createFileRoute("/privacy")({
   head: () => ({
-    meta: [
-      { title: "سیاست حفظ حریم خصوصی و امنیت اطلاعات | VAICH" },
-      {
-        name: "description",
-        content: "سیاست حفظ حریم خصوصی و امنیت اطلاعات مشتریان در فروشگاه تخصصی اشتراک هوش مصنوعی VAICH.",
-      },
-      { property: "og:title", content: "حریم خصوصی | VAICH" },
-      {
-        property: "og:description",
-        content: "سیاست حفظ حریم خصوصی کاربران در VAICH.",
-      },
-      { property: "og:url", content: "https://vaich.ir/privacy" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://vaich.ir/privacy" },
-    ],
+    ...pageHead("/privacy", "حریم خصوصی و امنیت اطلاعات | وایچ", "بخوانید فروشگاه وایچ چه اطلاعاتی از کاربران دریافت می‌کند، چگونه از آن‌ها استفاده می‌کند و چطور آن‌ها را نگه می‌دارد."),
+    scripts: [jsonLdScript(breadcrumbSchema(crumbs))],
   }),
-
   component: () => (
-    <Section className="aurora" title="حریم خصوصی">
+    <>
+    <PageBreadcrumbs crumbs={crumbs} />
+    <Section titleAs="h1" className="aurora" title="حریم خصوصی">
       <div
         dir="rtl"
         className="glass-panel space-y-6 rounded-4xl p-6 text-sm leading-8 text-muted-foreground sm:p-10"
@@ -169,5 +160,6 @@ export const Route = createFileRoute("/privacy")({
         </div>
       </div>
     </Section>
+    </>
   ),
 });

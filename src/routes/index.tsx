@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
           "مرجع خرید قانونی اشتراک‌های هوش مصنوعی (ChatGPT Plus، Claude Pro، Gemini Pro)، تلگرام پرمیوم، استارز تلگرام، کانوا پرو و پلنر هوشمند با تحویل سریع در وایچ.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://vaich.ir" },
+      { property: "og:url", content: "https://vaich.ir/" },
       { property: "og:image", content: "https://vaich.ir/vaich-logo.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "خرید اشتراک هوش مصنوعی، تلگرام پرمیوم، استارز و کانوا پرو | VAICH" },
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/")({
       },
       { name: "twitter:image", content: "https://vaich.ir/vaich-logo.png" },
     ],
-    links: [{ rel: "canonical", href: "https://vaich.ir" }],
+    links: [{ rel: "canonical", href: "https://vaich.ir/" }],
   }),
   loader: async () => await getLiveSiteConfigFn(),
   component: Home,
@@ -204,9 +204,9 @@ function HeroSlider({
               )}
             </div>
 
-            <h1 className="text-[13px] xs:text-[14px] sm:text-2xl lg:text-[2rem] font-black leading-[1.35] sm:leading-snug text-white tracking-tight">
+            <p className="text-[13px] xs:text-[14px] sm:text-2xl lg:text-[2rem] font-black leading-[1.35] sm:leading-snug text-white tracking-tight">
               {activeSlide.title}
-            </h1>
+            </p>
 
             {activeSlide.subtitle && (
               <p className="hidden sm:line-clamp-2 text-sm text-slate-200/95 leading-6 max-w-lg">
@@ -345,7 +345,7 @@ function QuickAccessBar({ products }: { products?: Product[] }) {
   if (displayItems.length === 0) return null;
 
   return (
-    <section aria-label="دسترسی سریع به سرویس‌ها" className="mx-auto max-w-6xl px-3.5 pt-2 pb-3 sm:px-6 sm:pt-3 sm:pb-4">
+    <nav aria-label="دسترسی سریع به سرویس‌ها" className="mx-auto max-w-6xl px-3.5 pt-2 pb-3 sm:px-6 sm:pt-3 sm:pb-4">
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none snap-x snap-proximity justify-start">
         {displayItems.map((p) => {
           const logo = getProductLogo(p.slug, p.iconUrl) || p.iconUrl || "/vaich-logo.png";
@@ -368,7 +368,7 @@ function QuickAccessBar({ products }: { products?: Product[] }) {
               >
                 <img
                   src={logo}
-                  alt={p.name}
+                  alt=""
                   width={32}
                   height={32}
                   loading="eager"
@@ -382,7 +382,7 @@ function QuickAccessBar({ products }: { products?: Product[] }) {
           );
         })}
       </div>
-    </section>
+    </nav>
   );
 }
 
@@ -673,6 +673,7 @@ function Home() {
 
   return (
     <>
+      <h1 className="sr-only">خرید اشتراک هوش مصنوعی و پلنر دیجیتال از وایچ</h1>
       {/* 1. Full-Width 3D Animated Hero Banner Slider (Mobile + Desktop + /admin controlled) */}
       <HeroSlider heroSlides={heroSlides} promoBanner={promoBanner} />
 
@@ -735,7 +736,8 @@ function Home() {
           )}
         </Section>
       ) : activeTab !== "all" ? (
-        <section className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6">
+        <section aria-labelledby="active-product-category" className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6">
+          <h2 id="active-product-category" className="sr-only">{categoryTabs.find((tab) => tab.id === activeTab)?.label}</h2>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             {tabFilteredProducts.map((p, idx) => (
               <ProductCard key={p.slug} product={p} eager={idx < 4} />

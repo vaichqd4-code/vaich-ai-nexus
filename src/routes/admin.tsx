@@ -16,6 +16,7 @@ export const Route = createFileRoute("/admin")({
       { title: "پنل مدیریت فروشگاه | VAICH" },
       { name: "robots", content: "noindex, nofollow" },
     ],
+    links: [{ rel: "canonical", href: "https://vaich.ir/admin" }],
   }),
   component: AdminPageWrapper,
 });

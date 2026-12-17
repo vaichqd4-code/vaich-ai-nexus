@@ -2996,13 +2996,17 @@ export function isMojibakeText(str?: string): boolean {
   return /[\u00C0-\u00FF]{2,}/.test(str);
 }
 
-function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost[] {
+export function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost[] {
   const map = new Map<string, BlogPost>();
   for (const b of base) {
     if (b?.slug) map.set(b.slug, b);
   }
   for (const b of incoming) {
-    if (b?.slug) map.set(b.slug, b);
+    if (b?.slug) {
+      const prior = map.get(b.slug);
+      const aliases = [...new Set([...(prior?.aliases ?? []), ...(b.aliases ?? [])])];
+      map.set(b.slug, { ...b, aliases });
+    }
   }
   return Array.from(map.values());
 }
@@ -3037,14 +3041,14 @@ export function saveStoredBlogPosts(posts: BlogPost[]): void {
   }
 }
 
-export function useBlogPosts(): BlogPost[] {
-  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
+export function useBlogPosts(initialPosts?: BlogPost[]): BlogPost[] {
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts ?? BLOG_POSTS);
 
   useEffect(() => {
     let isMounted = true;
     const stored = getStoredBlogPosts();
     if (stored && stored.length > 0) {
-      setPosts(stored);
+      setPosts(initialPosts ? mergeBlogPosts(stored, initialPosts) : stored);
     }
 
     syncSiteConfigWithCloud().then((data) => {
@@ -3064,12 +3068,12 @@ export function useBlogPosts(): BlogPost[] {
       window.removeEventListener("vaich_blog_updated", handleUpdate);
       window.removeEventListener("storage", handleUpdate);
     };
-  }, []);
+  }, [initialPosts]);
 
   return posts;
 }
 
-export function getBlogPostBySlug(slug: string): BlogPost | undefined {
+export function getBlogPostBySlug(slug: string, posts = getStoredBlogPosts()): BlogPost | undefined {
   if (!slug) return undefined;
   let decoded = "";
   try {
@@ -3078,7 +3082,6 @@ export function getBlogPostBySlug(slug: string): BlogPost | undefined {
     decoded = slug.trim().toLowerCase();
   }
   const raw = slug.trim().toLowerCase();
-  const posts = getStoredBlogPosts();
   return posts.find((p) => {
     const pSlug = p.slug.trim().toLowerCase();
     const matchSlug = pSlug === decoded || pSlug === raw || encodeURIComponent(p.slug) === slug;

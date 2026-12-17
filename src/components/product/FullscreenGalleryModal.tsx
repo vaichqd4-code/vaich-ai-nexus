@@ -192,7 +192,7 @@ export function FullscreenGalleryModal({
         >
           <img
             src={images[activeIndex]}
-            alt={`${title} - تصویر ${activeIndex + 1}`}
+            alt={`نمای ${toPersianDigits(activeIndex + 1)} از ${title}`}
             className="max-h-[76dvh] max-w-[94vw] sm:max-w-[85vw] rounded-2xl object-contain shadow-2xl border border-white/10"
             draggable={false}
           />
@@ -219,7 +219,7 @@ export function FullscreenGalleryModal({
                     : "border-white/20 opacity-60 hover:opacity-100"
                 )}
               >
-                <img src={src} alt={`${title} ${idx + 1}`} className="h-full w-full object-cover" />
+                <img src={src} alt={`نمای ${toPersianDigits(idx + 1)} از ${title}`} className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
