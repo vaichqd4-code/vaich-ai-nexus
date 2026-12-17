@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, useRef, useMemo, lazy, Suspense, type TouchEvent } from "react";
+import { Fragment, useEffect, useState, useRef, useMemo, lazy, Suspense, type TouchEvent } from "react";
 import { Section } from "@/components/layout/Section";
 import { ProductCard } from "@/components/product/ProductCard";
 import { getProductLogo } from "@/components/brand/ServiceIcon";
@@ -23,6 +23,11 @@ const Features = lazy(() => import("@/components/sections/Features").then((m) =>
 const HowItWorks = lazy(() => import("@/components/sections/HowItWorks").then((m) => ({ default: m.HowItWorks })));
 const Faq = lazy(() => import("@/components/sections/Faq").then((m) => ({ default: m.Faq })));
 const SupportCta = lazy(() => import("@/components/sections/SupportCta").then((m) => ({ default: m.SupportCta })));
+
+const mobileHeroImages = new Map([
+  ["/images/banners/life-planner-hero-3d.webp", { mobile: "/images/banners/life-planner-hero-3d-mobile.webp", height: 620 }],
+  ["/images/banners/ai-pedestal-hero-3d.webp", { mobile: "/images/banners/ai-pedestal-hero-3d-mobile.webp", height: 680 }],
+]);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -154,23 +159,40 @@ function HeroSlider({
       <div className="vaich-light-sweep relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#070b1a] text-white shadow-2xl min-h-[148px] sm:min-h-[255px] lg:min-h-[295px] flex flex-col justify-between">
         {/* Hero artwork: occupies left half cleanly on mobile so zero text overlaps artwork, full-bleed on desktop */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-[50%] sm:w-full sm:inset-0 overflow-hidden">
-          {slides.map((s, idx) => (idx === activeIdx || visitedSlides.has(idx)) && (
-            <img
-              key={s.id || idx}
-              src={s.imageUrl || "/images/banners/life-planner-hero-3d.webp"}
-              alt={s.title}
-              width={1600}
-              height={620}
-              loading="eager"
-              fetchPriority={idx === 0 ? "high" : "auto"}
-              decoding="async"
-              aria-hidden={idx !== activeIdx}
-              className={cn(
-                "absolute inset-0 h-full w-full object-cover object-left transition-opacity duration-500",
-                idx === activeIdx ? "opacity-100" : "opacity-0",
-              )}
-            />
-          ))}
+          {slides.map((s, idx) => {
+            if (idx !== activeIdx && !visitedSlides.has(idx)) return null;
+            const imageUrl = s.imageUrl || "/images/banners/life-planner-hero-3d.webp";
+            const responsiveHero = mobileHeroImages.get(imageUrl);
+            const image = (
+              <img
+                src={imageUrl}
+                alt={s.title}
+                width={1600}
+                height={responsiveHero?.height ?? 620}
+                loading="eager"
+                fetchPriority={idx === 0 ? "high" : "auto"}
+                decoding="async"
+                aria-hidden={idx !== activeIdx}
+                className={cn(
+                  "absolute inset-0 h-full w-full object-cover object-left transition-opacity duration-500",
+                  idx === activeIdx ? "opacity-100" : "opacity-0",
+                )}
+              />
+            );
+            if (!responsiveHero) return <Fragment key={s.id || idx}>{image}</Fragment>;
+            return (
+              <picture key={s.id || idx}>
+                {idx === 0 && (
+                  <>
+                    <link rel="preload" as="image" href={responsiveHero.mobile} media="(width < 640px)" fetchPriority="high" />
+                    <link rel="preload" as="image" href={imageUrl} media="(width >= 640px)" fetchPriority="high" />
+                  </>
+                )}
+                <source media="(width < 640px)" srcSet={responsiveHero.mobile} />
+                {image}
+              </picture>
+            );
+          })}
           {/* Subtle feather edge blending into the dark background behind right-side text */}
           <div
             aria-hidden="true"

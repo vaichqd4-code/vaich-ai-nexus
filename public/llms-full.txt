@@ -194,3 +194,11 @@
   * اختصاصی (Individual) / ۶ ماهه: 1,350,000 تومان (موجود)
   * اختصاصی (Individual) / ۱ ساله: 2,050,000 تومان (موجود)
   * فمیلی کامل (۶ کاربر) / ۱ ماهه: 2,050,000 تومان (موجود)
+
+
+## محصولات و راهنماهای تازهٔ وایچ
+
+- [آنتی‌گرویتی + جمینای پرو](https://vaich.ir/products/antigravity-gemini-pro): پلن خانوادگی یک‌ماهه یا دوماهه. [راهنمای انتخاب مدل و کار با ایجنت](https://vaich.ir/blog/antigravity-coding-guide)
+- [کرسر پرو](https://vaich.ir/products/cursor-pro): مقایسهٔ پلن‌های یک‌ماههٔ Cursor. [راهنمای Agent و Tab](https://vaich.ir/blog/cursor-agent-coding-guide)
+- [گوگل وان](https://vaich.ir/products/google-one): فضای ابری مشترک و گزینه‌های Google AI Pro. [راهنمای محاسبهٔ ظرفیت](https://vaich.ir/blog/google-one-storage-guide)
+- [ایکس پریمیوم](https://vaich.ir/products/x-premium): مقایسهٔ Premium و Premium+. [راهنمای تیک آبی و Grok](https://vaich.ir/blog/x-premium-checkmark-grok-guide)

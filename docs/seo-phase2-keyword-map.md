@@ -42,3 +42,18 @@
 - قیمت، موجودی، اسلاگ، متن فرم خرید، روش پرداخت و سیاست بازگشت در این فاز تغییر نکرده‌اند. برای وعده‌های متغیرِ نوع حساب، تحویل، منطقه و تمدید، اطلاعات تأییدنشده به متن جدید اضافه نشده است.
 - FAQ در HTML خوانا و در JSON-LD همسان است. نمایش نتیجهٔ ویژه در گوگل یا استناد در موتورهای پاسخ‌گو تضمین نمی‌شود.
 - پس از انتشار، برای هر خوشهٔ صفحه/عبارت در سرچ کنسول نمایش، کلیک و هم‌پوشانی را جدا بسنجید. برای مسیر خرید، نرخ انتخاب پلن پس از بازدید صفحه معیار عملی‌تر از رتبهٔ تنهاست.
+
+## عرضهٔ چهار اشتراک (۲۶ آذر ۱۴۰۵)
+
+| صفحه | قصد جست‌وجو | عبارت اصلی | عبارت مکمل و مقصد مرتبط |
+| --- | --- | --- | --- |
+| [/products/antigravity-gemini-pro](https://vaich.ir/products/antigravity-gemini-pro) | خرید بستهٔ کدنویسی در پلن فمیلی | خرید آنتی‌گرویتی + جمینای پرو | پلن یک‌ماهه یا دوماهه؛ راهنمای انتخاب مدل |
+| [/blog/antigravity-coding-guide](https://vaich.ir/blog/antigravity-coding-guide) | آموزش اجرای یک کار ایجنتی | راهنمای کدنویسی با Google Antigravity | انتخاب مدل و سطح تفکر؛ آنتی‌گرویتی، Cursor و مقایسهٔ ابزارها |
+| [/products/cursor-pro](https://vaich.ir/products/cursor-pro) | خرید اشتراک ویرایشگر | خرید اشتراک کرسر پرو | تفاوت پلن‌های Pro، Pro+ و Ultra؛ راهنمای Agent |
+| [/blog/cursor-agent-coding-guide](https://vaich.ir/blog/cursor-agent-coding-guide) | آموزش کار با Agent و معیار مصرف | آموزش کدنویسی با Cursor | تفاوت Tab و Agent؛ پلن‌های Cursor و راهنمای Antigravity |
+| [/products/google-one](https://vaich.ir/products/google-one) | خرید فضای ذخیره‌سازی | خرید اشتراک گوگل وان | مقایسهٔ ۱۰۰ گیگابایت با AI Pro؛ راهنمای ظرفیت |
+| [/blog/google-one-storage-guide](https://vaich.ir/blog/google-one-storage-guide) | محاسبهٔ ظرفیت و مقایسهٔ پلن‌ها | انتخاب فضای ابری Google One | فضای مشترک Gmail، Drive و Photos؛ گوگل وان و راهنمای Gemini |
+| [/products/x-premium](https://vaich.ir/products/x-premium) | خرید پلن یک‌ماههٔ شبکهٔ اجتماعی | خرید ایکس پریمیوم (توییتر) | Premium در برابر Premium+؛ راهنمای تیک آبی |
+| [/blog/x-premium-checkmark-grok-guide](https://vaich.ir/blog/x-premium-checkmark-grok-guide) | بررسی شرایط تیک و استفاده از Grok | راهنمای تیک آبی X Premium | بررسی حساب، سهمیه و تبلیغات؛ ایکس پریمیوم و راهنمای Grok |
+
+صفحهٔ آنتی‌گرویتی برای کدنویسی ایجنتی است، نه جایگزین صفحات فعلی Gemini؛ صفحهٔ گوگل وان عمدتاً برای ذخیره‌سازی است؛ X Premium را با خرید اشتراک مستقل Grok یکی نگیرید. تاریخ آخرین تغییر این صفحه‌ها در سایت‌مپ، `2026-12-17` است.

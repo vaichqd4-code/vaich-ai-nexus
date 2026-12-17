@@ -27,6 +27,7 @@ export const PRESET_LOGOS: Record<string, string> = {
 export function getProductLogo(slug: string, iconUrl?: string): string | undefined {
   if (iconUrl && iconUrl.trim().length > 0) {
     const raw = iconUrl.trim();
+    if (raw.startsWith("/product-logos/")) return raw;
     if (raw.includes("Claude-") || raw.includes("claude-icon") || raw.toLowerCase().includes("claude")) return "/claude-icon.webp";
     if (raw.toLowerCase().includes("copilot")) return "/microsoft-copilot-logo.svg";
     if (raw.includes("gemini-plus")) return "/gemini-plus-icon.webp";
@@ -110,8 +111,8 @@ export function ServiceIcon({
           <img
             src={logo}
             alt={alt ?? slug}
-            width={96}
-            height={96}
+            width={logo.startsWith("/product-logos/") ? 640 : 96}
+            height={logo.startsWith("/product-logos/") ? 448 : 96}
             decoding="async"
             className={cn(
               imageFit === "cover"

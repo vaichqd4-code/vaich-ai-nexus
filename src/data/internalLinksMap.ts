@@ -8,6 +8,31 @@ type Cluster = {
 
 const clusters: readonly Cluster[] = [
   {
+    label: "کدنویسی با ایجنت",
+    products: ["antigravity-gemini-pro", "cursor-pro"],
+    articles: [
+      ["antigravity-coding-guide", "انتخاب مدل و سطح تفکر در Antigravity"],
+      ["cursor-agent-coding-guide", "راهنمای عملی کار با Agent و Tab در Cursor"],
+      ["best-ai-for-programming-codex-claude-gemini-2026", "معیارهای سنجش ابزارهای کدنویسی"],
+    ],
+  },
+  {
+    label: "فضای ابری و سرویس‌های گوگل",
+    products: ["google-one", "antigravity-gemini-pro"],
+    articles: [
+      ["google-one-storage-guide", "چطور ظرفیت مناسب گوگل وان را انتخاب کنیم؟"],
+      ["gemini-pro-vs-gemini-plus-comparison-2026", "تفاوت Gemini Plus و Gemini Pro"],
+    ],
+  },
+  {
+    label: "ایکس، تیک آبی و Grok",
+    products: ["x-premium", "super-grok"],
+    articles: [
+      ["x-premium-checkmark-grok-guide", "شرایط تیک آبی و تفاوت سطح دسترسی به Grok"],
+      ["super-grok-xai-review-buying-guide-2026", "سنجش Grok برای خبر و پژوهش"],
+    ],
+  },
+  {
     label: "انتخاب ابزار هوش مصنوعی",
     products: ["chatgpt-plus", "claude", "gemini", "gemini-plus", "gemini-pro", "super-grok"],
     articles: [
@@ -103,6 +128,10 @@ const clusters: readonly Cluster[] = [
 ];
 
 const productNames: Record<string, string> = {
+  "antigravity-gemini-pro": "پلن‌های فمیلی آنتی‌گرویتی و جمینای پرو",
+  "cursor-pro": "اشتراک‌های یک‌ماههٔ Cursor",
+  "google-one": "ظرفیت و قیمت پلن‌های گوگل وان",
+  "x-premium": "گزینه‌های خرید ایکس پریمیوم",
   "chatgpt-plus": "پلن‌های ChatGPT Plus",
   gemini: "شرایط اشتراک Gemini Pro",
   "gemini-pro": "پلن ۱۸ماههٔ Gemini Pro",
@@ -121,6 +150,10 @@ const productNames: Record<string, string> = {
 };
 
 const primaryArticleForProduct: Record<string, string> = {
+  "antigravity-gemini-pro": "antigravity-coding-guide",
+  "cursor-pro": "cursor-agent-coding-guide",
+  "google-one": "google-one-storage-guide",
+  "x-premium": "x-premium-checkmark-grok-guide",
   "chatgpt-plus": "chatgpt-plus-buying-guide-iran-2026",
   gemini: "gemini-pro-vs-gemini-plus-comparison-2026",
   "gemini-pro": "gemini-pro-vs-gemini-plus-comparison-2026",
