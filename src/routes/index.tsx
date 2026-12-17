@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fragment, useEffect, useState, useRef, useMemo, lazy, Suspense, type TouchEvent } from "react";
 import { Section } from "@/components/layout/Section";
 import { ProductCard } from "@/components/product/ProductCard";
-import { getProductLogo } from "@/components/brand/ServiceIcon";
+import { getProductLogo, isSquareStorefrontLogo } from "@/components/brand/ServiceIcon";
 import { cn } from "@/lib/utils";
 import {
   useDynamicProducts,
@@ -369,7 +369,7 @@ function QuickAccessBar({ products }: { products?: Product[] }) {
         {displayItems.map((p) => {
           const logo = getProductLogo(p.slug, p.iconUrl) || p.iconUrl || "/vaich-logo.png";
           const shortName = getQuickAccessName(p);
-          const isCover = p.imageFit === "cover" || p.slug.includes("planner");
+          const isCover = p.imageFit === "cover" || p.slug.includes("planner") || isSquareStorefrontLogo(logo);
 
           return (
             <Link
