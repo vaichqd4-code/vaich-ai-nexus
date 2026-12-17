@@ -78,7 +78,7 @@ export const Route = createFileRoute("/blog/$slug")({
       ...(image ? { image } : {}),
       datePublished: post.publishIsoDate,
       dateModified: post.lastUpdatedIsoDate,
-      ...(author ? { author: { "@type": "Person", name: author } } : {}),
+      ...(author ? { author: { "@type": post.targetProductType === "subscription" ? "Organization" : "Person", name: author } } : {}),
       publisher: { "@id": ORGANIZATION_ID },
       mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
       inLanguage: "fa-IR",
@@ -192,6 +192,8 @@ function BlogPostPage() {
     return related ? [related] : [];
   });
   const revision = getBlogEditorial(post.slug);
+  const sources = post.sources?.map(({ label, url }) => ({ label, href: url })) ?? revision?.sources ?? [];
+  const isLaunchGuide = post.targetProductType === "subscription";
   const [copied, setCopied] = useState(false);
   const { inArticleBanner } = useDynamicProducts();
   const linkedTargets = new Set<string>();
@@ -287,13 +289,13 @@ function BlogPostPage() {
         <div className="mb-10 overflow-hidden rounded-3xl border border-border/80 bg-neutral-950 shadow-xl aspect-[16/9] w-full relative">
           <img
             src={post.coverImage.includes("?") ? post.coverImage : `${post.coverImage}?v=20261113`}
-            alt={`تصویر جلد مقالهٔ ${post.title}`}
-            width={1200}
-            height={675}
+            alt={post.coverAlt ?? `تصویر جلد مقالهٔ ${post.title}`}
+            width={isLaunchGuide ? 640 : 1200}
+            height={isLaunchGuide ? 448 : 675}
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover"
+            className={cn("w-full h-full", isLaunchGuide ? "object-contain" : "object-cover")}
             onError={(e) => {
               (e.currentTarget as HTMLElement).style.display = "none";
               const fb = e.currentTarget.parentElement?.querySelector(".blog-article-fallback");
@@ -338,6 +340,13 @@ function BlogPostPage() {
                 >
                   {renderWithInternalLinks(p, linkedTargets)}
                 </p>
+              ))}
+
+              {section.subsections?.map(({ heading, paragraphs }) => (
+                <section key={heading} className="space-y-2">
+                  <h3 className="font-bold text-foreground">{heading}</h3>
+                  {paragraphs.map((paragraph) => <p key={paragraph} className="leading-8 text-foreground">{renderWithInternalLinks(paragraph, linkedTargets)}</p>)}
+                </section>
               ))}
 
               {section.callout && (
@@ -420,11 +429,11 @@ function BlogPostPage() {
             </p>
           </div>
 
-          {revision && (
+          {sources.length > 0 && (
             <section aria-labelledby="article-sources" className="space-y-2">
               <h2 id="article-sources" className="text-base font-bold text-foreground">منابع و مطالعهٔ بیشتر</h2>
               <ul className="list-disc space-y-1 ps-5">
-                {revision.sources.map(source => (
+                {sources.map(source => (
                   <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer"
                     className="text-primary underline underline-offset-4">{source.label}</a></li>
                 ))}
@@ -583,6 +592,23 @@ function BlogPostPage() {
 
 function getArticlePromoDetails(post: BlogPost) {
   const slug = post.slug.toLowerCase();
+
+  if (post.targetProductType === "subscription" && post.targetProductSlug) {
+    const product = post.targetProductSlug;
+    return {
+      productSlug: product,
+      iconUrl: post.coverImage,
+      imageFit: "contain" as const,
+      badge: "پلن‌های وایچ",
+      priceHint: "",
+      title: post.coverAlt?.replace(/^نشان /, "") ?? "اشتراک مرتبط با این راهنما",
+      description: "مدت، قیمت و شرایط فعال‌سازی هر گزینه را در صفحهٔ محصول بررسی کنید.",
+      linkUrl: `/products/${product}`,
+      buttonText: "مقایسهٔ پلن‌ها و قیمت",
+      borderAccent: "border-r-primary",
+      badgeClass: "bg-primary/10 text-primary",
+    };
+  }
 
   // -1. Study Planner (پلنر تحصیلی وایچ)
   if (post.targetProductType === "study-planner" || post.targetProductSlug === "vaich-study-planner" || slug.includes("study-planning") || slug.includes("habit-building-science") || slug.includes("mock-exam-analysis")) {

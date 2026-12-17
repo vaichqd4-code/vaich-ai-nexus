@@ -1,6 +1,160 @@
 {
   "products": [
     {
+      "slug": "antigravity-gemini-pro",
+      "name": "آنتی‌گرویتی + جمنای پرو",
+      "description": "عضویت فمیلی پلن پولی Google AI Pro برای کار با Google Antigravity و قابلیت‌های واجد شرایط Gemini. دو گزینه از نظر مدت تفاوت دارند، نه ابزارهای وعده‌داده‌شده.",
+      "price": 1199000,
+      "purchaseInfo": [
+        "عضویت در گروه خانوادگی Google؛ پیش از پرداخت، صلاحیت جیمیل و دسترسی موردنیاز را بررسی کنید.",
+        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
+      ],
+      "features": [
+        "مناسب توسعه‌دهنده‌ای که می‌خواهد یک کار را به ایجنت بسپارد و قبل از اعمال، طرح و تغییرات را بازبینی کند.",
+        "دسترسی به مدل، سطح تفکر و سقف مصرف را گوگل براساس سطح عضویت، منطقه و حساب تعیین می‌کند."
+      ],
+      "categoryId": "ai",
+      "iconUrl": "/product-logos/antigravity-gemini-pro.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "updatedAt": "2026-12-17",
+      "variants": [
+        {
+          "id": "family-1m",
+          "option1": "Google AI Pro فمیلی",
+          "option2": "۱ ماهه",
+          "price": 1199000,
+          "inStock": true
+        },
+        {
+          "id": "family-2m",
+          "option1": "Google AI Pro فمیلی",
+          "option2": "۲ ماهه",
+          "price": 1899000,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "google-one",
+      "name": "گوگل وان (Google One)",
+      "description": "فضای بیشتر برای Gmail، Drive و Photos. پلن ۱۰۰ گیگابایتی برای افزایش فضای حساب است؛ پلن‌های Google AI Pro برای نیاز ترکیبی فضای ابری و ابزارهای واجد شرایط Gemini هستند.",
+      "price": 1110000,
+      "purchaseInfo": [
+        "فعال‌سازی برای حساب گوگل مدنظر؛ پیش از پرداخت، روش فعال‌سازی و ظرفیت دقیق پلن AI Pro را تأیید کنید.",
+        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
+      ],
+      "features": [
+        "فضا بین ایمیل، فایل‌ها و نسخه‌های پشتیبان عکس مشترک است.",
+        "فضای باقی‌مانده را در مدیر فضای گوگل ببینید و از بزرگ‌ترین فایل‌ها و پیوست‌ها شروع کنید."
+      ],
+      "categoryId": "premium-apps",
+      "iconUrl": "/product-logos/google-one.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "updatedAt": "2026-12-17",
+      "variants": [
+        {
+          "id": "100gb-1m",
+          "option1": "۱۰۰ گیگابایت",
+          "option2": "۱ ماهه",
+          "price": 1110000,
+          "inStock": true
+        },
+        {
+          "id": "ai-pro-6m",
+          "option1": "Google AI Pro",
+          "option2": "۶ ماهه",
+          "price": 5080000,
+          "inStock": true
+        },
+        {
+          "id": "ai-pro-12m",
+          "option1": "Google AI Pro",
+          "option2": "۱۲ ماهه",
+          "price": 6690000,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "x-premium",
+      "name": "ایکس پریمیوم (توییتر)",
+      "description": "اشتراک یک‌ماهه برای حساب ایکس؛ انتخاب میان Premium و Premium+ بر اساس میزان استفاده از ابزارهای انتشار، نمایش تبلیغات و دسترسی به Grok. تأیید تیک آبی در اختیار ایکس است.",
+      "price": 4120000,
+      "purchaseInfo": [
+        "فعال‌سازی روی حساب ایکس شما؛ اشتراک با تأیید تیک آبی یا درآمدزایی تضمین‌شده یکی نیست.",
+        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
+      ],
+      "features": [
+        "Premium مناسب کسی است که ویرایش پست و امکانات انتشار را مرتب استفاده می‌کند.",
+        "Premium+ برای کسی ارزش بررسی دارد که کمترشدن تبلیغات یا سقف بالاتر Grok برایش اهمیت دارد."
+      ],
+      "categoryId": "premium-apps",
+      "iconUrl": "/product-logos/x-premium.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "updatedAt": "2026-12-17",
+      "variants": [
+        {
+          "id": "premium-1m",
+          "option1": "Premium",
+          "option2": "۱ ماهه",
+          "price": 4120000,
+          "inStock": true
+        },
+        {
+          "id": "premium-plus-1m",
+          "option1": "Premium+",
+          "option2": "۱ ماهه",
+          "price": 15420000,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "cursor-pro",
+      "name": "کرسر پرو (Cursor)",
+      "description": "ویرایشگر کد با تکمیل زمینه‌محور Tab و ایجنت پروژه. سه گزینهٔ یک‌ماهه برای پروژه‌های سبک تا کار سنگین، با مصرف وابسته به مدل و اندازهٔ کار.",
+      "price": 3770000,
+      "purchaseInfo": [
+        "پیش از پرداخت، روش فعال‌سازی یا تحویل حساب، کشور قابل استفاده و دسترسی مدل لازم را با پشتیبانی هماهنگ کنید.",
+        "زمان تحویل، شرایط تمدید و پشتیبانی را برای گزینهٔ انتخابی از وایچ بپرسید. رمز یا کد ورودتان را در فرم ننویسید."
+      ],
+      "features": [
+        "ایجنت می‌تواند تغییر چند فایل را پیشنهاد کند؛ پیش از پذیرش، اختلاف کد و تست‌ها را بررسی کنید.",
+        "تکمیل Tab برای تغییرهای کوتاه است؛ کارهای بلند ایجنتی و مدل‌های خاص ممکن است از سهمیهٔ متفاوت استفاده کنند."
+      ],
+      "categoryId": "ai",
+      "iconUrl": "/product-logos/cursor-pro.webp",
+      "imageFit": "contain",
+      "inStock": true,
+      "updatedAt": "2026-12-17",
+      "variants": [
+        {
+          "id": "pro-1m",
+          "option1": "Pro",
+          "option2": "۱ ماهه",
+          "price": 3770000,
+          "inStock": true
+        },
+        {
+          "id": "pro-plus-1m",
+          "option1": "Pro+",
+          "option2": "۱ ماهه",
+          "price": 10740000,
+          "inStock": true
+        },
+        {
+          "id": "ultra-1m",
+          "option1": "Ultra",
+          "option2": "۱ ماهه",
+          "price": 106340000,
+          "inStock": true
+        }
+      ]
+    },
+    {
       "slug": "chatgpt-plus",
       "name": "ChatGPT Plus",
       "price": 5200000,

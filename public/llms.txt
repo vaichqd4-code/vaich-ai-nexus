@@ -61,3 +61,11 @@
 - [راهنمای خرید اشتراک Netflix 4K و Spotify Premium روی ایمیل شخصی بدون قطعی در ایران](https://vaich.ir/blog/netflix-spotify-premium-iran-buying-guide-2026)
 - [چطور بدون تحریم و بدون بن شدن از ابزارهای هوش مصنوعی در ایران استفاده کنیم؟ (راهنمای IP ثابت)](https://vaich.ir/blog/ai-vpn-ip-security-prevent-account-lock-2026)
 - [برنامه‌ریزی علمی کنکور و دانشگاه با پلنر تحصیلی وایچ؛ بودجه‌بندی، مرور فاصله‌دار و تحلیل آزمون](https://vaich.ir/blog/vaich-study-planner-konkur-university-success)
+
+
+## محصولات و راهنماهای تازهٔ وایچ
+
+- [آنتی‌گرویتی + جمینای پرو](https://vaich.ir/products/antigravity-gemini-pro): پلن خانوادگی یک‌ماهه یا دوماهه. [راهنمای انتخاب مدل و کار با ایجنت](https://vaich.ir/blog/antigravity-coding-guide)
+- [کرسر پرو](https://vaich.ir/products/cursor-pro): مقایسهٔ پلن‌های یک‌ماههٔ Cursor. [راهنمای Agent و Tab](https://vaich.ir/blog/cursor-agent-coding-guide)
+- [گوگل وان](https://vaich.ir/products/google-one): فضای ابری مشترک و گزینه‌های Google AI Pro. [راهنمای محاسبهٔ ظرفیت](https://vaich.ir/blog/google-one-storage-guide)
+- [ایکس پریمیوم](https://vaich.ir/products/x-premium): مقایسهٔ Premium و Premium+. [راهنمای تیک آبی و Grok](https://vaich.ir/blog/x-premium-checkmark-grok-guide)

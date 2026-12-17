@@ -1,3 +1,4 @@
+import { LAUNCH_GUIDES } from "@/data/launchGuides";
 import { getBlogEditorial } from "@/data/blogEditorial";
 import { useState, useEffect } from "react";
 import { syncSiteConfigWithCloud } from "@/lib/products";
@@ -26,6 +27,7 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bulletPoints?: string[];
+  subsections?: Array<{ heading: string; paragraphs: string[] }>;
   callout?: BlogCallout;
   table?: BlogTable;
 }
@@ -42,7 +44,9 @@ export interface BlogPost {
   lastUpdatedDate?: string;
   lastUpdatedIsoDate?: string;
   coverImage: string;
-  targetProductType: "planner" | "study-planner" | "ai" | "telegram-stars" | "telegram-premium" | "canva-pro" | "telegram-bot";
+  coverAlt?: string;
+  sources?: Array<{ label: string; url: string }>;
+  targetProductType: "planner" | "study-planner" | "ai" | "telegram-stars" | "telegram-premium" | "canva-pro" | "telegram-bot" | "subscription";
   targetProductSlug?: string;
   includeBotCollabBanner?: boolean;
   keywords: string[];
@@ -56,6 +60,7 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...LAUNCH_GUIDES,
   {
     slug: "flagship-ai-models-comparison",
     aliases: [

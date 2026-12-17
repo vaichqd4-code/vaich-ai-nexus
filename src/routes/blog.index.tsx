@@ -245,7 +245,7 @@ function BlogArchivePage() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-950">
                   <img
                     src={post.coverImage}
-                    alt={`تصویر جلد مقالهٔ ${post.title}`}
+                    alt={post.coverAlt ?? `تصویر جلد مقالهٔ ${post.title}`}
                     width={340}
                     height={212}
                     loading="lazy"
