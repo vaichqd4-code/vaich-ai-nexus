@@ -2997,6 +2997,28 @@ export function isMojibakeText(str?: string): boolean {
   return /[\u00C0-\u00FF]{2,}/.test(str);
 }
 
+function estimateEditorialReadTime(
+  title: string,
+  excerpt: string,
+  sections: BlogSection[],
+  takeaway: string,
+  faqs: { question: string; answer: string }[],
+): string {
+  const text = [title, excerpt, ...sections.flatMap((section) => [
+    section.heading,
+    ...section.paragraphs,
+    ...(section.bulletPoints ?? []),
+    section.table?.caption ?? "",
+    ...(section.table?.headers ?? []),
+    ...(section.table?.rows.flat() ?? []),
+  ]), takeaway, ...faqs.flatMap(({ question, answer }) => [question, answer])].join(" ");
+  const words = Array.from(new Intl.Segmenter("fa", { granularity: "word" }).segment(text))
+    .filter((part) => part.isWordLike).length;
+  // Editorial estimate for a tutorial with examples and a table, not a timed reading.
+  const minutes = Math.max(1, Math.ceil(words / 150));
+  return `حدود ${new Intl.NumberFormat("fa-IR").format(minutes)} دقیقه`;
+}
+
 export function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost[] {
   const map = new Map<string, BlogPost>();
   for (const b of base) {
@@ -3012,16 +3034,22 @@ export function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost
   return Array.from(map.values(), post => {
     const revision = getBlogEditorial(post.slug);
     if (!revision) return post;
+    const sections: BlogSection[] = [
+      { heading: "پاسخ کوتاه", paragraphs: [revision.answer] },
+      { heading: "چطور شروع کنیم؟", paragraphs: [], bulletPoints: revision.guidance },
+      ...(revision.additionalSections ?? []),
+    ];
+    const readTime = revision.additionalSections?.length
+      ? estimateEditorialReadTime(revision.title, revision.excerpt, sections, revision.takeaway, revision.faq)
+      : post.readTime;
     return {
       ...post,
+      readTime,
       title: revision.title,
       excerpt: revision.excerpt,
       lastUpdatedIsoDate: "2026-12-17",
       lastUpdatedDate: "۲۶ آذر ۱۴۰۵",
-      sections: [
-        { heading: "پاسخ کوتاه", paragraphs: [revision.answer] },
-        { heading: "چطور شروع کنیم؟", paragraphs: [], bulletPoints: revision.guidance },
-      ],
+      sections,
       conclusion: { heading: "جمع‌بندی", text: revision.takeaway },
       faqs: revision.faq,
     };
