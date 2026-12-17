@@ -77,8 +77,7 @@ export const Route = createFileRoute("/checkout/$slug")({
 
     const { product } = loaderData;
     const isLifetime = isProductLifetime(product);
-    const productCanonicalUrl = `https://vaich.ir/products/${product.slug}`;
-    const checkoutPageUrl = `https://vaich.ir/checkout/${product.slug}`;
+    const checkoutPageUrl = `https://vaich.ir/checkout/${encodeURIComponent(product.slug)}`;
     const title = isLifetime
       ? `پرداخت و دریافت مستقیم ${product.name} | وایچ`
       : `پرداخت و خرید آنلاین اشتراک ${product.name} (${product.duration || "قانونی"}) | وایچ`;
@@ -106,7 +105,7 @@ export const Route = createFileRoute("/checkout/$slug")({
         { name: "twitter:image", content: ogImg },
       ],
       links: [
-        { rel: "canonical", href: productCanonicalUrl },
+        { rel: "canonical", href: checkoutPageUrl },
       ],
     };
   },

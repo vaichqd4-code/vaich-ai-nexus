@@ -1,3 +1,7 @@
+import { getProductEditorial } from "@/data/productEditorial";
+import { ProductEditorialSection } from "@/components/product/ProductEditorialSection";
+import { absoluteSeoImage, ORGANIZATION_ID, seoText } from "@/lib/vaich-detail-seo";
+import { SITE_ORIGIN, breadcrumbSchema, jsonLdScript } from "@/lib/seo-pages";
 import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
 import { ProductRichContent } from "@/components/product/ProductRichContent";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -9,7 +13,7 @@ const FullscreenGalleryModal = lazy(() =>
     default: m.FullscreenGalleryModal,
   }))
 );
-import { ServiceIcon } from "@/components/brand/ServiceIcon";
+import { getProductLogo, ServiceIcon } from "@/components/brand/ServiceIcon";
 import { Section } from "@/components/layout/Section";
 import { NeonLink } from "@/components/ui/NeonButton";
 import {
@@ -87,302 +91,78 @@ export const Route = createFileRoute("/products/$slug")({
     if (!loaderData) {
       return { meta: [{ title: "محصول یافت نشد | VAICH" }, { name: "robots", content: "noindex" }] };
     }
-    const { product } = loaderData;
-    const isLifetime = isProductLifetime(product);
-    const isPlanner = product.slug.includes("planner");
-
-    let title: string;
-    let description: string;
-    let keywords: string;
-
-    if (product.slug === "chatgpt-plus") {
-      title = "خرید اکانت اختصاصی ChatGPT Plus | آفر ویژه ۵,۲۰۰,۰۰۰ تومان | VAICH";
-      description =
-        "خرید اشتراک قانونی و اختصاصی چت‌جی‌پی‌تی پلاس (ChatGPT Plus) ۱ ماهه با آفر ویژه ۵,۲۰۰,۰۰۰ تومان؛ دسترسی کامل به GPT-6.1 Sol، GPT-6 Astra، Codex و Canvas با فعال‌سازی امن و کاهش ریسک بن شدن در فروشگاه وایچ.";
-      keywords =
-        "خرید اکانت ChatGPT Plus, خرید چت جی پی تی پلاس, اکانت اختصاصی چت جی پی تی, قیمت ChatGPT Plus, خرید اشتراک OpenAI, اکانت اختصاصی جیمیل شخصی ChatGPT, وایچ";
-    } else if (product.slug === "gemini" || product.slug === "gemini-pro") {
-      title = `خرید اشتراک ${product.name} | Nano Banana 3، نئون، هیدروژن و Omni 1.2 Flash | VAICH`;
-      description =
-        "خرید قانونی اشتراک Google AI Pro (جمنای پرو) روی جیمیل شخصی؛ دسترسی کامل به مدل‌های جدید نانو بنانای سه (Nano Banana 3)، Gemini 4 Neon، Gemini 4 Hydrogen، اُمنی ۱.۲ فلش (Omni 1.2 Flash)، ۵ ترابایت Google One و Antigravity.";
-      keywords =
-        "خرید اشتراک Gemini Pro, خرید جمنای پرو, Nano Banana 3, Omni 1.2 Flash, Gemini 4 Hydrogen, Gemini 4 Neon, Google AI Pro, نانو بنانا سه, امنی ۱.۲ فلش, وایچ";
-    } else if (product.slug === "gemini-plus") {
-      title = "خرید اشتراک جمنای پلاس (Gemini Plus) ۶ ماهه فمیلی روی جیمیل شخصی | VAICH";
-      description =
-        "خرید اشتراک قانونی ۶ ماهه Gemini Plus با امکان افزودن ۵ کاربر (فمیلی)، دسترسی به مدل‌های جدید Nano Banana 3، نئون، هیدروژن و Omni 1.2 Flash در اکوسیستم گوگل وایچ.";
-      keywords =
-        "خرید Gemini Plus, خرید جمنای پلاس, اشتراک جمنای پلاس فمیلی, Nano Banana 3, Gemini 4, فضای ابری گوگل, وایچ";
-    } else if (product.slug === "claude") {
-      title = "خرید اکانت Claude Pro قانونی | Sonnet 5.5، Opus 5.5 و Claude Code | VAICH";
-      description =
-        "خرید اشتراک قانونی و اختصاصی Claude Pro روی ایمیل شخصی؛ دسترسی به Claude Sonnet 5.5، Opus 5.5، Haiku 5.5، پنجره ۱ میلیون توکنی، Artifacts و ابزار برنامه‌نویسی Claude Code در فروشگاه وایچ.";
-      keywords =
-        "خرید اکانت Claude Pro, خرید کلود پرو, قیمت اشتراک Claude Pro, Claude Sonnet 5.5, Claude Code, اکانت اختصاصی آنتروپیک, وایچ";
-    } else if (product.slug === "super-grok") {
-      title = "خرید اشتراک Super Grok سوپر گروک xAI | DeepSearch و تولید تصویر | VAICH";
-      description =
-        "خرید قانونی اکانت Super Grok (سوپر گروک xAI) روی جیمیل شخصی یا اکانت آماده؛ دسترسی کامل به مدل‌های استدلالی Grok Think، جستجوی زنده DeepSearch و تولید تصویر پیشرفته با تحویل سریع در وایچ.";
-      keywords =
-        "خرید اشتراک Super Grok, خرید اکانت سوپر گروک, قیمت Super Grok, Grok Think, DeepSearch xAI, اکانت گروک پرمیوم, وایچ";
-    } else if (product.slug === "telegram-premium") {
-      title = "خرید اشتراک تلگرام پرمیوم (۱ تا ۱۲ ماهه) | گیفت رسمی بدون رمز | VAICH";
-      description =
-        "خرید قانونی و فوری اشتراک تلگرام پرمیوم (Telegram Premium) ۱، ۳، ۶ و ۱۲ ماهه از طریق گیفت رسمی تلگرام صرفاً با آیدی (@Username) بدون نیاز به رمز عبور و با ضمانت کامل در فروشگاه وایچ.";
-      keywords =
-        "خرید تلگرام پرمیوم, خرید اشتراک تلگرام پرمیوم, تلگرام پرمیوم گیفتی, خرید Telegram Premium بدون رمز, قیمت تلگرام پرمیوم, تلگرام پرمیوم ۱ ماهه, تلگرام پرمیوم ۳ ماهه, تلگرام پرمیوم ۶ ماهه, تلگرام پرمیوم یک ساله, وایچ";
-    } else if (product.slug === "telegram-stars") {
-      title = "خرید استارز تلگرام (Telegram Stars) | شارژ فوری با آیدی | VAICH";
-      description =
-        "خرید و شارژ مستقیم و فوری استارز تلگرام (۱۰۰ تا ۱۰,۰۰۰ استارز) بدون نیاز به رمز عبور و کارت بانکی خارجی؛ مناسب خرید گیفت‌های کلکسیونی تلگرام، ربات‌ها و مینی‌اپ‌ها در وایچ.";
-      keywords =
-        "خرید استارز تلگرام, قیمت استارز تلگرام, خرید Telegram Stars, شارژ فوری استارز تلگرام, خرید گیفت تلگرام, خرید ۱۰۰ استارز, خرید ۵۰۰ استارز, خرید ۱۰۰۰ استارز تلگرام, وایچ";
-    } else if (product.slug === "canva-pro") {
-      title = "خرید اشتراک کانوا پرو (Canva Pro) روی ایمیل شخصی | تحویل فوری | VAICH";
-      description =
-        "خرید اشتراک قانونی کانوا پرو (Canva Pro) ۱ تا ۶ ماهه با دعوت تیمی رسمی روی ایمیل شخصی شما، دسترسی کامل به Magic Studio، حذف پس‌زمینه، کیت برند و فونت فارسی در فروشگاه وایچ.";
-      keywords =
-        "خرید کانوا پرو, خرید اشتراک Canva Pro, اکانت کانوا پرو قانونی, قیمت کانوا پرو, کانوا پرو روی ایمیل شخصی, کانوا پرو فمیلی, ابزار هوش مصنوعی کانوا, وایچ";
-    } else if (product.slug === "vaich-life-planner") {
-      title = "خرید پلنر دیجیتال فارسی وایچ (Life Planner) | پلنر مدیریت زندگی گوگل‌شیت | VAICH";
-      description =
-        "خرید پلنر دیجیتال فارسی وایچ (Life Planner) مبتنی بر گوگل‌شیت؛ برنامه‌ریزی روزانه، ردیاب عادت‌ها، پلنر مالی و هدف‌گذاری با دسترسی دائمی، نسخه‌های دوبعدی و سه‌بعدی بدون اشتراک ماهانه.";
-      keywords =
-        "خرید پلنر دیجیتال فارسی, پلنر مدیریت زندگی گوگل‌شیت, برنامه‌ریزی روزانه و ردیابی عادت‌ها, پلنر مالی و هدف‌گذاری, پلنر لایف‌استایل وایچ, وایچ";
-    } else if (product.slug === "vaich-study-planner") {
-      title = "خرید پلنر تحصیلی وایچ | باغچه رشد مطالعه و برنامه‌ریزی هوشمند گوگل‌شیت | VAICH";
-      description =
-        "خرید پلنر دیجیتال تحصیلی وایچ (نسخه جامع و همه‌کاره مبتنی بر گوگل‌شیت)؛ مجهز به باغچه رشد مطالعه، جدول ۲۰ عادت ۳۱ روزه، بودجه‌بندی دروس، کارنامه تحلیل آزمون و فایل صوتی راهنما با دسترسی دائمی.";
-      keywords =
-        "خرید پلنر دیجیتال فارسی, پلنر تحصیلی وایچ, پلنر مطالعاتی گوگل‌شیت, باغچه رشد مطالعه, پلنر کنکور و دانشگاه, جدول برنامه‌ریزی مطالعه, وایچ";
-    } else if (isLifetime) {
-      title = isPlanner
-        ? `خرید ${product.name} | پلنر برنامه‌ریزی هوشمند گوگل‌شیت | VAICH`
-        : `خرید ${product.name} | دسترسی دائمی بدون اشتراک | VAICH`;
-      description = isPlanner
-        ? `خرید آنلاین ${product.name} در گوگل‌شیت با ردیاب عادات ماهانه، نمودارهای تحلیلی، نسخه‌های دوبعدی و سه‌بعدی و تحویل آنی بدون نیاز به اشتراک ماهانه.`
-        : `خرید آنلاین و دسترسی دائمی ${product.name} با تحویل فوری، گارانتی اصالت فایل‌ها و بدون نیاز به تمدید ماهانه در وایچ.`;
-      keywords = `خرید ${product.name}, پلنر دیجیتال, پلنر گوگل‌شیت, ردیاب عادات فارسی, وایچ`;
-    } else {
-      title = `خرید اشتراک ${product.name} (${product.duration || "قانونی"}) | VAICH`;
-      description = `خرید آنلاین و قانونی اشتراک ${product.name} با تحویل سریع، ضمانت فعال‌سازی قانونی و پشتیبانی تخصصی راه‌اندازی در فروشگاه وایچ.`;
-      keywords = `خرید ${product.name}, خرید اشتراک ${product.name}, قیمت ${product.name}, اشتراک هوش مصنوعی, وایچ`;
-    }
-
-    const canonicalUrl = `https://vaich.ir/products/${product.slug}`;
-
-    const breadcrumbLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "صفحه اصلی",
-          item: "https://vaich.ir",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "محصولات و خدمات",
-          item: "https://vaich.ir/products",
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: product.name,
-          item: canonicalUrl,
-        },
-      ],
-    };
-
-    const ogImg = product.iconUrl
-      ? (product.iconUrl.startsWith("http") ? product.iconUrl : `https://vaich.ir${product.iconUrl.split("?")[0]}`)
-      : "https://vaich.ir/vaich-logo.png";
-
+    const product: Product = loaderData.product;
+    const name = product.name.replace(/^خرید\s+/, "").replace(/\s*\(/g, " (");
+    const seoName = product.slug === "vaich-life-planner" ? "پلنر لایف‌استایل وایچ" : name;
+    const editorial = getProductEditorial(product.slug);
+    const title = `${editorial?.title ?? seoText(`خرید ${seoName}`, 57)} | وایچ`;
+    const description = editorial?.description ?? seoText(product.description || `پلن‌ها و قیمت ${name} را در فروشگاه وایچ بررسی کنید.`, 155);
+    const href = `/products/${encodeURIComponent(product.slug)}`;
+    const canonicalUrl = SITE_ORIGIN + href;
+    const breadcrumbLd = breadcrumbSchema([
+      { name: "محصولات و خدمات", href: "/products" },
+      { name: product.name, href },
+    ]);
+    const images = [...new Set([...(product.enableFullscreenGallery ? (product.gallery ?? []) : []), getProductLogo(product.slug, product.iconUrl)].flatMap((path) => {
+      const url = absoluteSeoImage(path);
+      return url ? [url] : [];
+    }))];
+    const ogImg = images[0] ?? `${SITE_ORIGIN}/vaich-logo.png`;
     const pricing = getProductPricingSummary(product);
-    const brandName = product.slug.includes("chatgpt")
-      ? "OpenAI"
-      : product.slug.includes("claude")
-        ? "Anthropic"
-        : product.slug.includes("grok")
-          ? "xAI"
-          : product.slug.includes("higgsfield")
-            ? "Higgsfield AI"
-            : product.slug.includes("capcut")
-              ? "CapCut"
-              : product.slug.includes("netflix")
-                ? "Netflix"
-                : product.slug.includes("spotify")
-                  ? "Spotify"
-                  : product.slug.includes("gemini")
-                    ? "Google"
-                    : product.slug.includes("telegram")
-                      ? "Telegram"
-                      : product.slug.includes("canva")
-                        ? "Canva"
-                        : "VAICH";
-
-    const approvedReviews = Array.isArray(product.reviews)
-      ? product.reviews.filter((r) => r.status !== "pending")
-      : [];
-    const schemaReviewCount = Math.max(product.reviewCount || 0, approvedReviews.length);
-
-    const merchantReturnPolicy = {
-      "@type": "MerchantReturnPolicy",
-      applicableCountry: "IR",
-      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: 7,
-      returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/FreeReturn",
-    };
-
-    const digitalShippingDetails = {
-      "@type": "OfferShippingDetails",
-      shippingRate: {
-        "@type": "MonetaryAmount",
-        value: "0",
-        currency: "IRR",
-      },
-      shippingDestination: {
-        "@type": "DefinedRegion",
-        addressCountry: "IR",
-      },
-      deliveryTime: {
-        "@type": "ShippingDeliveryTime",
-        handlingTime: {
-          "@type": "QuantitativeValue",
-          minValue: 0,
-          maxValue: 0,
-          unitCode: "DAY",
-        },
-        transitTime: {
-          "@type": "QuantitativeValue",
-          minValue: 0,
-          maxValue: 1,
-          unitCode: "DAY",
-        },
-      },
-    };
-
-    const productLd: Record<string, any> = {
+    const variants = product.variants ?? [];
+    const makeOffer = (price: number, inStock: boolean, name?: string) => ({
+      "@type": "Offer",
+      url: canonicalUrl,
+      ...(name ? { name } : {}),
+      priceCurrency: "IRR",
+      price: String(Math.round(price * 10)),
+      availability: `https://schema.org/${inStock ? "InStock" : "OutOfStock"}`,
+      seller: { "@id": ORGANIZATION_ID },
+    });
+    const hasPrice = (price: number) => Number.isFinite(price) && price > 0;
+    const offers = variants.length > 0 ? variants.flatMap((variant) =>
+      hasPrice(variant.price) ? [makeOffer(variant.price,
+        product.inStock !== false && variant.inStock !== false,
+        [variant.option1, variant.option2].filter(Boolean).join("، "),
+      )] : [],
+    ) : hasPrice(product.price) ? [makeOffer(product.price, !pricing.isOutOfStock)] : [];
+    const productLd = {
       "@context": "https://schema.org",
       "@type": "Product",
+      "@id": `${canonicalUrl}#product`,
+      url: canonicalUrl,
       name: product.name,
-      description,
-      image: ogImg,
+      description: editorial?.lead ?? (product.description || description),
+      ...(images.length ? { image: images } : {}),
       sku: product.slug,
-      brand: { "@type": "Brand", name: brandName },
-      offers: pricing.isRange
-        ? {
-            "@type": "AggregateOffer",
-            url: canonicalUrl,
-            priceCurrency: "IRR",
-            lowPrice: String(Math.round(pricing.minPrice * 10)),
-            highPrice: String(Math.round(pricing.maxPrice * 10)),
-            offerCount: String(pricing.activeVariantsCount || product.variants?.length || 1),
-            validFrom: product.slug === "vaich-study-planner" ? "2026-11-27T00:00:00+03:30" : "2026-01-01T00:00:00+03:30",
-            priceValidUntil: "2027-12-31",
-            availability: pricing.isOutOfStock
-              ? "https://schema.org/OutOfStock"
-              : "https://schema.org/InStock",
-            hasMerchantReturnPolicy: merchantReturnPolicy,
-            shippingDetails: digitalShippingDetails,
-          }
-        : {
-            "@type": "Offer",
-            url: canonicalUrl,
-            priceCurrency: "IRR",
-            price: String(Math.round(pricing.minPrice * 10)),
-            validFrom: product.slug === "vaich-study-planner" ? "2026-11-27T00:00:00+03:30" : "2026-01-01T00:00:00+03:30",
-            priceValidUntil: "2027-12-31",
-            availability: pricing.isOutOfStock
-              ? "https://schema.org/OutOfStock"
-              : "https://schema.org/InStock",
-            itemCondition: "https://schema.org/NewCondition",
-            hasMerchantReturnPolicy: merchantReturnPolicy,
-            shippingDetails: digitalShippingDetails,
-          },
+      ...(offers.length ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
     };
 
-    if (schemaReviewCount > 0) {
-      productLd.aggregateRating = {
-        "@type": "AggregateRating",
-        ratingValue: String(product.rating || 5),
-        reviewCount: String(schemaReviewCount),
-        ratingCount: String(schemaReviewCount),
-        bestRating: "5",
-        worstRating: "1",
-      };
-    }
-
-    if (approvedReviews.length > 0) {
-      productLd.review = approvedReviews.slice(0, 5).map((r) => ({
-        "@type": "Review",
-        author: {
-          "@type": "Person",
-          name: r.author || "کاربر وایچ",
-        },
-        datePublished: (r.createdAt || "2026-11-28").split("T")[0],
-        reviewBody: r.comment,
-        reviewRating: {
-          "@type": "Rating",
-          ratingValue: String(r.rating || 5),
-          bestRating: "5",
-          worstRating: "1",
-        },
-        ...(r.adminReply
-          ? {
-              comment: {
-                "@type": "Comment",
-                text: r.adminReply,
-                author: {
-                  "@type": "Organization",
-                  name: "پشتیبانی وایچ (VAICH)",
-                },
-              },
-            }
-          : {}),
-      }));
-    }
-
-    const faqTab = product.customTabs?.find(
-      (t) => t.title.includes("سوال") || t.title.includes("پرسش"),
-    );
-    const faqEntities = faqTab
-      ? faqTab.content
-          .split(/\n\s*\n/)
-          .map((b) => b.trim().split("\n").map((l) => l.trim()).filter(Boolean))
-          .filter((lines) => lines.length >= 2)
-          .map((lines) => ({
-            "@type": "Question",
-            name: lines[0],
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: lines.slice(1).join(" "),
-            },
-          }))
-      : [];
+    const faqEntities = editorial?.faq.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })) ?? [];
 
     const scripts: Array<{ type: string; children: string }> = [
       {
         type: "application/ld+json",
-        children: JSON.stringify(breadcrumbLd),
+        children: jsonLdScript(breadcrumbLd).children,
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify(productLd),
+        children: jsonLdScript(productLd).children,
       },
     ];
 
     if (faqEntities.length > 0) {
       scripts.push({
         type: "application/ld+json",
-        children: JSON.stringify({
+        children: jsonLdScript({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: faqEntities,
-        }),
+        }).children,
       });
     }
 
@@ -390,24 +170,27 @@ export const Route = createFileRoute("/products/$slug")({
       meta: [
         { title },
         { name: "description", content: description },
-        { name: "keywords", content: keywords },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: canonicalUrl },
         { property: "og:type", content: "product" },
         { property: "og:image", content: ogImg },
+        { property: "og:image:alt", content: product.name },
         { name: "product_id", content: product.slug },
         { name: "product_name", content: product.name },
         { name: "product_price", content: String(Math.round(pricing.minPrice || product.price || 0)) },
         { name: "product_old_price", content: String(Math.round(pricing.singleOriginalPrice || product.originalPrice || pricing.minPrice || product.price || 0)) },
         { name: "availability", content: pricing.isOutOfStock ? "outofstock" : "instock" },
-        { property: "product:price:amount", content: String(Math.round(pricing.minPrice || product.price || 0)) },
-        { property: "product:price:currency", content: "IRT" },
+        ...(hasPrice(pricing.minPrice || product.price) ? [
+          { property: "product:price:amount", content: String(Math.round((pricing.minPrice || product.price) * 10)) },
+          { property: "product:price:currency", content: "IRR" },
+        ] : []),
         { property: "product:availability", content: pricing.isOutOfStock ? "out of stock" : "instock" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
         { name: "twitter:image", content: ogImg },
+        { name: "twitter:image:alt", content: product.name },
       ],
       links: [
         { rel: "canonical", href: canonicalUrl },
@@ -553,6 +336,7 @@ function ProductDetail() {
       : undefined;
   const showOption1Dropdown = option1List.length >= 2;
   const showOption2Dropdown = option2List.length >= 2;
+  const editorial = getProductEditorial(product.slug);
   const safeTitle = formatRtlSafeTitle(product.name);
 
   // Reviews state with live server sync + author pending fallback
@@ -724,7 +508,7 @@ function ProductDetail() {
                     >
                       <img
                         src={galleryImages[activeGalleryIdx] || galleryImages[0]}
-                        alt={product.name}
+                        alt={`تصویر ${product.name}`}
                         width={112}
                         height={112}
                         decoding="async"
@@ -759,7 +543,7 @@ function ProductDetail() {
                                   : "border-border/70 opacity-60 hover:opacity-100"
                               )}
                             >
-                              <img src={imgSrc} alt={`${product.name} ${idx + 1}`} className="h-full w-full object-cover" />
+                              <img src={imgSrc} alt={`نمای ${toPersianDigits(String(idx + 1))} از ${product.name}`} className="h-full w-full object-cover" />
                             </button>
                           ))}
                         </div>
@@ -771,6 +555,7 @@ function ProductDetail() {
                   <div className="relative shrink-0">
                     <ServiceIcon
                       slug={product.slug}
+                      alt={`نشان ${product.name}`}
                       {...(product.iconUrl ? { iconUrl: product.iconUrl } : {})}
                       {...(product.imageFit ? { imageFit: product.imageFit } : {})}
                       className="h-24 w-24 sm:h-28 sm:w-28 aspect-square rounded-2xl sm:rounded-3xl border border-border/90 shadow-md bg-secondary/60"
@@ -792,7 +577,7 @@ function ProductDetail() {
                       style={{ unicodeBidi: "isolate" }}
                       className="text-xl sm:text-3xl font-extrabold text-foreground break-words"
                     >
-                      {safeTitle}
+                      {editorial?.primary ?? safeTitle}
                     </h1>
                     {product.badge && (
                       <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold text-white shadow-xs", badgeClass)}>
@@ -835,7 +620,7 @@ function ProductDetail() {
                     )}
                   </div>
 
-                  <p className="mt-2.5 text-sm leading-7 text-muted-foreground break-words">{product.description}</p>
+                  <p className="mt-2.5 text-sm leading-7 text-muted-foreground break-words">{editorial?.lead ?? product.description}</p>
                 </div>
               </div>
 
@@ -1177,7 +962,7 @@ function ProductDetail() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />
-                  <span>تحویل قانونی روی ایمیل</span>
+                  <span>شرایط تحویل طبق پلن</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
@@ -1187,15 +972,18 @@ function ProductDetail() {
             </aside>
           </div>
 
-          {/* Horizontal Tabs: Product Details, Comparison, Warranty & FAQ */}
-          <ProductRichContent
-            product={product}
-            isPlanner={isPlanner}
-            isLifetime={isLifetime}
-            selectedPrice={displayPrice}
-            selectedVariantId={activeVariant?.id}
-            selectedOutOfStock={isPurchaseDisabled}
-          />
+          {/* Editorial comparison and FAQ. Keep explicit catalog tabs if configured. */}
+          {editorial && <ProductEditorialSection entry={editorial} slug={product.slug} />}
+          {(!editorial || Boolean(product.customTabs?.length)) && (
+            <ProductRichContent
+              product={product}
+              isPlanner={isPlanner}
+              isLifetime={isLifetime}
+              selectedPrice={displayPrice}
+              selectedVariantId={activeVariant?.id}
+              selectedOutOfStock={isPurchaseDisabled}
+            />
+          )}
 
           {/* Customer Reviews & Google Rating Section */}
           <section className="mt-12 border-t border-border/80 pt-8">
@@ -1246,7 +1034,7 @@ function ProductDetail() {
                             </div>
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                <h4 className="text-xs font-bold text-foreground truncate">{rev.author}</h4>
+                                <p className="text-xs font-bold text-foreground truncate">{rev.author}</p>
                                 {rev.verified && (
                                   <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-bold text-emerald-400 border border-emerald-500/20 shrink-0">
                                     <CheckCircle2 className="h-3 w-3" />
@@ -1318,10 +1106,10 @@ function ProductDetail() {
 
               {/* Submit Review Form */}
               <div className="rounded-3xl border border-border bg-card/60 p-5 shadow-md h-fit">
-                <h3 className="text-sm font-bold flex items-center gap-2 text-foreground">
+                <p className="text-sm font-bold flex items-center gap-2 text-foreground">
                   <MessageSquarePlus className="h-4 w-4 text-primary" />
                   ثبت دیدگاه و امتیاز شما
-                </h3>
+                </p>
                 <p className="mt-1 text-[11px] text-muted-foreground">
                   بدون نیاز به ثبت‌نام یا شماره تلفن، نظر خود را برای این محصول بنویسید.
                 </p>

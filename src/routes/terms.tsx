@@ -1,28 +1,20 @@
+import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
+import { breadcrumbSchema, jsonLdScript, pageHead } from "@/lib/seo-pages";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Section } from "@/components/layout/Section";
 import { ShieldCheck, ArrowLeft } from "lucide-react";
 
+const crumbs = [{ name: "قوانین و بازگشت وجه", href: "/terms" }];
+
 export const Route = createFileRoute("/terms")({
   head: () => ({
-    meta: [
-      { title: "قوانین و مقررات خرید و رویه بازگشت وجه | VAICH" },
-      {
-        name: "description",
-        content: "قوانین رسمی خرید، رویه شفاف بازگشت وجه مطابق مواد ۳۷ و ۳۸ قانون تجارت الکترونیک، شرایط ضمانت فعال‌سازی اکانت‌های هوش مصنوعی و حل اختلاف در فروشگاه وایچ.",
-      },
-      { property: "og:title", content: "قوانین، مقررات و رویه بازگشت وجه | VAICH" },
-      {
-        property: "og:description",
-        content: "شرایط خرید، ضمانت سلامت فعال‌سازی اولیه و رویه قانونی بازگشت وجه در فروشگاه VAICH.",
-      },
-      { property: "og:url", content: "https://vaich.ir/terms" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://vaich.ir/terms" },
-    ],
+    ...pageHead("/terms", "قوانین خرید و بازگشت وجه | وایچ", "شرایط ثبت سفارش، ضمانت فعال‌سازی و رویهٔ درخواست بازگشت وجه و رسیدگی به اختلاف در فروشگاه وایچ."),
+    scripts: [jsonLdScript(breadcrumbSchema(crumbs))],
   }),
   component: () => (
-    <Section className="aurora" title="قوانین، مقررات و رویه بازگشت وجه VAICH">
+    <>
+    <PageBreadcrumbs crumbs={crumbs} />
+    <Section titleAs="h1" className="aurora" title="قوانین، مقررات و رویه بازگشت وجه VAICH">
       <div className="glass-panel space-y-6 rounded-4xl p-6 text-sm leading-8 text-muted-foreground sm:p-10">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3 text-xs">
           <span className="font-semibold text-foreground">قوانین و رویه تجارت الکترونیک</span>
@@ -148,5 +140,6 @@ export const Route = createFileRoute("/terms")({
         </div>
       </div>
     </Section>
+    </>
   ),
 });

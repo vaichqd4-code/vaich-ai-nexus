@@ -1,3 +1,5 @@
+import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
+import { breadcrumbSchema, jsonLdScript, pageHead } from "@/lib/seo-pages";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Sparkles, Headphones, MessageCircle, ShieldAlert, CheckCircle2, Search, FileText } from "lucide-react";
@@ -5,21 +7,12 @@ import { Section } from "@/components/layout/Section";
 import { NeonButton } from "@/components/ui/NeonButton";
 import { Faq } from "@/components/sections/Faq";
 
+const crumbs = [{ name: "پشتیبانی", href: "/support" }];
+
 export const Route = createFileRoute("/support")({
   head: () => ({
-    meta: [
-      { title: "پشتیبانی و سامانه رسیدگی به شکایات | VAICH" },
-      {
-        name: "description",
-        content: "پشتیبانی ۲۴ ساعته، مشاوره خرید و سامانه رسمی ثبت و پیگیری آنلاین شکایات و پیشنهادات وایچ مطابق ماده ۲۵ قانون تجارت الکترونیک با پاسخگویی کمتر از ۴۸ ساعت.",
-      },
-      { property: "og:title", content: "پشتیبانی و سامانه رسیدگی به شکایات | VAICH" },
-      { property: "og:description", content: "تیم پشتیبانی VAICH به صورت ۲۴ ساعته در تلگرام و گفت‌وگوی آنلاین آماده پاسخگویی است." },
-      { property: "og:url", content: "https://vaich.ir/support" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://vaich.ir/support" },
-    ],
+    ...pageHead("/support", "پشتیبانی و پیگیری شکایات | وایچ", "راه‌های تماس با پشتیبانی، دریافت مشاورهٔ خرید و ثبت و پیگیری شکایت یا پیشنهاد در فروشگاه وایچ."),
+    scripts: [jsonLdScript(breadcrumbSchema(crumbs))],
   }),
   component: SupportPage,
 });
@@ -124,6 +117,7 @@ function SupportPage() {
 
   return (
     <>
+      <PageBreadcrumbs crumbs={crumbs} />
       <Section
         className="aurora"
         title="پشتیبانی و ارتباط با کارشناسان"
@@ -136,9 +130,9 @@ function SupportPage() {
             <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-primary/20 text-primary border border-primary/40">
               <Sparkles className="h-6 w-6 animate-pulse" />
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-foreground">
+            <h2 className="text-lg sm:text-xl font-bold text-foreground">
               گفت‌وگوی آنلاین ۲۴ ساعته با هوش مصنوعی VAICH
-            </h3>
+            </h2>
             <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-lg mx-auto">
               برای دریافت مشاوره آنی، مقایسه محصولات، استعلام قیمت‌ها یا پیگیری سفارش، گفت‌وگوی هوشمند را باز کنید.
             </p>

@@ -1,6 +1,11 @@
+import { getBlogEditorial } from "@/data/blogEditorial";
+import { getRelatedArticleSlugs } from "@/data/internalLinksMap";
+import { absoluteSeoImage, ORGANIZATION_ID, seoText } from "@/lib/vaich-detail-seo";
+import { SITE_ORIGIN, breadcrumbSchema, jsonLdScript } from "@/lib/seo-pages";
+import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { getBlogPostBySlug, getRelatedBlogPosts, useBlogPosts, type BlogPost } from "@/lib/blog-data";
+import { BLOG_POSTS, mergeBlogPosts, getBlogPostBySlug, useBlogPosts, type BlogPost } from "@/lib/blog-data";
 import { BlogCoverGraphic } from "@/components/blog/BlogCoverGraphic";
 import { ServiceIcon } from "@/components/brand/ServiceIcon";
 import { useDynamicProducts, type InArticleBannerConfig } from "@/lib/products";
@@ -24,9 +29,16 @@ import {
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
+function authorName(post: BlogPost): string | undefined {
+  const name = post.author?.name?.trim();
+  return name === "Younes Hayati" ? "یونس حیاتی" : name || undefined;
+}
+
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const post = getBlogPostBySlug(params.slug);
+  loader: async ({ params }) => {
+    const config = await getLiveSiteConfigFn();
+    const posts = mergeBlogPosts(BLOG_POSTS, config.blogPosts ?? []);
+    const post = getBlogPostBySlug(params.slug, posts);
     if (!post) {
       throw notFound();
     }
@@ -37,7 +49,7 @@ export const Route = createFileRoute("/blog/$slug")({
         statusCode: 301,
       });
     }
-    return { post };
+    return { post, posts };
   },
   head: ({ loaderData }) => {
     const post = loaderData?.post;
@@ -50,80 +62,47 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
 
-    const coverImgUrl = post.coverImage.startsWith("http")
-      ? post.coverImage
-      : `https://vaich.ir${post.coverImage.startsWith("/") ? "" : "/"}${post.coverImage}`;
-    const metaDesc = post.excerpt.length > 155 ? `${post.excerpt.slice(0, 152)}...` : post.excerpt;
-
+    const href = `/blog/${encodeURIComponent(post.slug)}`;
+    const canonicalUrl = SITE_ORIGIN + href;
+    const image = absoluteSeoImage(post.coverImage);
+    const ogImage = image ?? `${SITE_ORIGIN}/vaich-logo.png`;
+    const title = `${seoText(post.title, 56)} | مجلهٔ وایچ`;
+    const metaDesc = seoText(post.excerpt, 155);
+    const author = authorName(post);
     const jsonLd = {
       "@context": "https://schema.org",
-      "@type": "Article",
+      "@type": "BlogPosting",
+      "@id": `${canonicalUrl}#article`,
       headline: post.title,
-      description: metaDesc,
-      image: coverImgUrl,
+      description: post.excerpt,
+      ...(image ? { image } : {}),
       datePublished: post.publishIsoDate,
-      dateModified: (post as any).lastUpdatedIsoDate || post.publishIsoDate,
-      author: {
-        "@type": "Person",
-        name: "یونس حیاتی",
-        jobTitle: "موسس وایچ و کارشناس بهره‌وری دیجیتال",
-        url: "https://vaich.ir",
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "VAICH",
-        url: "https://vaich.ir",
-        logo: {
-          "@type": "ImageObject",
-          url: "https://vaich.ir/vaich-logo.png",
-        },
-      },
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": `https://vaich.ir/blog/${post.slug}`,
-      },
+      dateModified: post.lastUpdatedIsoDate,
+      ...(author ? { author: { "@type": "Person", name: author } } : {}),
+      publisher: { "@id": ORGANIZATION_ID },
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+      inLanguage: "fa-IR",
     };
-
-    const breadcrumbLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "صفحه اصلی",
-          item: "https://vaich.ir",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "مجله و مقالات",
-          item: "https://vaich.ir/blog",
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: post.title,
-          item: `https://vaich.ir/blog/${post.slug}`,
-        },
-      ],
-    };
+    const breadcrumbLd = breadcrumbSchema([
+      { name: "مجله و آموزش‌ها", href: "/blog" },
+      { name: post.title, href },
+    ]);
 
     const scripts: Array<{ type: string; children: string }> = [
       {
         type: "application/ld+json",
-        children: JSON.stringify(jsonLd),
+        children: jsonLdScript(jsonLd).children,
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify(breadcrumbLd),
+        children: jsonLdScript(breadcrumbLd).children,
       },
     ];
 
     if (Array.isArray((post as any).faqs) && (post as any).faqs.length > 0) {
       scripts.push({
         type: "application/ld+json",
-        children: JSON.stringify({
+        children: jsonLdScript({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: (post as any).faqs.map((f: { question: string; answer: string }) => ({
@@ -134,30 +113,32 @@ export const Route = createFileRoute("/blog/$slug")({
               text: f.answer,
             },
           })),
-        }),
+        }).children,
       });
     }
 
     return {
       meta: [
-        { title: `${post.title} | مجله وایچ` },
+        { title },
         { name: "description", content: metaDesc },
         ...(post.keywords && post.keywords.length > 0
           ? [{ name: "keywords", content: post.keywords.join(", ") }]
           : []),
-        { name: "author", content: "یونس حیاتی" },
-        { property: "og:title", content: post.title },
+        ...(author ? [{ name: "author", content: author }] : []),
+        { property: "og:title", content: title },
         { property: "og:description", content: metaDesc },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `https://vaich.ir/blog/${post.slug}` },
-        { property: "og:image", content: coverImgUrl },
+        { property: "og:url", content: canonicalUrl },
+        { property: "og:image", content: ogImage },
+        { property: "og:image:alt", content: post.title },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: post.title },
+        { name: "twitter:title", content: title },
         { name: "twitter:description", content: metaDesc },
-        { name: "twitter:image", content: coverImgUrl },
+        { name: "twitter:image", content: ogImage },
+        { name: "twitter:image:alt", content: post.title },
       ],
       links: [
-        { rel: "canonical", href: `https://vaich.ir/blog/${post.slug}` },
+        { rel: "canonical", href: canonicalUrl },
       ],
       scripts,
     };
@@ -204,9 +185,13 @@ function renderWithInternalLinks(text: string, linkedSet: Set<string>) {
 }
 
 function BlogPostPage() {
-  const { post } = Route.useLoaderData();
-  const allPosts = useBlogPosts();
-  const relatedPosts = getRelatedBlogPosts(post.slug, 3, allPosts);
+  const { post, posts } = Route.useLoaderData();
+  const allPosts = useBlogPosts(posts);
+  const relatedPosts = getRelatedArticleSlugs(post.slug).flatMap(slug => {
+    const related = allPosts.find(item => item.slug === slug);
+    return related ? [related] : [];
+  });
+  const revision = getBlogEditorial(post.slug);
   const [copied, setCopied] = useState(false);
   const { inArticleBanner } = useDynamicProducts();
   const linkedTargets = new Set<string>();
@@ -225,7 +210,7 @@ function BlogPostPage() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav
-          aria-label="Breadcrumb"
+          aria-label="مسیر راهنما"
           className="mb-6 flex items-center gap-2 text-xs sm:text-sm text-muted-foreground"
         >
           <Link to="/" className="hover:text-primary transition-colors">
@@ -241,6 +226,7 @@ function BlogPostPage() {
           </span>
         </nav>
 
+        <article>
         {/* Article Header */}
         <header className="mb-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -301,7 +287,7 @@ function BlogPostPage() {
         <div className="mb-10 overflow-hidden rounded-3xl border border-border/80 bg-neutral-950 shadow-xl aspect-[16/9] w-full relative">
           <img
             src={post.coverImage.includes("?") ? post.coverImage : `${post.coverImage}?v=20261113`}
-            alt={post.title}
+            alt={`تصویر جلد مقالهٔ ${post.title}`}
             width={1200}
             height={675}
             loading="eager"
@@ -320,8 +306,8 @@ function BlogPostPage() {
         </div>
 
         {/* Article Body with High Readability Contrast */}
-        <article className="blog-article-body space-y-10 leading-relaxed text-sm sm:text-base">
-          {post.sections.length > 2 && (
+        <div className="blog-article-body space-y-10 leading-relaxed text-sm sm:text-base">
+          {post.sections.length > 1 && (
             <nav
               aria-label="فهرست مطالب"
               className="rounded-2xl border border-border/80 bg-card/60 p-4 sm:p-5 space-y-2.5"
@@ -425,15 +411,26 @@ function BlogPostPage() {
 
           {/* Conclusion */}
           <div className="rounded-3xl border border-border/80 bg-card/70 p-6 sm:p-8 backdrop-blur-md space-y-3">
-            <h3 className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
               <span>{post.conclusion.heading}</span>
-            </h3>
+            </h2>
             <p className="text-sm text-slate-900 dark:text-slate-100 leading-relaxed">
               {post.conclusion.text}
             </p>
           </div>
 
+          {revision && (
+            <section aria-labelledby="article-sources" className="space-y-2">
+              <h2 id="article-sources" className="text-base font-bold text-foreground">منابع و مطالعهٔ بیشتر</h2>
+              <ul className="list-disc space-y-1 ps-5">
+                {revision.sources.map(source => (
+                  <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer"
+                    className="text-primary underline underline-offset-4">{source.label}</a></li>
+                ))}
+              </ul>
+            </section>
+          )}
           {/* FAQ Section (matched with FAQPage Schema) */}
           {Array.isArray((post as any).faqs) && (post as any).faqs.length > 0 && (
             <section className="rounded-3xl border border-border/80 bg-card/50 p-5 sm:p-7 space-y-4">
@@ -462,9 +459,14 @@ function BlogPostPage() {
 
           {/* Minimal, Discreet Author Signature as Requested */}
           <div className="mt-8 pt-4 border-t border-border/50 text-[12px] text-slate-500 dark:text-slate-400 font-medium text-center sm:text-right">
-            نویسنده: یونس حیاتی
+            {authorName(post) && `نویسنده: ${authorName(post)}`}
           </div>
-          <RelatedLinksModule currentPath={`/blog/${post.slug}`} />
+          <RelatedLinksModule
+            currentPath={`/blog/${post.slug}`}
+            title="محصولات مرتبط با این راهنما"
+            preferredProduct={post.targetProductType === "telegram-bot" ? undefined : post.targetProductSlug}
+          />
+        </div>
         </article>
 
         {/* Bottom CTA Banner (Shown only when Bot Banner isn't already displayed at the end) */}
@@ -488,9 +490,9 @@ function BlogPostPage() {
                         <span className="inline-block rounded-md bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-bold text-purple-600 dark:text-purple-400">
                           پیشنهاد مکمل برای نظم جامع زندگی
                         </span>
-                        <h4 className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-purple-500 transition-colors">
+                        <p className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-purple-500 transition-colors">
                           پلنر لایف‌استایل سه‌بعدی وایچ (مدیریت عادت، مالی و اهداف)
-                        </h4>
+                        </p>
                         <p className="text-xs text-muted-foreground leading-6 line-clamp-2">
                           اگر در کنار برنامه‌ریزی مطالعاتی می‌خواهید امور مالی، روتین‌های روزانه و اهداف زندگی خود را هم در قالب سه‌بعدی و دو‌بعدی مدیریت کنید، این نسخه مکمل ایده‌آل شماست.
                         </p>
@@ -512,10 +514,10 @@ function BlogPostPage() {
         {/* Related Articles Carousel / Grid */}
         {relatedPosts.length > 0 && (
           <div className="my-12 pt-8 border-t border-border/60">
-            <h3 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
+            <h2 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
               <BookOpen className="h-5 w-5 text-primary" />
               <span>سایر مقالات و آموزش‌های پیشنهادی</span>
-            </h3>
+            </h2>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {relatedPosts.map((rPost) => (
@@ -528,7 +530,7 @@ function BlogPostPage() {
                   <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-neutral-950 mb-3 relative">
                     <img
                       src={rPost.coverImage}
-                      alt={rPost.title}
+                      alt={`تصویر جلد مقالهٔ ${rPost.title}`}
                       width={400}
                       height={250}
                       loading="lazy"
@@ -547,9 +549,9 @@ function BlogPostPage() {
                   <span className="text-[11px] font-semibold text-primary">
                     {rPost.category}
                   </span>
-                  <h4 className="text-xs sm:text-sm font-bold text-foreground mt-1 line-clamp-2 leading-snug group-hover:text-primary transition-colors">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground mt-1 line-clamp-2 leading-snug group-hover:text-primary transition-colors">
                     {rPost.title}
-                  </h4>
+                  </h3>
                   <p className="mt-1.5 text-[11px] text-muted-foreground line-clamp-2 leading-5">
                     {rPost.excerpt}
                   </p>
@@ -775,7 +777,7 @@ function ProductRecommendationBanner({
               <div className="relative w-full sm:w-36 aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-border/60 bg-secondary/40">
                 <img
                   src={promo.iconUrl}
-                  alt={promo.title}
+                  alt={`تصویر ${promo.title}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
@@ -784,6 +786,7 @@ function ProductRecommendationBanner({
               <div className="flex items-center justify-start sm:justify-center shrink-0">
                 <ServiceIcon
                   slug={promo.productSlug}
+                  alt={`نشان ${promo.title}`}
                   iconUrl={promo.iconUrl}
                   imageFit={promo.imageFit}
                   className="h-16 w-16 sm:h-20 sm:w-20 group-hover:scale-[1.03]"
@@ -802,9 +805,9 @@ function ProductRecommendationBanner({
                   </span>
                 )}
               </div>
-              <h3 className="text-sm sm:text-base font-extrabold text-foreground leading-snug group-hover:text-primary transition-colors">
+              <p className="text-sm sm:text-base font-extrabold text-foreground leading-snug group-hover:text-primary transition-colors">
                 {promo.title}
-              </h3>
+              </p>
               <p className="text-xs sm:text-[13px] text-muted-foreground leading-6 line-clamp-2">
                 {promo.description}
               </p>
@@ -858,7 +861,7 @@ function InArticlePromoWidget({ config }: { config: InArticleBannerConfig }) {
               <div className="relative w-full sm:w-40 aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-border/60 bg-secondary/40">
                 <img
                   src={config.imageUrl}
-                  alt={config.title}
+                  alt={`تصویر ${config.title}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
@@ -870,9 +873,9 @@ function InArticlePromoWidget({ config }: { config: InArticleBannerConfig }) {
                   {config.badge}
                 </span>
               )}
-              <h3 className="text-sm sm:text-base font-extrabold text-foreground leading-snug group-hover:text-emerald-500 transition-colors">
+              <p className="text-sm sm:text-base font-extrabold text-foreground leading-snug group-hover:text-emerald-500 transition-colors">
                 {config.title}
-              </h3>
+              </p>
               <p className="text-xs sm:text-[13px] text-muted-foreground leading-6 line-clamp-2">
                 {config.description}
               </p>

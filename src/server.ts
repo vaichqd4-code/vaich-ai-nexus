@@ -53,6 +53,18 @@ export default {
 
       // Edge caching on Cloudflare CDN / ArvanCloud to eliminate cold-start TTFB and accelerate FCP/LCP
       const url = new URL(request.url);
+      const privatePage = /^\/(?:admin|checkout|cart|account|profile|overview)(?:\/|$)/i.test(url.pathname);
+      if (privatePage || normalized.status === 404) {
+        const headers = new Headers(normalized.headers);
+        headers.set("X-Robots-Tag", normalized.status === 404 || /^\/admin(?:\/|$)/i.test(url.pathname)
+          ? "noindex, nofollow" : "noindex, follow");
+        return new Response(normalized.body, {
+          status: normalized.status,
+          statusText: normalized.statusText,
+          headers,
+        });
+      }
+
       const isStaticAsset =
         url.pathname.startsWith("/assets/") ||
         url.pathname.startsWith("/fonts/") ||

@@ -68,12 +68,14 @@ export function ServiceIcon({
   iconUrl,
   className,
   imgClassName,
+  alt,
   imageFit = "contain",
 }: {
   slug: string;
   iconUrl?: string | undefined;
   className?: string | undefined;
   imgClassName?: string | undefined;
+  alt?: string;
   imageFit?: ("contain" | "cover") | undefined;
 }) {
   const logo = getProductLogo(slug, iconUrl);
@@ -94,7 +96,7 @@ export function ServiceIcon({
       }}
     >
       {logo ? (
-        <div
+        <span
           className={cn(
             "h-full w-full overflow-hidden flex items-center justify-center",
             imageFit === "cover" ? "rounded-2xl sm:rounded-3xl" : "rounded-xl sm:rounded-2xl",
@@ -107,7 +109,7 @@ export function ServiceIcon({
         >
           <img
             src={logo}
-            alt={slug}
+            alt={alt ?? slug}
             width={96}
             height={96}
             decoding="async"
@@ -120,7 +122,7 @@ export function ServiceIcon({
             loading="eager"
             fetchPriority="high"
           />
-        </div>
+        </span>
       ) : (
         <span className="text-neon-blue text-lg font-black">
           {initial}

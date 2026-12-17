@@ -1,104 +1,59 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DEFAULT_PRODUCTS } from "@/lib/products";
-import { BLOG_POSTS } from "@/lib/blog-data";
-import fs from "node:fs";
-import path from "node:path";
+import { BLOG_POSTS, mergeBlogPosts } from "@/lib/blog-data";
+import { matchesProductCategory, PRODUCT_CATEGORIES } from "@/lib/catalog-seo";
+import { SITE_ORIGIN } from "@/lib/seo-pages";
+import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 
-function escapeXml(str: string): string {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+function escapeXml(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 
-function loadLiveItems() {
-  let products: any[] = DEFAULT_PRODUCTS;
-  let blogPosts: any[] = BLOG_POSTS;
-  let updatedAt = new Date().toISOString().split("T")[0];
-
-  try {
-    const configPath = path.resolve(process.cwd(), "public", "site-config.json");
-    if (fs.existsSync(configPath)) {
-      const parsed = JSON.parse(fs.readFileSync(configPath, "utf-8"));
-      if (Array.isArray(parsed?.products) && parsed.products.length > 0) {
-        products = parsed.products;
-      }
-      if (Array.isArray(parsed?.blogPosts) && parsed.blogPosts.length > 0) {
-        const map = new Map<string, any>();
-        for (const b of BLOG_POSTS) map.set(b.slug, b);
-        for (const b of parsed.blogPosts) if (b?.slug) map.set(b.slug, b);
-        blogPosts = Array.from(map.values());
-      }
-      if (parsed?.updatedAt) {
-        updatedAt = String(parsed.updatedAt).split("T")[0];
-      }
-    }
-  } catch {
-    // fallback to defaults
-  }
-
-  return { products, blogPosts, updatedAt };
+function verifiedDate(value: unknown): string | undefined {
+  if (typeof value !== "string") return;
+  const day = /^\d{4}-\d{2}-\d{2}(?:T|$)/.exec(value)?.[0]?.slice(0, 10);
+  if (!day) return;
+  const parsed = new Date(day);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== day) return;
+  return day;
 }
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const { products, blogPosts, updatedAt } = loadLiveItems();
-
-        const staticPages = [
-          { loc: "https://vaich.ir/", changefreq: "daily", priority: "1.0" },
-          { loc: "https://vaich.ir/products", changefreq: "daily", priority: "0.95" },
-          { loc: "https://vaich.ir/blog", changefreq: "daily", priority: "0.9" },
-          { loc: "https://vaich.ir/why", changefreq: "monthly", priority: "0.7" },
-          { loc: "https://vaich.ir/faq", changefreq: "weekly", priority: "0.75" },
-          { loc: "https://vaich.ir/support", changefreq: "monthly", priority: "0.7" },
-          { loc: "https://vaich.ir/terms", changefreq: "monthly", priority: "0.5" },
-          { loc: "https://vaich.ir/privacy", changefreq: "monthly", priority: "0.5" },
-        ];
-
-        const productEntries = products
-          .filter((p) => p?.slug)
-          .map((p) => ({
-            loc: `https://vaich.ir/products/${encodeURIComponent(p.slug)}`,
-            lastmod: updatedAt,
-            changefreq: "daily",
-            priority: "0.9",
-          }));
-
-        const blogEntries = blogPosts
-          .filter((b) => b?.slug)
-          .map((b) => ({
-            loc: `https://vaich.ir/blog/${encodeURIComponent(b.slug)}`,
-            lastmod: (b.updatedAt || b.publishedAt || updatedAt).split("T")[0],
-            changefreq: "weekly",
-            priority: "0.85",
-          }));
-
-        const allEntries = [
-          ...staticPages.map((s) => ({ ...s, lastmod: updatedAt })),
-          ...productEntries,
-          ...blogEntries,
-        ];
-
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allEntries
-  .map(
-    (item) => `  <url>
-    <loc>${escapeXml(item.loc)}</loc>
-    <lastmod>${escapeXml(item.lastmod)}</lastmod>
-    <changefreq>${item.changefreq}</changefreq>
-    <priority>${item.priority}</priority>
-  </url>`,
-  )
-  .join("\n")}
-</urlset>`;
-
+        const config = await getLiveSiteConfigFn();
+        const products = config.products;
+        const posts = mergeBlogPosts(BLOG_POSTS, config.blogPosts ?? []);
+        const entries = new Map<string, string | undefined>();
+        for (const page of ["/", "/products", "/blog", "/why", "/faq", "/support", "/terms", "/privacy"]) {
+          entries.set(page, undefined);
+        }
+        for (const product of products) {
+          if (product.slug) {
+            const datedProduct = product as typeof product & { updatedAt?: string };
+            entries.set(`/products/${encodeURIComponent(product.slug)}`, verifiedDate(datedProduct.updatedAt));
+          }
+        }
+        for (const category of PRODUCT_CATEGORIES) {
+          if (products.some((product) => matchesProductCategory(product, category.id))) {
+            entries.set(`/products?category=${encodeURIComponent(category.id)}`, undefined);
+          }
+        }
+        const articleCategories = new Set<string>();
+        for (const post of posts) {
+          if (!post.slug) continue;
+          entries.set(`/blog/${encodeURIComponent(post.slug)}`,
+            verifiedDate(post.lastUpdatedIsoDate) ?? verifiedDate(post.publishIsoDate));
+          if (post.category?.trim()) articleCategories.add(post.category.trim());
+        }
+        for (const category of articleCategories) {
+          entries.set(`/blog?category=${encodeURIComponent(category)}`, undefined);
+        }
+        const urls = Array.from(entries, ([path, date]) =>
+          `  <url><loc>${escapeXml(SITE_ORIGIN + path)}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`);
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
         return new Response(xml, {
-          status: 200,
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
             "Cache-Control": "public, max-age=300, s-maxage=600",

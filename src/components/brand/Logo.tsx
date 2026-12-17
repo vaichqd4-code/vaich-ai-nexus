@@ -23,7 +23,7 @@ export function Logo({
     >
       <img
         src="/vaich-logo-sm.webp"
-        alt="لوگوی VAICH"
+        alt="نشان وایچ"
         width={size}
         height={size}
         decoding="async"

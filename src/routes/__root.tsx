@@ -1,3 +1,5 @@
+import { ORGANIZATION_ID, WEBSITE_ID } from "@/lib/vaich-detail-seo";
+import { SITE_ORIGIN } from "@/lib/seo-pages";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -25,15 +27,6 @@ function NotFoundComponent() {
   const [countdown, setCountdown] = useState(5);
 
   useEffect(() => {
-    document.title = "صفحه پیدا نشد (۴۰۴) | VAICH";
-    let meta = document.querySelector('meta[name="robots"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "robots");
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute("content", "noindex, nofollow");
-
     const timer = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {
@@ -132,7 +125,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "keywords", content: "خرید تلگرام پرمیوم, خرید استارز تلگرام, خرید کانوا پرو, خرید اشتراک Canva Pro, خرید اکانت chatgpt plus, خرید اشتراک gemini pro, خرید اکانت claude pro, خرید پلنر دیجیتال, پلنر برنامه‌ریزی گوگل‌شیت, خرید هوش مصنوعی, vaich, وایچ" },
       { name: "author", content: "VAICH" },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { name: "robots", content: "max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       ...(import.meta.env.VITE_GSC_VERIFICATION
         ? [{ name: "google-site-verification", content: String(import.meta.env.VITE_GSC_VERIFICATION) }]
         : []),
@@ -235,33 +228,36 @@ function RootShell({ children }: { children: ReactNode }) {
               "@graph": [
                 {
                   "@type": "WebSite",
-                  "@id": "https://vaich.ir/#website",
-                  "url": "https://vaich.ir",
-                  "name": "VAICH",
+                  "@id": WEBSITE_ID,
+                  "url": SITE_ORIGIN + "/",
+                  "name": "وایچ",
+                  "alternateName": "VAICH",
+                  "publisher": { "@id": ORGANIZATION_ID },
                   "description": "فروشگاه تخصصی اشتراک‌های هوش مصنوعی",
                   "inLanguage": "fa-IR",
                   "potentialAction": {
                     "@type": "SearchAction",
-                    "target": "https://vaich.ir/products?q={search_term_string}",
+                    "target": {
+                      "@type": "EntryPoint",
+                      "urlTemplate": SITE_ORIGIN + "/products?q={search_term_string}"
+                    },
                     "query-input": "required name=search_term_string"
                   }
                 },
                 {
-                  "@type": "OnlineStore",
-                  "@id": "https://vaich.ir/#organization",
-                  "name": "VAICH",
-                  "alternateName": "فروشگاه اشتراک هوش مصنوعی وایچ",
-                  "url": "https://vaich.ir",
+                  "@type": ["OnlineStore", "Organization"],
+                  "@id": ORGANIZATION_ID,
+                  "name": "وایچ",
+                  "alternateName": "VAICH",
+                  "url": SITE_ORIGIN + "/",
                   "logo": "https://vaich.ir/vaich-logo.png",
                   "image": "https://vaich.ir/vaich-logo.png",
                   "description": "فروشگاه تخصصی خرید قانونی و مستقیم اشتراک‌های هوش مصنوعی ChatGPT Plus، Gemini Pro، Claude Pro، تلگرام پرمیوم، استارز تلگرام، کانوا پرو و پلنر هوشمند با تحویل سریع و ضمانت پایداری.",
                   "telephone": "+989193872172",
                   "email": "vaichstudio@gmail.com",
-                  "priceRange": "IRR",
                   "currenciesAccepted": "IRR",
                   "paymentAccepted": "کارت‌به‌کارت",
                   "sameAs": [
-                    "https://t.me/vaich_ir",
                     "https://instagram.com/vaich_ir"
                   ]
                 }

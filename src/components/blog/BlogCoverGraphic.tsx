@@ -463,7 +463,7 @@ export function BlogCoverGraphic({
             <span className="text-[9px] font-mono text-amber-300/80">INSTANT TOP-UP</span>
           </div>
           <div className="relative z-10 my-auto flex items-center justify-center py-2">
-            <img src="/telegram-stars-icon.webp" alt="Telegram Stars" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
+            <img src="/telegram-stars-icon.webp" alt="نشان استارز تلگرام" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
           </div>
           <div className="relative z-10 flex items-center justify-between text-[11px] text-neutral-400 border-t border-amber-500/20 pt-2 font-mono">
             <span>OFFICIAL FRAGMENT</span>
@@ -484,7 +484,7 @@ export function BlogCoverGraphic({
             <span className="text-[9px] font-mono text-cyan-300/80">AI &amp; PAYMENTS</span>
           </div>
           <div className="relative z-10 my-auto flex items-center justify-center py-2">
-            <img src="/vaich-logo.png" alt="Custom Telegram Bot" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
+            <img src="/vaich-logo.png" alt="نشان وایچ برای راهنمای ربات تلگرام" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
           </div>
           <div className="relative z-10 flex items-center justify-between text-[11px] text-neutral-400 border-t border-cyan-500/20 pt-2 font-mono">
             <span>TELEGRAM AUTOMATION</span>
@@ -505,7 +505,7 @@ export function BlogCoverGraphic({
             <span className="text-[9px] font-mono text-blue-300/80">OFFICIAL GIFT</span>
           </div>
           <div className="relative z-10 my-auto flex items-center justify-center py-2">
-            <img src="/telegram-premium-icon.webp" alt="Telegram Premium" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
+            <img src="/telegram-premium-icon.webp" alt="نشان تلگرام پرمیوم" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
           </div>
           <div className="relative z-10 flex items-center justify-between text-[11px] text-neutral-400 border-t border-blue-500/20 pt-2 font-mono">
             <span>NO PASSWORD NEEDED</span>
@@ -526,7 +526,7 @@ export function BlogCoverGraphic({
             <span className="text-[9px] font-mono text-teal-300/80">MAGIC STUDIO</span>
           </div>
           <div className="relative z-10 my-auto flex items-center justify-center py-2">
-            <img src="/canva-pro-icon.webp" alt="Canva Pro" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
+            <img src="/canva-pro-icon.webp" alt="نشان کانوا پرو" className="w-20 h-20 rounded-2xl object-cover shadow-lg" />
           </div>
           <div className="relative z-10 flex items-center justify-between text-[11px] text-neutral-400 border-t border-teal-500/20 pt-2 font-mono">
             <span>PERSONAL EMAIL</span>

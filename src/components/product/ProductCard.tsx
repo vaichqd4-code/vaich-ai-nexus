@@ -87,11 +87,13 @@ export function ProductCard({
   className,
   eager = false,
   variant = "grid",
+  headingAs: Heading = "h3",
 }: {
   product: Product;
   className?: string;
   eager?: boolean;
   variant?: "carousel" | "grid";
+  headingAs?: "h2" | "h3";
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0, active: false });
@@ -218,7 +220,7 @@ export function ProductCard({
             logoUrl ? (
               <img
                 src={logoUrl}
-                alt={product.name}
+                alt={`تصویر ${product.name}`}
                 width={280}
                 height={175}
                 decoding="async"
@@ -239,7 +241,7 @@ export function ProductCard({
               {logoUrl ? (
                 <img
                   src={logoUrl}
-                  alt={product.name}
+                  alt={`نشان ${product.name}`}
                   width={220}
                   height={220}
                   decoding="async"
@@ -287,14 +289,14 @@ export function ProductCard({
 
         {/* Card Content: RTL-safe Title & Subtitle & Rating */}
         <div className="flex flex-col gap-1 px-0.5">
-          <h3
+          <Heading
             dir="rtl"
             style={{ unicodeBidi: "isolate" }}
             className="line-clamp-2 min-h-[2.25rem] sm:min-h-[2.5rem] text-[12px] sm:text-sm font-black tracking-tight text-foreground group-hover/link:text-primary transition-colors leading-4.5 sm:leading-5"
             title={product.name}
           >
             {safeTitle}
-          </h3>
+          </Heading>
           <p className="hidden sm:line-clamp-2 min-h-[2.25rem] text-xs text-muted-foreground/90 leading-4.5">
             {getProductCardSubtitle(product, isLifetime)}
           </p>

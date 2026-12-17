@@ -1,17 +1,29 @@
+import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
+import { breadcrumbSchema, jsonLdScript, pageHead } from "@/lib/seo-pages";
+import { matchesProductCategory, PRODUCT_CATEGORIES } from "@/lib/catalog-seo";
 import { useEffect, useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { ProductCard } from "@/components/product/ProductCard";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { SupportCta } from "@/components/sections/SupportCta";
-import { DEFAULT_PRODUCTS, useDynamicProducts } from "@/lib/products";
+import { useDynamicProducts } from "@/lib/products";
 import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 
 type ProductsSearch = {
   q?: string;
   category?: string;
 };
+
+const catalogCrumb = { name: "محصولات و اشتراک‌ها", href: "/products" };
+const catalogTitle = "محصولات و اشتراک‌های وایچ";
+
+function productCategorySeo(search: ProductsSearch) {
+  const category = PRODUCT_CATEGORIES.find((item) => item.id === search.category);
+  const href = category ? `/products?category=${encodeURIComponent(category.id)}` : "/products";
+  return { category, href, crumbs: category ? [catalogCrumb, { name: category.label, href }] : [catalogCrumb] };
+}
 
 export const Route = createFileRoute("/products/")({
   validateSearch: (search: Record<string, unknown>): ProductsSearch => {
@@ -25,51 +37,16 @@ export const Route = createFileRoute("/products/")({
       ...(category ? { category } : {}),
     };
   },
-  head: () => ({
-    meta: [
-      { title: "خرید اشتراک هوش مصنوعی، تلگرام پرمیوم، استارز، کانوا پرو و پلنر | VAICH" },
-      {
-        name: "description",
-        content:
-          "فروشگاه رسمی VAICH؛ خرید اشتراک قانونی ChatGPT Plus، Gemini Pro، Claude Pro، تلگرام پرمیوم، استارز تلگرام، کانوا پرو و پلنر هوشمند گوگل‌شیت با تحویل سریع و ضمانت پایداری.",
-      },
-      {
-        name: "keywords",
-        content:
-          "خرید استارز تلگرام, خرید تلگرام پرمیوم, خرید کانوا پرو, خرید ChatGPT Plus, خرید Claude Pro, خرید Gemini Pro, پلنر دیجیتال گوگل‌شیت, فروشگاه وایچ",
-      },
-      { property: "og:title", content: "محصولات و اشتراک‌های رسمی | VAICH" },
-      {
-        property: "og:description",
-        content: "خرید قانونی و مطمئن اکانت‌های ChatGPT Plus، Gemini Pro، Claude Pro، تلگرام پرمیوم، استارز تلگرام، کانوا پرو و پلنر دیجیتال با پشتیبانی ۲۴ ساعته.",
-      },
-      { property: "og:url", content: "https://vaich.ir/products" },
-      { property: "og:type", content: "website" },
-    ],
-    links: [
-      { rel: "canonical", href: "https://vaich.ir/products" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "کاتالوگ محصولات و اشتراک‌های VAICH",
-          url: "https://vaich.ir/products",
-          mainEntity: {
-            "@type": "ItemList",
-            itemListElement: DEFAULT_PRODUCTS.map((p, idx) => ({
-              "@type": "ListItem",
-              position: idx + 1,
-              name: p.name,
-              url: `https://vaich.ir/products/${p.slug}`,
-            })),
-          },
-        }),
-      },
-    ],
-  }),
+  head: ({ match }) => {
+    const search = match.search;
+    const { category, href, crumbs } = productCategorySeo(search);
+    return {
+      ...pageHead(href, category ? `${category.label} | وایچ` : `${catalogTitle} | کاتالوگ خرید`,
+        category?.summary ?? "قیمت، موجودی و پلن‌های اشتراک هوش مصنوعی، تلگرام، ابزارهای طراحی و پلنرهای گوگل‌شیت را در کاتالوگ وایچ بررسی کنید.",
+        Boolean(search.q) || Boolean(search.category && search.category !== "all" && !category)),
+      scripts: [jsonLdScript(breadcrumbSchema(crumbs))],
+    };
+  },
   loader: async () => await getLiveSiteConfigFn(),
   component: ProductsPage,
 });
@@ -78,47 +55,22 @@ function ProductsPage() {
   const initialConfig = Route.useLoaderData();
   const { q, category } = Route.useSearch();
   const [search, setSearch] = useState(q || "");
-  const [selectedCategory, setSelectedCategory] = useState<string>(category || "all");
+  const selectedCategory = category || "all";
+  const { category: categoryInfo, crumbs } = productCategorySeo({ ...(category ? { category } : {}) });
   const { products } = useDynamicProducts(initialConfig);
 
   useEffect(() => {
-    if (q !== undefined) setSearch(q);
+    setSearch(q || "");
   }, [q]);
 
-  useEffect(() => {
-    if (category !== undefined) setSelectedCategory(category);
-  }, [category]);
-
-  const categories = [
-    { id: "all", label: "همه محصولات" },
-    { id: "planner", label: "پلنرهای دیجیتال" },
-    { id: "premium-apps", label: "اشتراک‌های پرمیوم و کاربردی" },
-    { id: "chatgpt", label: "ChatGPT Plus" },
-    { id: "gemini", label: "Gemini Pro" },
-    { id: "claude", label: "Claude Pro" },
-  ];
+  const categories = [{ id: "all", label: "همه محصولات" }, ...PRODUCT_CATEGORIES];
 
   const filteredProducts = useMemo(() => {
     let result = products;
 
     // Filter by selected category pill
     if (selectedCategory !== "all") {
-      result = result.filter((p) => {
-        const text = (p.name + " " + p.slug + " " + (p.categoryId || "")).toLowerCase();
-        if (selectedCategory === "planner") {
-          return text.includes("planner") || text.includes("پلنر") || p.categoryId === "row-mvampt3r";
-        }
-        if (selectedCategory === "premium-apps") {
-          return (
-            p.categoryId === "premium-apps" ||
-            text.includes("telegram") ||
-            text.includes("canva") ||
-            text.includes("تلگرام") ||
-            text.includes("کانوا")
-          );
-        }
-        return text.includes(selectedCategory);
-      });
+      result = result.filter((p) => matchesProductCategory(p, selectedCategory));
     }
 
     const query = search.trim().toLowerCase();
@@ -140,11 +92,12 @@ function ProductsPage() {
 
   return (
     <>
+      <PageBreadcrumbs crumbs={crumbs} />
       <Section
         className="aurora"
-        title="محصولات و اشتراک‌های وایچ"
+        title={categoryInfo?.label ?? catalogTitle}
         titleAs="h1"
-        subtitle="سرویس مورد نظر خود را انتخاب کنید، تفاوت پلن‌ها را بررسی کنید و با تحویل فوری سفارش دهید."
+        subtitle={categoryInfo?.summary ?? "سرویس موردنظر خود را انتخاب کنید و تفاوت پلن‌ها را بررسی کنید."}
       >
         {/* Search & Category Filter Pills */}
         <div className="mb-8 space-y-4">
@@ -177,17 +130,18 @@ function ProductsPage() {
             {categories.map((cat) => {
               const isActive = selectedCategory === cat.id;
               return (
-                <button
+                <Link
                   key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
+                  to="/products"
+                  search={{ ...(cat.id === "all" ? {} : { category: cat.id }), ...(search.trim() ? { q: search.trim() } : {}) }}
+                  aria-current={isActive ? "page" : undefined}
                   className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${isActive
                     ? "bg-primary text-white shadow-md shadow-primary/25 ring-2 ring-primary/30"
                     : "border border-border/80 bg-card/70 text-muted-foreground hover:bg-secondary hover:text-foreground"
                     }`}
                 >
                   {cat.label}
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -197,7 +151,7 @@ function ProductsPage() {
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             {filteredProducts.map((product, idx) => (
-              <ProductCard key={product.slug} product={product} eager={idx < 4} />
+              <ProductCard key={product.slug} product={product} headingAs="h2" eager={idx < 4} />
             ))}
           </div>
         ) : (
@@ -206,16 +160,11 @@ function ProductsPage() {
             <p className="mt-2 text-sm text-muted-foreground">
               فیلتر را به حالت «همه محصولات» برگردانید یا عبارت دیگری را جستجو کنید.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearch("");
-                setSelectedCategory("all");
-              }}
+            <Link to="/products" search={{}} onClick={() => setSearch("")}
               className="mt-4 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-primary/90 transition-all"
             >
               نمایش همه محصولات
-            </button>
+            </Link>
           </div>
         )}
       </Section>
