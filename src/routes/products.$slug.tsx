@@ -1,3 +1,5 @@
+import { getProductEditorial } from "@/data/productEditorial";
+import { ProductEditorialSection } from "@/components/product/ProductEditorialSection";
 import { absoluteSeoImage, ORGANIZATION_ID, seoText } from "@/lib/vaich-detail-seo";
 import { SITE_ORIGIN, breadcrumbSchema, jsonLdScript } from "@/lib/seo-pages";
 import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
@@ -92,8 +94,9 @@ export const Route = createFileRoute("/products/$slug")({
     const product: Product = loaderData.product;
     const name = product.name.replace(/^خرید\s+/, "").replace(/\s*\(/g, " (");
     const seoName = product.slug === "vaich-life-planner" ? "پلنر لایف‌استایل وایچ" : name;
-    const title = `${seoText(`خرید ${seoName}`, 57)} | وایچ`;
-    const description = seoText(product.description || `پلن‌ها و قیمت ${name} را در فروشگاه وایچ بررسی کنید.`, 155);
+    const editorial = getProductEditorial(product.slug);
+    const title = `${editorial?.title ?? seoText(`خرید ${seoName}`, 57)} | وایچ`;
+    const description = editorial?.description ?? seoText(product.description || `پلن‌ها و قیمت ${name} را در فروشگاه وایچ بررسی کنید.`, 155);
     const href = `/products/${encodeURIComponent(product.slug)}`;
     const canonicalUrl = SITE_ORIGIN + href;
     const breadcrumbLd = breadcrumbSchema([
@@ -129,29 +132,17 @@ export const Route = createFileRoute("/products/$slug")({
       "@id": `${canonicalUrl}#product`,
       url: canonicalUrl,
       name: product.name,
-      description: product.description || description,
+      description: editorial?.lead ?? (product.description || description),
       ...(images.length ? { image: images } : {}),
       sku: product.slug,
       ...(offers.length ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
     };
 
-    const faqTab = product.customTabs?.find(
-      (t) => t.title.includes("سوال") || t.title.includes("پرسش"),
-    );
-    const faqEntities = faqTab
-      ? faqTab.content
-          .split(/\n\s*\n/)
-          .map((b) => b.trim().split("\n").map((l) => l.trim()).filter(Boolean))
-          .filter((lines) => lines.length >= 2)
-          .map((lines) => ({
-            "@type": "Question",
-            name: lines[0],
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: lines.slice(1).join(" "),
-            },
-          }))
-      : [];
+    const faqEntities = editorial?.faq.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })) ?? [];
 
     const scripts: Array<{ type: string; children: string }> = [
       {
@@ -345,6 +336,7 @@ function ProductDetail() {
       : undefined;
   const showOption1Dropdown = option1List.length >= 2;
   const showOption2Dropdown = option2List.length >= 2;
+  const editorial = getProductEditorial(product.slug);
   const safeTitle = formatRtlSafeTitle(product.name);
 
   // Reviews state with live server sync + author pending fallback
@@ -585,7 +577,7 @@ function ProductDetail() {
                       style={{ unicodeBidi: "isolate" }}
                       className="text-xl sm:text-3xl font-extrabold text-foreground break-words"
                     >
-                      {safeTitle}
+                      {editorial?.primary ?? safeTitle}
                     </h1>
                     {product.badge && (
                       <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold text-white shadow-xs", badgeClass)}>
@@ -628,7 +620,7 @@ function ProductDetail() {
                     )}
                   </div>
 
-                  <p className="mt-2.5 text-sm leading-7 text-muted-foreground break-words">{product.description}</p>
+                  <p className="mt-2.5 text-sm leading-7 text-muted-foreground break-words">{editorial?.lead ?? product.description}</p>
                 </div>
               </div>
 
@@ -970,7 +962,7 @@ function ProductDetail() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />
-                  <span>تحویل قانونی روی ایمیل</span>
+                  <span>شرایط تحویل طبق پلن</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
@@ -980,15 +972,18 @@ function ProductDetail() {
             </aside>
           </div>
 
-          {/* Horizontal Tabs: Product Details, Comparison, Warranty & FAQ */}
-          <ProductRichContent
-            product={product}
-            isPlanner={isPlanner}
-            isLifetime={isLifetime}
-            selectedPrice={displayPrice}
-            selectedVariantId={activeVariant?.id}
-            selectedOutOfStock={isPurchaseDisabled}
-          />
+          {/* Editorial comparison and FAQ. Keep explicit catalog tabs if configured. */}
+          {editorial && <ProductEditorialSection entry={editorial} slug={product.slug} />}
+          {(!editorial || Boolean(product.customTabs?.length)) && (
+            <ProductRichContent
+              product={product}
+              isPlanner={isPlanner}
+              isLifetime={isLifetime}
+              selectedPrice={displayPrice}
+              selectedVariantId={activeVariant?.id}
+              selectedOutOfStock={isPurchaseDisabled}
+            />
+          )}
 
           {/* Customer Reviews & Google Rating Section */}
           <section className="mt-12 border-t border-border/80 pt-8">

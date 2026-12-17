@@ -1,3 +1,4 @@
+import { getBlogEditorial } from "@/data/blogEditorial";
 import { useState, useEffect } from "react";
 import { syncSiteConfigWithCloud } from "@/lib/products";
 // Blog data for VAICH - Articles authored by Younes Hayati (یونس حیاتی)
@@ -3008,7 +3009,23 @@ export function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost
       map.set(b.slug, { ...b, aliases });
     }
   }
-  return Array.from(map.values());
+  return Array.from(map.values(), post => {
+    const revision = getBlogEditorial(post.slug);
+    if (!revision) return post;
+    return {
+      ...post,
+      title: revision.title,
+      excerpt: revision.excerpt,
+      lastUpdatedIsoDate: "2026-12-17",
+      lastUpdatedDate: "۲۶ آذر ۱۴۰۵",
+      sections: [
+        { heading: "پاسخ کوتاه", paragraphs: [revision.answer] },
+        { heading: "چطور شروع کنیم؟", paragraphs: [], bulletPoints: revision.guidance },
+      ],
+      conclusion: { heading: "جمع‌بندی", text: revision.takeaway },
+      faqs: revision.faq,
+    };
+  });
 }
 
 export function getStoredBlogPosts(): BlogPost[] {

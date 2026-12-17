@@ -1,9 +1,11 @@
+import { getBlogEditorial } from "@/data/blogEditorial";
+import { getRelatedArticleSlugs } from "@/data/internalLinksMap";
 import { absoluteSeoImage, ORGANIZATION_ID, seoText } from "@/lib/vaich-detail-seo";
 import { SITE_ORIGIN, breadcrumbSchema, jsonLdScript } from "@/lib/seo-pages";
 import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { BLOG_POSTS, mergeBlogPosts, getBlogPostBySlug, getRelatedBlogPosts, useBlogPosts, type BlogPost } from "@/lib/blog-data";
+import { BLOG_POSTS, mergeBlogPosts, getBlogPostBySlug, useBlogPosts, type BlogPost } from "@/lib/blog-data";
 import { BlogCoverGraphic } from "@/components/blog/BlogCoverGraphic";
 import { ServiceIcon } from "@/components/brand/ServiceIcon";
 import { useDynamicProducts, type InArticleBannerConfig } from "@/lib/products";
@@ -185,7 +187,11 @@ function renderWithInternalLinks(text: string, linkedSet: Set<string>) {
 function BlogPostPage() {
   const { post, posts } = Route.useLoaderData();
   const allPosts = useBlogPosts(posts);
-  const relatedPosts = getRelatedBlogPosts(post.slug, 3, allPosts);
+  const relatedPosts = getRelatedArticleSlugs(post.slug).flatMap(slug => {
+    const related = allPosts.find(item => item.slug === slug);
+    return related ? [related] : [];
+  });
+  const revision = getBlogEditorial(post.slug);
   const [copied, setCopied] = useState(false);
   const { inArticleBanner } = useDynamicProducts();
   const linkedTargets = new Set<string>();
@@ -301,7 +307,7 @@ function BlogPostPage() {
 
         {/* Article Body with High Readability Contrast */}
         <div className="blog-article-body space-y-10 leading-relaxed text-sm sm:text-base">
-          {post.sections.length > 2 && (
+          {post.sections.length > 1 && (
             <nav
               aria-label="فهرست مطالب"
               className="rounded-2xl border border-border/80 bg-card/60 p-4 sm:p-5 space-y-2.5"
@@ -414,6 +420,17 @@ function BlogPostPage() {
             </p>
           </div>
 
+          {revision && (
+            <section aria-labelledby="article-sources" className="space-y-2">
+              <h2 id="article-sources" className="text-base font-bold text-foreground">منابع و مطالعهٔ بیشتر</h2>
+              <ul className="list-disc space-y-1 ps-5">
+                {revision.sources.map(source => (
+                  <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer"
+                    className="text-primary underline underline-offset-4">{source.label}</a></li>
+                ))}
+              </ul>
+            </section>
+          )}
           {/* FAQ Section (matched with FAQPage Schema) */}
           {Array.isArray((post as any).faqs) && (post as any).faqs.length > 0 && (
             <section className="rounded-3xl border border-border/80 bg-card/50 p-5 sm:p-7 space-y-4">
@@ -444,7 +461,11 @@ function BlogPostPage() {
           <div className="mt-8 pt-4 border-t border-border/50 text-[12px] text-slate-500 dark:text-slate-400 font-medium text-center sm:text-right">
             {authorName(post) && `نویسنده: ${authorName(post)}`}
           </div>
-          <RelatedLinksModule currentPath={`/blog/${post.slug}`} />
+          <RelatedLinksModule
+            currentPath={`/blog/${post.slug}`}
+            title="محصولات مرتبط با این راهنما"
+            preferredProduct={post.targetProductType === "telegram-bot" ? undefined : post.targetProductSlug}
+          />
         </div>
         </article>
 
