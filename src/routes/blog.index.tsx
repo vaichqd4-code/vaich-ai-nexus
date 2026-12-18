@@ -3,7 +3,7 @@ import { breadcrumbSchema, jsonLdScript, pageHead } from "@/lib/seo-pages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { Section } from "@/components/layout/Section";
-import { useBlogPosts, BLOG_POSTS, mergeBlogPosts, type BlogPost } from "@/lib/blog-data";
+import { useBlogPosts, BLOG_POSTS, mergeBlogPosts, toBlogTeaser, type BlogPost } from "@/lib/blog-data";
 import { BlogCoverGraphic } from "@/components/blog/BlogCoverGraphic";
 import { Clock, ArrowLeft, BookOpen, Search, Sparkles, ChevronRight, ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/blog/")({
       ...(query ? { q: query } : {}),
     };
   },
-  loader: async () => mergeBlogPosts(BLOG_POSTS, (await getLiveSiteConfigFn()).blogPosts ?? []),
+  loader: async () => mergeBlogPosts(BLOG_POSTS, (await getLiveSiteConfigFn()).blogPosts ?? []).map(toBlogTeaser),
   head: ({ match, loaderData }) => {
     const search = match.search;
     const allPosts = loaderData ?? BLOG_POSTS;

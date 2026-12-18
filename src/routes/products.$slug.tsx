@@ -5,6 +5,7 @@ import { SITE_ORIGIN, breadcrumbSchema, jsonLdScript } from "@/lib/seo-pages";
 import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
 import { ProductRichContent } from "@/components/product/ProductRichContent";
 import { ProductCard } from "@/components/product/ProductCard";
+import { AddToCart } from "@/components/cart/CartControls";
 import { createFileRoute, notFound, Link, redirect } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, lazy, Suspense } from "react";
 
@@ -944,6 +945,9 @@ function ProductDetail() {
                     <span>{isLifetime ? "پرداخت و دریافت مستقیم فایل" : "ادامه جهت پرداخت و فعال‌سازی"}</span>
                     <ArrowLeft className="h-4 w-4 transition-transform group-hover/pay:-translate-x-0.5" />
                   </Link>
+                )}
+                {!isPurchaseDisabled && displayPrice > 0 && (
+                  <AddToCart item={{ slug: product.slug, ...(activeVariant?.id ? { variantId: activeVariant.id } : {}) }} />
                 )}
                 <NeonLink to="/support" variant="outline" size="lg" className="w-full text-center">
                   مشاوره و پشتیبانی

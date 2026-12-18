@@ -1,11 +1,11 @@
 import { getBlogEditorial } from "@/data/blogEditorial";
-import { getRelatedArticleSlugs } from "@/data/internalLinksMap";
+import { getRelatedArticleSlugs, getRelatedInternalLinks } from "@/data/internalLinksMap";
 import { absoluteSeoImage, ORGANIZATION_ID, seoText } from "@/lib/vaich-detail-seo";
 import { SITE_ORIGIN, breadcrumbSchema, jsonLdScript } from "@/lib/seo-pages";
 import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import { RelatedLinksModule } from "@/components/seo/RelatedLinksModule";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { BLOG_POSTS, mergeBlogPosts, getBlogPostBySlug, useBlogPosts, type BlogPost } from "@/lib/blog-data";
+import { BLOG_POSTS, mergeBlogPosts, getBlogPostBySlug, toBlogTeaser, useBlogPosts, type BlogPost } from "@/lib/blog-data";
 import { BlogCoverGraphic } from "@/components/blog/BlogCoverGraphic";
 import { ServiceIcon } from "@/components/brand/ServiceIcon";
 import { useDynamicProducts, type InArticleBannerConfig } from "@/lib/products";
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/blog/$slug")({
         statusCode: 301,
       });
     }
-    return { post, posts };
+    return { post, posts: posts.map(toBlogTeaser) };
   },
   head: ({ loaderData }) => {
     const post = loaderData?.post;
@@ -160,6 +160,32 @@ const INTERNAL_LINK_RULES: Array<{ keyword: string; to: string }> = [
 ];
 
 function renderWithInternalLinks(text: string, linkedSet: Set<string>) {
+  // Support editorial link labels only for public first-party article/product paths.
+  // Never interpret author-provided HTML or call raw external URLs from prose.
+  const explicitLinks = [...text.matchAll(/\[([^\]\n]{1,140})\]\((\/(?:products|blog)\/[a-z0-9][a-z0-9-]*)\)/g)];
+  if (explicitLinks.length > 0) {
+    let cursor = 0;
+    const fragments = explicitLinks.map((match) => {
+      const [syntax, label, target] = match;
+      if (!label || !target) return null;
+      const preceding = text.slice(cursor, match.index);
+      cursor = match.index + syntax.length;
+      linkedSet.add(target);
+      return (
+        <span key={match.index}>
+          {preceding}
+          <Link
+            to={target as any}
+            className="text-primary font-semibold underline decoration-primary/40 underline-offset-4 hover:decoration-primary transition-colors"
+          >
+            {label}
+          </Link>
+        </span>
+      );
+    });
+    return <>{fragments}{text.slice(cursor)}</>;
+  }
+
   for (const rule of INTERNAL_LINK_RULES) {
     if (linkedSet.has(rule.to)) continue;
     const idx = text.indexOf(rule.keyword);
@@ -191,6 +217,12 @@ function BlogPostPage() {
     const related = allPosts.find(item => item.slug === slug);
     return related ? [related] : [];
   });
+  const firstRelated = relatedPosts[0];
+  const midpointProduct = getRelatedInternalLinks(
+    `/blog/${post.slug}`,
+    1,
+    post.targetProductType === "telegram-bot" ? "telegram-stars" : post.targetProductSlug,
+  )[0];
   const revision = getBlogEditorial(post.slug);
   const sources = post.sources?.map(({ label, url }) => ({ label, href: url })) ?? revision?.sources ?? [];
   const isLaunchGuide = post.targetProductType === "subscription";
@@ -405,6 +437,25 @@ function BlogPostPage() {
                     </table>
                   </div>
                 </div>
+              )}
+
+              {idx === 0 && firstRelated && (
+                <p className="text-sm leading-7 text-muted-foreground" data-editorial-link="intro">
+                  برای پیش‌زمینه،{" "}
+                  <Link to="/blog/$slug" params={{ slug: firstRelated.slug }} className="font-semibold text-primary underline underline-offset-4">
+                    {firstRelated.title}
+                  </Link>{" "}
+                  را ببینید.
+                </p>
+              )}
+              {idx === Math.floor(post.sections.length / 2) && midpointProduct && (
+                <p className="text-sm leading-7 text-muted-foreground" data-editorial-link="midpoint">
+                  برای تطبیق این نکته‌ها با گزینه‌های فروشگاه،{" "}
+                  <Link to="/products/$slug" params={{ slug: midpointProduct.slug }} className="font-semibold text-primary underline underline-offset-4">
+                    {midpointProduct.anchorText}
+                  </Link>{" "}
+                  را با توجه به مدت و موجودی بررسی کنید.
+                </p>
               )}
 
               {/* Mid-article In-Article Promo Banner (Admin Managed) or Fallback */}

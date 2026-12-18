@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { initScrollDepthTracking } from "../lib/ga-events";
 import { Header } from "@/components/layout/Header";
+import { StickyCartSummary } from "@/components/cart/StickyCartSummary";
 import { Footer } from "@/components/layout/Footer";
 
 const AiChatDrawer = lazy(() =>
@@ -420,6 +421,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        <StickyCartSummary />
         <DeferredAiChat />
         <DeferredAnalytics />
       </div>
