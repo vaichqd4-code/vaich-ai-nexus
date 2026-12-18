@@ -325,6 +325,17 @@
           "price": 1899000,
           "inStock": true
         }
+      ],
+      "reviews": [
+        {
+          "id": "usr-1797629213943-lnyj",
+          "author": "N",
+          "rating": 5,
+          "comment": "عالی بود",
+          "createdAt": "2026-12-18T21:26:53.681Z",
+          "verified": false,
+          "status": "pending"
+        }
       ]
     },
     {
@@ -5043,5 +5054,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-17T18:47:13.616Z"
+  "updatedAt": "2026-12-18T21:26:53.681Z"
 }
