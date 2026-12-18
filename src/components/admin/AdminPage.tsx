@@ -1,3 +1,4 @@
+import { CartCoupons } from "@/components/admin/CartCoupons";
 import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -33,7 +34,7 @@ import {
   isProductLifetime,
 } from "@/lib/products";
 import { ServiceIcon, getProductLogo, PRESET_LOGOS } from "@/components/brand/ServiceIcon";
-import { type BlogPost, BLOG_POSTS, getStoredBlogPosts, saveStoredBlogPosts } from "@/lib/blog-data";
+import { type BlogPost, BLOG_POSTS, getStoredBlogPosts, mergeBlogPosts, saveStoredBlogPosts } from "@/lib/blog-data";
 import {
   ShieldCheck,
   Lock,
@@ -163,7 +164,7 @@ export function AdminPage({ initialConfig }: { initialConfig?: Partial<SiteConfi
   const [inputEmail, setInputEmail] = useState("");
   const [inputPin, setInputPin] = useState("");
   const [authError, setAuthError] = useState("");
-  const [activeTab, setActiveTab] = useState<"products" | "rows" | "layout" | "admins" | "banner" | "reviews" | "blog" | "settings">("products");
+  const [activeTab, setActiveTab] = useState<"products" | "rows" | "layout" | "admins" | "banner" | "reviews" | "blog" | "coupons" | "settings">("products");
 
   // Reviews moderation state
   const [selectedReviewFilter, setSelectedReviewFilter] = useState<string>("all");
@@ -236,11 +237,11 @@ export function AdminPage({ initialConfig }: { initialConfig?: Partial<SiteConfi
         const raw = localStorage.getItem("vaich_blog_posts");
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) return mergeBlogPosts(BLOG_POSTS, parsed);
         }
       } catch (e) {}
     }
-    return BLOG_POSTS;
+    return mergeBlogPosts(BLOG_POSTS, initialConfig?.blogPosts ?? []);
   });
   const [isEditingBlog, setIsEditingBlog] = useState(false);
   const [editingBlogPost, setEditingBlogPost] = useState<Partial<BlogPost> | null>(null);
@@ -305,14 +306,20 @@ export function AdminPage({ initialConfig }: { initialConfig?: Partial<SiteConfi
     const fallbackExcerpt =
       editingBlogPost.sections?.[0]?.paragraphs?.[0]?.slice(0, 150) || "راهنمای جامع و یادداشت تخصصی در وایچ";
 
+    const updatedAt = new Date();
     const updatedPost: BlogPost = {
+      ...editingBlogPost,
       slug: cleanSlug,
       title: editingBlogPost.title.trim(),
       excerpt: editingBlogPost.excerpt?.trim() || fallbackExcerpt,
       category: editingBlogPost.category?.trim() || "عمومی",
       readTime: editingBlogPost.readTime?.trim() || "۵ دقیقه",
       date: editingBlogPost.date || "امروز",
-      publishIsoDate: editingBlogPost.publishIsoDate || new Date().toISOString(),
+      publishIsoDate: editingBlogPost.publishIsoDate || updatedAt.toISOString(),
+      lastUpdatedIsoDate: updatedAt.toISOString(),
+      lastUpdatedDate: new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+        timeZone: "Asia/Tehran", year: "numeric", month: "long", day: "numeric",
+      }).format(updatedAt),
       coverImage: editingBlogPost.coverImage?.trim() || "/blog/planner-procrastination.webp",
       targetProductType: editingBlogPost.targetProductType || "planner",
       keywords: editingBlogPost.keywords || ["وایچ"],
@@ -1853,6 +1860,7 @@ export function AdminPage({ initialConfig }: { initialConfig?: Partial<SiteConfi
             { id: "admins", label: "مدیران", count: adminUsers.length, icon: Users },
             { id: "banner", label: "بنر هیرو", count: null, icon: ImageIcon },
             { id: "reviews", label: "نظرات", count: products.reduce((acc, p) => acc + (p.reviews?.length || 0), 0), icon: Star },
+            { id: "coupons", label: "کد تخفیف", count: null, icon: KeyRound },
             { id: "blog", label: "مقالات وبلاگ", count: blogPosts.length, icon: BookOpen },
             { id: "settings", label: "تنظیمات", count: null, icon: KeyRound },
           ].map((tab) => {
@@ -3481,6 +3489,8 @@ export function AdminPage({ initialConfig }: { initialConfig?: Partial<SiteConfi
             </div>
           </div>
         )}
+
+        {activeTab === "coupons" && <CartCoupons />}
 
         {/* ---------------- TAB: BLOG / ARTICLES MANAGEMENT ---------------- */}
         {activeTab === "blog" && (

@@ -2,6 +2,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/Logo";
+import { CartEntry } from "@/components/cart/CartControls";
 import { NeonLink } from "@/components/ui/NeonButton";
 import { cn } from "@/lib/utils";
 import {
@@ -283,6 +284,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <CartEntry />
           {/* دکمه و باکس جستجوی هوشمند با نتایج زنده */}
           <div className="relative flex items-center" ref={searchContainerRef}>
             {searchOpen ? (

@@ -1,5 +1,12 @@
 import { LAUNCH_GUIDES } from "@/data/launchGuides";
 import { getBlogEditorial } from "@/data/blogEditorial";
+import { DEPTH_GUIDES_AI } from "@/data/depthGuidesAi";
+import { DEPTH_GUIDES_B } from "@/data/depthGuidesB";
+import { DEPTH_GUIDES_CANVA } from "@/data/depthGuidesCanva";
+import { DEPTH_GUIDES_CODING } from "@/data/depthGuidesCoding";
+import { DEPTH_GUIDES_EDITOR, type DepthGuide } from "@/data/depthGuidesEditor";
+import { DEPTH_GUIDES_MEDIA } from "@/data/depthGuidesMedia";
+import { procrastinationRestartDepth, superGrokDepth, xPremiumDepth } from "@/data/depthGuidesX";
 import { useState, useEffect } from "react";
 import { syncSiteConfigWithCloud } from "@/lib/products";
 // Blog data for VAICH - Articles authored by Younes Hayati (یونس حیاتی)
@@ -3002,6 +3009,36 @@ export function isMojibakeText(str?: string): boolean {
   return /[\u00C0-\u00FF]{2,}/.test(str);
 }
 
+const DEPTH_GUIDES: Readonly<Record<string, DepthGuide>> = {
+  ...DEPTH_GUIDES_AI,
+  ...DEPTH_GUIDES_B,
+  ...DEPTH_GUIDES_CANVA,
+  ...DEPTH_GUIDES_CODING,
+  ...DEPTH_GUIDES_EDITOR,
+  ...DEPTH_GUIDES_MEDIA,
+  "x-premium-checkmark-grok-guide": xPremiumDepth,
+  "super-grok-xai-review-buying-guide-2026": superGrokDepth,
+  "overcome-procrastination-habit-building-discipline": procrastinationRestartDepth,
+};
+
+/** Counts Persian body text, preserving a half-space as part of the word. */
+export function countBlogBodyWords(sections: readonly BlogSection[]): number {
+  const prose = sections.flatMap((section) => [
+    ...section.paragraphs,
+    ...section.bulletPoints ?? [],
+    ...section.subsections?.flatMap((subsection) => subsection.paragraphs) ?? [],
+  ]).join(" ");
+  return prose.match(/[\p{Script=Arabic}]+(?:\u200C[\p{Script=Arabic}]+)*/gu)?.length ?? 0;
+}
+
+const DEPTH_REVISION_DATE = "2026-12-18";
+const DEPTH_MIN_WORDS = 1800;
+
+function guidedReadTime(wordCount: number): string {
+  const readingMinutes = Math.ceil(wordCount / 120);
+  return `${new Intl.NumberFormat("fa-IR").format(readingMinutes)} دقیقه مطالعه و تمرین`;
+}
+
 export function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost[] {
   const map = new Map<string, BlogPost>();
   for (const b of base) {
@@ -3016,6 +3053,30 @@ export function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost
   }
   return Array.from(map.values(), post => {
     const revision = getBlogEditorial(post.slug);
+    const depth = Object.hasOwn(DEPTH_GUIDES, post.slug) ? DEPTH_GUIDES[post.slug] : undefined;
+    const wordCount = depth ? countBlogBodyWords(depth.sections) : 0;
+    if (depth && wordCount >= DEPTH_MIN_WORDS) {
+      const editedAt = Date.parse(post.lastUpdatedIsoDate ?? "");
+      if (Number.isFinite(editedAt) && editedAt > Date.parse(DEPTH_REVISION_DATE)) {
+        const editedWordCount = countBlogBodyWords(post.sections);
+        // Keep a deliberate, newer, substantive edit from the admin catalog.
+        if (editedWordCount >= DEPTH_MIN_WORDS) {
+          return { ...post, readTime: guidedReadTime(editedWordCount) };
+        }
+      }
+      return {
+        ...post,
+        title: depth.title ?? revision?.title ?? post.title,
+        excerpt: depth.excerpt ?? revision?.excerpt ?? post.excerpt,
+        readTime: guidedReadTime(wordCount),
+        lastUpdatedIsoDate: DEPTH_REVISION_DATE,
+        lastUpdatedDate: "۲۷ آذر ۱۴۰۵",
+        sections: depth.sections,
+        conclusion: depth.conclusion,
+        faqs: depth.faqs,
+        sources: depth.sources,
+      };
+    }
     if (!revision) return post;
     return {
       ...post,
@@ -3033,8 +3094,14 @@ export function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost
   });
 }
 
+/** Only card metadata belongs in archive and related-article loader payloads. */
+export function toBlogTeaser(post: BlogPost): BlogPost {
+  const { faqs, sources, sections, conclusion, ...card } = post;
+  return { ...card, sections: [], conclusion: { heading: "", text: "" } };
+}
+
 export function getStoredBlogPosts(): BlogPost[] {
-  if (typeof window === "undefined") return BLOG_POSTS;
+  if (typeof window === "undefined") return mergeBlogPosts(BLOG_POSTS, []);
   try {
     const raw = localStorage.getItem(BLOG_STORAGE_KEY);
     if (raw) {
@@ -3042,7 +3109,7 @@ export function getStoredBlogPosts(): BlogPost[] {
       if (Array.isArray(parsed) && parsed.length > 0) {
         if (parsed.some((p: any) => isMojibakeText(p.title) || isMojibakeText(p.excerpt))) {
           localStorage.removeItem(BLOG_STORAGE_KEY);
-          return BLOG_POSTS;
+          return mergeBlogPosts(BLOG_POSTS, []);
         }
         return mergeBlogPosts(BLOG_POSTS, parsed);
       }
@@ -3050,7 +3117,7 @@ export function getStoredBlogPosts(): BlogPost[] {
   } catch (e) {
     console.error("Failed to parse custom blog posts from localStorage", e);
   }
-  return BLOG_POSTS;
+  return mergeBlogPosts(BLOG_POSTS, []);
 }
 
 export function saveStoredBlogPosts(posts: BlogPost[]): void {

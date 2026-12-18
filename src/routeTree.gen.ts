@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CartRouteImport } from './routes/cart'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as OverviewRouteImport } from './routes/overview'
@@ -34,6 +35,11 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CheckoutSlugRouteImport } from './routes/checkout.$slug'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as ApiCartAdminOrdersRouteImport } from './routes/api.cart.admin-orders'
+import { Route as ApiCartCouponsRouteImport } from './routes/api.cart.coupons'
+import { Route as ApiCartOrderRouteImport } from './routes/api.cart.order'
+import { Route as ApiCartQuoteRouteImport } from './routes/api.cart.quote'
+import { Route as ApiCartStatusRouteImport } from './routes/api.cart.status'
 import { Route as ApiEmallsProductsRouteImport } from './routes/api.emalls.products'
 import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
@@ -50,6 +56,11 @@ const SplatRoute = SplatRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -162,6 +173,31 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
   path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCartAdminOrdersRoute = ApiCartAdminOrdersRouteImport.update({
+  id: '/api/cart/admin-orders',
+  path: '/api/cart/admin-orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCartCouponsRoute = ApiCartCouponsRouteImport.update({
+  id: '/api/cart/coupons',
+  path: '/api/cart/coupons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCartOrderRoute = ApiCartOrderRouteImport.update({
+  id: '/api/cart/order',
+  path: '/api/cart/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCartQuoteRoute = ApiCartQuoteRouteImport.update({
+  id: '/api/cart/quote',
+  path: '/api/cart/quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCartStatusRoute = ApiCartStatusRouteImport.update({
+  id: '/api/cart/status',
+  path: '/api/cart/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiEmallsProductsRoute = ApiEmallsProductsRouteImport.update({
   id: '/api/emalls/products',
   path: '/api/emalls/products',
@@ -178,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
   '/faq': typeof FaqRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/overview': typeof OverviewRoute
@@ -200,6 +237,11 @@ export interface FileRoutesByFullPath {
   '/products/$slug': typeof ProductsSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/api/cart/admin-orders': typeof ApiCartAdminOrdersRoute
+  '/api/cart/coupons': typeof ApiCartCouponsRoute
+  '/api/cart/order': typeof ApiCartOrderRoute
+  '/api/cart/quote': typeof ApiCartQuoteRoute
+  '/api/cart/status': typeof ApiCartStatusRoute
   '/api/emalls/products': typeof ApiEmallsProductsRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -207,6 +249,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
   '/faq': typeof FaqRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/overview': typeof OverviewRoute
@@ -229,6 +272,11 @@ export interface FileRoutesByTo {
   '/products/$slug': typeof ProductsSlugRoute
   '/blog': typeof BlogIndexRoute
   '/products': typeof ProductsIndexRoute
+  '/api/cart/admin-orders': typeof ApiCartAdminOrdersRoute
+  '/api/cart/coupons': typeof ApiCartCouponsRoute
+  '/api/cart/order': typeof ApiCartOrderRoute
+  '/api/cart/quote': typeof ApiCartQuoteRoute
+  '/api/cart/status': typeof ApiCartStatusRoute
   '/api/emalls/products': typeof ApiEmallsProductsRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -237,6 +285,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/admin': typeof AdminRoute
+  '/cart': typeof CartRoute
   '/faq': typeof FaqRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/overview': typeof OverviewRoute
@@ -259,6 +308,11 @@ export interface FileRoutesById {
   '/products/$slug': typeof ProductsSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/products/': typeof ProductsIndexRoute
+  '/api/cart/admin-orders': typeof ApiCartAdminOrdersRoute
+  '/api/cart/coupons': typeof ApiCartCouponsRoute
+  '/api/cart/order': typeof ApiCartOrderRoute
+  '/api/cart/quote': typeof ApiCartQuoteRoute
+  '/api/cart/status': typeof ApiCartStatusRoute
   '/api/emalls/products': typeof ApiEmallsProductsRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -268,6 +322,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/admin'
+    | '/cart'
     | '/faq'
     | '/feed.xml'
     | '/overview'
@@ -290,6 +345,11 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/blog/'
     | '/products/'
+    | '/api/cart/admin-orders'
+    | '/api/cart/coupons'
+    | '/api/cart/order'
+    | '/api/cart/quote'
+    | '/api/cart/status'
     | '/api/emalls/products'
     | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -297,6 +357,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/admin'
+    | '/cart'
     | '/faq'
     | '/feed.xml'
     | '/overview'
@@ -319,6 +380,11 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/blog'
     | '/products'
+    | '/api/cart/admin-orders'
+    | '/api/cart/coupons'
+    | '/api/cart/order'
+    | '/api/cart/quote'
+    | '/api/cart/status'
     | '/api/emalls/products'
     | '/api/public/telegram/webhook'
   id:
@@ -326,6 +392,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/admin'
+    | '/cart'
     | '/faq'
     | '/feed.xml'
     | '/overview'
@@ -348,6 +415,11 @@ export interface FileRouteTypes {
     | '/products/$slug'
     | '/blog/'
     | '/products/'
+    | '/api/cart/admin-orders'
+    | '/api/cart/coupons'
+    | '/api/cart/order'
+    | '/api/cart/quote'
+    | '/api/cart/status'
     | '/api/emalls/products'
     | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
@@ -356,6 +428,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   AdminRoute: typeof AdminRoute
+  CartRoute: typeof CartRoute
   FaqRoute: typeof FaqRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   OverviewRoute: typeof OverviewRoute
@@ -378,6 +451,11 @@ export interface RootRouteChildren {
   ProductsSlugRoute: typeof ProductsSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
+  ApiCartAdminOrdersRoute: typeof ApiCartAdminOrdersRoute
+  ApiCartCouponsRoute: typeof ApiCartCouponsRoute
+  ApiCartOrderRoute: typeof ApiCartOrderRoute
+  ApiCartQuoteRoute: typeof ApiCartQuoteRoute
+  ApiCartStatusRoute: typeof ApiCartStatusRoute
   ApiEmallsProductsRoute: typeof ApiEmallsProductsRoute
   ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
@@ -403,6 +481,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -559,6 +644,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cart/admin-orders': {
+      id: '/api/cart/admin-orders'
+      path: '/api/cart/admin-orders'
+      fullPath: '/api/cart/admin-orders'
+      preLoaderRoute: typeof ApiCartAdminOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cart/coupons': {
+      id: '/api/cart/coupons'
+      path: '/api/cart/coupons'
+      fullPath: '/api/cart/coupons'
+      preLoaderRoute: typeof ApiCartCouponsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cart/order': {
+      id: '/api/cart/order'
+      path: '/api/cart/order'
+      fullPath: '/api/cart/order'
+      preLoaderRoute: typeof ApiCartOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cart/quote': {
+      id: '/api/cart/quote'
+      path: '/api/cart/quote'
+      fullPath: '/api/cart/quote'
+      preLoaderRoute: typeof ApiCartQuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cart/status': {
+      id: '/api/cart/status'
+      path: '/api/cart/status'
+      fullPath: '/api/cart/status'
+      preLoaderRoute: typeof ApiCartStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/emalls/products': {
       id: '/api/emalls/products'
       path: '/api/emalls/products'
@@ -580,6 +700,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   AdminRoute: AdminRoute,
+  CartRoute: CartRoute,
   FaqRoute: FaqRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   OverviewRoute: OverviewRoute,
@@ -602,6 +723,11 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsSlugRoute: ProductsSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
+  ApiCartAdminOrdersRoute: ApiCartAdminOrdersRoute,
+  ApiCartCouponsRoute: ApiCartCouponsRoute,
+  ApiCartOrderRoute: ApiCartOrderRoute,
+  ApiCartQuoteRoute: ApiCartQuoteRoute,
+  ApiCartStatusRoute: ApiCartStatusRoute,
   ApiEmallsProductsRoute: ApiEmallsProductsRoute,
   ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }

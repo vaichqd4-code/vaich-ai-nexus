@@ -84,6 +84,8 @@ export const Route = createFileRoute("/api/analytics")({
             const { data, error } = await supabaseAdmin
               .from("orders")
               .select("*")
+              // Cart buyer data is served only by the separate authenticated cart admin API.
+              .not("order_number", "like", "VA-CART-%")
               .order("created_at", { ascending: false })
               .limit(100);
 
