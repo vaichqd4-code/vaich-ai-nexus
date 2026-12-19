@@ -15,9 +15,10 @@ import {
 import { approvedCartCatalog } from "./cart-catalog.server";
 import { getLiveSiteConfigFn } from "./site-config.server";
 import type { Database } from "../integrations/supabase/types";
+import { liaraCartReady, productionLiaraCart, usesLiaraCartDisk } from "./cart-liara.server";
 
 type OrderRow = Database["public"]["Tables"]["orders"]["Row"];
-type CartOrderRow = Pick<
+export type CartOrderRow = Pick<
   OrderRow,
   | "id"
   | "order_number"
@@ -32,7 +33,7 @@ type CartOrderRow = Pick<
   | "notes"
   | "status"
 >;
-type PublicOrderRow = Pick<
+export type PublicOrderRow = Pick<
   OrderRow,
   | "order_number"
   | "order_message"
@@ -344,11 +345,16 @@ async function supabaseRepository(): Promise<CartRepository> {
   };
 }
 
+export function cartEnabled() {
+  return process.env["VAICH_CART_ENABLED"] === "true" && (!usesLiaraCartDisk() || liaraCartReady());
+}
+
 export const handleCartRequest = makeCartHandler({
   approvedCatalog: approvedCartCatalog,
   readCatalog: async () => (await getLiveSiteConfigFn()).products,
-  repository: supabaseRepository,
+  repository: async () =>
+    usesLiaraCartDisk() ? productionLiaraCart().repository : supabaseRepository(),
   siteOrigin: "https://vaich.ir",
-  enabled: () => process.env["VAICH_CART_ENABLED"] === "true",
+  enabled: cartEnabled,
   adminToken: () => process.env["VAICH_CART_ADMIN_TOKEN"],
 });

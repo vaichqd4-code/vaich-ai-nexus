@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHash, timingSafeEqual } from "crypto";
+import {
+  liaraReceiptBotToken,
+  productionLiaraCart,
+  usesLiaraCartDisk,
+} from "@/lib/cart-liara.server";
 
 const IDENTIFIED_MESSAGE =
   "✅ سفارش شما دریافت و شناسایی شد.\n\n📎 لطفاً تصویر رسید پرداخت را همینجا ارسال کنید.";
@@ -14,9 +19,7 @@ const RECEIPT_NEEDS_ORDER_MESSAGE =
   "ابتدا از سایت VAICH روی دکمهٔ «ارسال رسید در ربات» بزنید تا سفارش شما شناسایی شود، سپس تصویر رسید را بفرستید.";
 
 function deriveWebhookSecret(botToken: string): string {
-  return createHash("sha256")
-    .update(`telegram-webhook:${botToken}`)
-    .digest("base64url");
+  return createHash("sha256").update(`telegram-webhook:${botToken}`).digest("base64url");
 }
 
 function safeEqual(a: string, b: string): boolean {
@@ -25,27 +28,81 @@ function safeEqual(a: string, b: string): boolean {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
-async function telegram(
-  botToken: string,
-  method: string,
-  payload: Record<string, unknown>,
-) {
-  const response = await fetch(
-    `https://api.telegram.org/bot${botToken}/${method}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    },
-  );
+async function telegram(botToken: string, method: string, payload: Record<string, unknown>) {
+  const response = await fetch(`https://api.telegram.org/bot${botToken}/${method}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
 
   if (!response.ok) {
-    console.error(
-      `Telegram ${method} failed [${response.status}]: ${await response.text()}`,
-    );
+    console.error(`Telegram ${method} failed [${response.status}]: ${await response.text()}`);
   }
 
   return response;
+}
+
+async function handleLiaraReceipt(request: Request, receiptToken: string) {
+  // Existing orders can still submit receipts after new cart checkout is paused.
+  const length = Number(request.headers.get("content-length") ?? "0");
+  if (length > 32_768) return new Response("Payload Too Large", { status: 413 });
+  const reader = request.body?.getReader();
+  if (!reader) return new Response("Bad Request", { status: 400 });
+  const buffer = new Uint8Array(32_768);
+  let cursor = 0;
+  try {
+    for (;;) {
+      const block = await reader.read();
+      if (block.done) break;
+      if (cursor + block.value.length > buffer.length) {
+        await reader.cancel();
+        return new Response("Payload Too Large", { status: 413 });
+      }
+      buffer.set(block.value, cursor);
+      cursor += block.value.length;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  let update;
+  try {
+    update = JSON.parse(new TextDecoder().decode(buffer.subarray(0, cursor)));
+  } catch {
+    return new Response("Bad Request", { status: 400 });
+  }
+  const msg = update?.message; // Only accept new messages, never edits or group conversations.
+  if (msg?.chat?.type !== "private" || !Number.isSafeInteger(msg.chat.id) || msg.chat.id <= 0) {
+    return Response.json({ ok: true, ignored: true });
+  }
+  const chat = String(msg.chat.id);
+  const regex = /^\/start(?:@vaich_new_receipt_bot)?(?:\s+([0-9a-f]{32}))?\s*$/;
+  const start = typeof msg.text === "string" ? regex.exec(msg.text.trim()) : null;
+  const send = async (text: string) => {
+    const reply = await fetch(`https://api.telegram.org/bot${receiptToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: msg.chat.id, text }),
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!reply.ok) throw new Error("Receipt confirmation unavailable");
+  };
+  try {
+    if (start) {
+      const invoice = start[1] ? productionLiaraCart().linkReceipt(start[1], chat) : undefined;
+      await send(invoice ?? NO_ORDER_MESSAGE);
+      if (invoice) await send(IDENTIFIED_MESSAGE);
+    } else {
+      const fileId = msg.photo?.at?.(-1)?.file_id ?? msg.document?.file_id;
+      if (typeof fileId === "string") {
+        const accepted = productionLiaraCart().receiveReceipt(chat, fileId);
+        await send(accepted ? RECEIPT_RECEIVED_MESSAGE : RECEIPT_NEEDS_ORDER_MESSAGE);
+      }
+    }
+    return Response.json({ ok: true });
+  } catch {
+    // Telegram can retry; never disclose message contents, file identifiers or credentials.
+    return new Response("Receipt store unavailable", { status: 503 });
+  }
 }
 
 export const Route = createFileRoute("/api/public/telegram/webhook")({
@@ -53,14 +110,25 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
     handlers: {
       POST: async ({ request }) => {
         const botToken = process.env["TELEGRAM_BOT_TOKEN"];
+        const receiptOnly = usesLiaraCartDisk() ? liaraReceiptBotToken() : undefined;
+        if (
+          receiptOnly &&
+          receiptOnly !== botToken?.trim() &&
+          process.env["VAICH_CART_RECEIPT_VERIFIED"] === "true" &&
+          safeEqual(
+            request.headers.get("X-Telegram-Bot-Api-Secret-Token") ?? "",
+            deriveWebhookSecret(receiptOnly),
+          )
+        ) {
+          return handleLiaraReceipt(request, receiptOnly);
+        }
 
         if (!botToken) {
           return new Response("Not configured", { status: 500 });
         }
 
         const expected = deriveWebhookSecret(botToken);
-        const actual =
-          request.headers.get("X-Telegram-Bot-Api-Secret-Token") ?? "";
+        const actual = request.headers.get("X-Telegram-Bot-Api-Secret-Token") ?? "";
 
         if (!safeEqual(actual, expected)) {
           return new Response("Unauthorized", { status: 401 });
@@ -74,9 +142,7 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           return Response.json({ ok: true, ignored: true });
         }
 
-        const { supabaseAdmin } = await import(
-          "@/integrations/supabase/client.server"
-        );
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
         const text: string = message.text ?? "";
         const startMatch = /^\/start(?:\s+(\S+))?/.exec(text.trim());
