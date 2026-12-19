@@ -337,6 +337,9 @@ function ProductDetail() {
       : undefined;
   const showOption1Dropdown = option1List.length >= 2;
   const showOption2Dropdown = option2List.length >= 2;
+  const isReadyGmailPlan = (variant?: ProductVariant) =>
+    product.slug === "chatgpt-plus" && variant?.id === "gpt-ded-1m";
+  const hasReadyGmailSelected = isReadyGmailPlan(activeVariant);
   const editorial = getProductEditorial(product.slug);
   const safeTitle = formatRtlSafeTitle(product.name);
 
@@ -780,7 +783,7 @@ function ProductDetail() {
                       </span>
                       <span className="font-bold text-foreground inline-flex items-center gap-1.5">
                         <ShieldCheck className="h-3.5 w-3.5 text-primary shrink-0" />
-                        {option1List[0]}
+                        {hasReadyGmailSelected ? "اکانت اختصاصی" : option1List[0]}
                       </span>
                     </div>
                   ) : null}
@@ -855,6 +858,10 @@ function ProductDetail() {
                                 </span>
                               </div>
 
+                              {isReadyGmailPlan(v) && (
+                                <span className="text-xs leading-5 text-muted-foreground">جیمیل جدیدِ آماده</span>
+                              )}
+
                               <div className="w-full border-t border-dashed border-border/70 pt-2 flex items-baseline justify-between gap-1.5">
                                 {isOut || v.price <= 0 ? (
                                   <span className="text-xs font-bold text-muted-foreground">
@@ -881,7 +888,7 @@ function ProductDetail() {
                   )}
 
                   {/* Dynamic Short Description for the Selected Variant */}
-                  {activeVariant?.shortNote && (
+                  {!hasReadyGmailSelected && activeVariant?.shortNote && (
                     <div
                       className={cn(
                         "rounded-2xl border p-3 text-[11px] sm:text-xs leading-6 flex items-start gap-2",
@@ -904,7 +911,10 @@ function ProductDetail() {
                     htmlFor="product-customer-account"
                     className="block text-xs font-bold text-foreground mb-1.5"
                   >
-                    {product.requiredFieldLabel || "ایمیل یا آیدی تلگرام جهت تحویل"}:
+                    {hasReadyGmailSelected
+                      ? "ایمیل شما جهت تحویل اکانت"
+                      : product.requiredFieldLabel || "ایمیل یا آیدی تلگرام جهت تحویل"}:
+                    {hasReadyGmailSelected ? " " : null}
                     <span className="mr-1 text-[10px] font-normal text-muted-foreground">(انتقال خودکار به مرحله پرداخت)</span>
                   </label>
                   <input
