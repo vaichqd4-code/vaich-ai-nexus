@@ -1,5 +1,6 @@
 import { LAUNCH_GUIDES } from "@/data/launchGuides";
 import { getBlogEditorial } from "@/data/blogEditorial";
+import { GUIDE_REFRESH_DEC20 } from "@/data/guideRefreshDec20";
 import { DEPTH_GUIDES_AI } from "@/data/depthGuidesAi";
 import { DEPTH_GUIDES_B } from "@/data/depthGuidesB";
 import { DEPTH_GUIDES_CANVA } from "@/data/depthGuidesCanva";
@@ -3033,6 +3034,9 @@ export function countBlogBodyWords(sections: readonly BlogSection[]): number {
 
 const DEPTH_REVISION_DATE = "2026-12-18";
 const DEPTH_MIN_WORDS = 1800;
+const GUIDE_REFRESH_DATE = "2026-12-20";
+const GUIDE_REFRESH_BY_SLUG = new Map(GUIDE_REFRESH_DEC20.map(entry => [entry.slug, entry]));
+
 
 function guidedReadTime(wordCount: number): string {
   const readingMinutes = Math.ceil(wordCount / 120);
@@ -3064,17 +3068,27 @@ export function mergeBlogPosts(base: BlogPost[], incoming: BlogPost[]): BlogPost
           return { ...post, readTime: guidedReadTime(editedWordCount) };
         }
       }
+      const refresh = GUIDE_REFRESH_BY_SLUG.get(post.slug);
+      const sections = refresh ? [
+        ...depth.sections.slice(0, -1),
+        { heading: refresh.heading, paragraphs: refresh.paragraphs },
+        ...depth.sections.slice(-1),
+      ] : depth.sections;
+      const sourceUrl = refresh?.sourceUrl;
+      const sources = sourceUrl && !depth.sources.some(source => source.url === sourceUrl)
+        ? [...depth.sources, { label: "منبع تکمیلی این راهنما", url: sourceUrl }]
+        : depth.sources;
       return {
         ...post,
         title: depth.title ?? revision?.title ?? post.title,
         excerpt: depth.excerpt ?? revision?.excerpt ?? post.excerpt,
-        readTime: guidedReadTime(wordCount),
-        lastUpdatedIsoDate: DEPTH_REVISION_DATE,
-        lastUpdatedDate: "۲۷ آذر ۱۴۰۵",
-        sections: depth.sections,
+        readTime: guidedReadTime(countBlogBodyWords(sections)),
+        lastUpdatedIsoDate: refresh ? GUIDE_REFRESH_DATE : DEPTH_REVISION_DATE,
+        lastUpdatedDate: refresh ? "۲۹ آذر ۱۴۰۵" : "۲۷ آذر ۱۴۰۵",
+        sections,
         conclusion: depth.conclusion,
         faqs: depth.faqs,
-        sources: depth.sources,
+        sources,
       };
     }
     if (!revision) return post;
