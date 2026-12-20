@@ -8,13 +8,7 @@ import {
   NeonButton,
   neonButtonClass,
 } from "@/components/ui/NeonButton";
-import {
-  CONTACT_PHONE,
-  CONTACT_PHONE_PERSIAN,
-  CONTACT_TELEGRAM_ID,
-  CONTACT_TELEGRAM_URL,
-  CONTACT_WHATSAPP_URL,
-} from "@/components/brand/ContactLinks";
+import { CONTACT_TELEGRAM_ID } from "@/components/brand/ContactLinks";
 import { formatPrice, formatRtlSafeTitle, getProduct, isProductLifetime, type ProductVariant } from "@/lib/products";
 import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import {
@@ -639,47 +633,26 @@ function Checkout() {
                 <span dir="ltr"> @{CONTACT_TELEGRAM_ID}</span>
               </p>
 
-              <aside aria-label="راهنمای جایگزین ارسال رسید" className="mt-4 rounded-2xl border border-border bg-background/60 p-4 text-xs leading-7 text-foreground">
-                <p className="font-bold">نتوانستید رسید را ارسال کنید؟</p>
-                <p>با پشتیبانی وایچ تماس بگیرید. اگر قبلاً پرداخت کرده‌اید، دوباره واریز نکنید؛ ابتدا دربارهٔ روش ارسال رسید راهنمایی بگیرید.</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {[
-                    { channel: "phone", href: `tel:${CONTACT_PHONE}`, label: "تماس با پشتیبانی" },
-                    { channel: "telegram", href: CONTACT_TELEGRAM_URL, label: "پشتیبانی تلگرام" },
-                    { channel: "whatsapp", href: CONTACT_WHATSAPP_URL, label: "پشتیبانی واتساپ" },
-                  ].map(({ channel, href, label }) => (
-                    <a
-                      key={channel}
-                      href={href}
-                      {...(channel === "phone" ? {} : { target: "_blank", rel: "noopener noreferrer", referrerPolicy: "no-referrer" as const })}
-                      onClick={() => trackGaEvent("checkout_support_click", { channel, item_id: product.slug })}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-primary/30 px-3 font-bold text-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary"
-                    >
-                      {label}
-                      {channel === "phone" && <bdi dir="ltr">{CONTACT_PHONE_PERSIAN}</bdi>}
-                    </a>
-                  ))}
-                </div>
-              </aside>
-
               {/* High-Trust CRO Strip */}
               <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-border/70 bg-secondary/30 p-3 text-[11px] font-bold text-foreground/90">
                 <span>✓ دارای اینماد رسمی</span>
                 <span>✓ تاییدشده در ترب</span>
-                <span>{isLifetime ? "✓ تحویل لینک فایل پس از تأیید رسید" : "✓ پیگیری وضعیت تحویل از طریق پشتیبانی"}</span>
+                <span>✓ تحویل قانونی بدون ریسک بن</span>
                 <span>✓ پشتیبانی آنلاین و تلفنی</span>
               </div>
 
               {/* Smart Checkout Cross-Sell */}
               <div className="mt-4 rounded-2xl border border-primary/30 bg-primary/5 p-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-primary">محصول مرتبط</div>
+                  <div className="text-[11px] font-bold text-primary">پیشنهاد مکمل پرفروش</div>
                   <div className="text-xs font-extrabold text-foreground truncate">
-                    {product.slug === "vaich-study-planner" ? "پلنر لایف‌استایل وایچ" : "پلنر تحصیلی وایچ"}
+                    {isLifetime
+                      ? "اشتراک قانونی جمنای پرو (تحویل روی ایمیل شخصی)"
+                      : "پلنر تحصیلی و زندگی وایچ (دسترسی دائمی بدون تمدید)"}
                   </div>
                 </div>
                 <Link
-                  to={product.slug === "vaich-study-planner" ? "/products/vaich-life-planner" : "/products/vaich-study-planner"}
+                  to={isLifetime ? "/products/gemini" : "/products/vaich-study-planner"}
                   className="shrink-0 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary px-3 py-1.5 text-[11px] font-bold transition-colors"
                 >
                   مشاهده
