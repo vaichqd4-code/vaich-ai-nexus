@@ -8,7 +8,13 @@ import {
   NeonButton,
   neonButtonClass,
 } from "@/components/ui/NeonButton";
-import { CONTACT_TELEGRAM_ID, CONTACT_WHATSAPP_URL } from "@/components/brand/ContactLinks";
+import {
+  CONTACT_PHONE,
+  CONTACT_PHONE_PERSIAN,
+  CONTACT_TELEGRAM_ID,
+  CONTACT_TELEGRAM_URL,
+  CONTACT_WHATSAPP_URL,
+} from "@/components/brand/ContactLinks";
 import { formatPrice, formatRtlSafeTitle, getProduct, isProductLifetime, type ProductVariant } from "@/lib/products";
 import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import {
@@ -634,18 +640,26 @@ function Checkout() {
               </p>
 
               <aside aria-label="راهنمای جایگزین ارسال رسید" className="mt-4 rounded-2xl border border-border bg-background/60 p-4 text-xs leading-7 text-foreground">
-                <p className="font-bold">تلگرام باز نمی‌شود؟</p>
-                <p>با پشتیبانی واتساپ هماهنگ کنید. اگر قبلاً پرداخت کرده‌اید، دوباره واریز نکنید؛ ابتدا دربارهٔ روش ارسال رسید راهنمایی بگیرید.</p>
-                <a
-                  href={CONTACT_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerPolicy="no-referrer"
-                  onClick={() => trackGaEvent("checkout_support_click", { channel: "whatsapp", item_id: product.slug })}
-                  className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-primary/30 px-3 font-bold text-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  راهنمای سفارش در واتساپ
-                </a>
+                <p className="font-bold">نتوانستید رسید را ارسال کنید؟</p>
+                <p>با پشتیبانی وایچ تماس بگیرید. اگر قبلاً پرداخت کرده‌اید، دوباره واریز نکنید؛ ابتدا دربارهٔ روش ارسال رسید راهنمایی بگیرید.</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {[
+                    { channel: "phone", href: `tel:${CONTACT_PHONE}`, label: "تماس با پشتیبانی" },
+                    { channel: "telegram", href: CONTACT_TELEGRAM_URL, label: "پشتیبانی تلگرام" },
+                    { channel: "whatsapp", href: CONTACT_WHATSAPP_URL, label: "پشتیبانی واتساپ" },
+                  ].map(({ channel, href, label }) => (
+                    <a
+                      key={channel}
+                      href={href}
+                      {...(channel === "phone" ? {} : { target: "_blank", rel: "noopener noreferrer", referrerPolicy: "no-referrer" as const })}
+                      onClick={() => trackGaEvent("checkout_support_click", { channel, item_id: product.slug })}
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-primary/30 px-3 font-bold text-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {label}
+                      {channel === "phone" && <bdi dir="ltr">{CONTACT_PHONE_PERSIAN}</bdi>}
+                    </a>
+                  ))}
+                </div>
               </aside>
 
               {/* High-Trust CRO Strip */}
