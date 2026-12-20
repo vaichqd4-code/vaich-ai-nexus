@@ -8,7 +8,7 @@ import {
   NeonButton,
   neonButtonClass,
 } from "@/components/ui/NeonButton";
-import { CONTACT_TELEGRAM_ID } from "@/components/brand/ContactLinks";
+import { CONTACT_TELEGRAM_ID, CONTACT_WHATSAPP_URL } from "@/components/brand/ContactLinks";
 import { formatPrice, formatRtlSafeTitle, getProduct, isProductLifetime, type ProductVariant } from "@/lib/products";
 import { getLiveSiteConfigFn } from "@/lib/site-config.server";
 import {
@@ -633,26 +633,39 @@ function Checkout() {
                 <span dir="ltr"> @{CONTACT_TELEGRAM_ID}</span>
               </p>
 
+              <aside aria-label="راهنمای جایگزین ارسال رسید" className="mt-4 rounded-2xl border border-border bg-background/60 p-4 text-xs leading-7 text-foreground">
+                <p className="font-bold">تلگرام باز نمی‌شود؟</p>
+                <p>با پشتیبانی واتساپ هماهنگ کنید. اگر قبلاً پرداخت کرده‌اید، دوباره واریز نکنید؛ ابتدا دربارهٔ روش ارسال رسید راهنمایی بگیرید.</p>
+                <a
+                  href={CONTACT_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                  onClick={() => trackGaEvent("checkout_support_click", { channel: "whatsapp", item_id: product.slug })}
+                  className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-primary/30 px-3 font-bold text-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  راهنمای سفارش در واتساپ
+                </a>
+              </aside>
+
               {/* High-Trust CRO Strip */}
               <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl border border-border/70 bg-secondary/30 p-3 text-[11px] font-bold text-foreground/90">
                 <span>✓ دارای اینماد رسمی</span>
                 <span>✓ تاییدشده در ترب</span>
-                <span>✓ تحویل قانونی بدون ریسک بن</span>
+                <span>{isLifetime ? "✓ تحویل لینک فایل پس از تأیید رسید" : "✓ پیگیری وضعیت تحویل از طریق پشتیبانی"}</span>
                 <span>✓ پشتیبانی آنلاین و تلفنی</span>
               </div>
 
               {/* Smart Checkout Cross-Sell */}
               <div className="mt-4 rounded-2xl border border-primary/30 bg-primary/5 p-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-primary">پیشنهاد مکمل پرفروش</div>
+                  <div className="text-[11px] font-bold text-primary">محصول مرتبط</div>
                   <div className="text-xs font-extrabold text-foreground truncate">
-                    {isLifetime
-                      ? "اشتراک قانونی جمنای پرو (تحویل روی ایمیل شخصی)"
-                      : "پلنر تحصیلی و زندگی وایچ (دسترسی دائمی بدون تمدید)"}
+                    {product.slug === "vaich-study-planner" ? "پلنر لایف‌استایل وایچ" : "پلنر تحصیلی وایچ"}
                   </div>
                 </div>
                 <Link
-                  to={isLifetime ? "/products/gemini" : "/products/vaich-study-planner"}
+                  to={product.slug === "vaich-study-planner" ? "/products/vaich-life-planner" : "/products/vaich-study-planner"}
                   className="shrink-0 rounded-xl bg-primary/15 hover:bg-primary/25 text-primary px-3 py-1.5 text-[11px] font-bold transition-colors"
                 >
                   مشاهده
