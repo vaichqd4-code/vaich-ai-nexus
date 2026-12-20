@@ -1,7 +1,9 @@
+import { getVerifiedAiModelNotes } from "@/data/verifiedAiModels";
 import { PRODUCT_EDITORIAL_SOURCES, type ProductEditorial } from "@/data/productEditorial";
 
 export function ProductEditorialSection({ entry, slug }: { entry: ProductEditorial; slug: string }) {
   const source = PRODUCT_EDITORIAL_SOURCES[slug];
+  const modelSources = getVerifiedAiModelNotes(slug)?.sources ?? [];
   return (
     <div className="mt-8 space-y-5">
       <section aria-labelledby="product-decision" className="rounded-3xl border border-border/70 bg-card/70 p-5 sm:p-7">
@@ -9,13 +11,16 @@ export function ProductEditorialSection({ entry, slug }: { entry: ProductEditori
         <ul className="mt-4 list-disc space-y-2 ps-5 text-sm leading-7 text-muted-foreground">
           {entry.points.map(point => <li key={point}>{point}</li>)}
         </ul>
-        {source && (
-          <p className="mt-3 text-xs text-muted-foreground">
-            برای بررسی محدودهٔ قابلیت‌ها و شرایط:{" "}
-            <a className="text-primary underline underline-offset-4" href={source.href} rel="noopener noreferrer" target="_blank">
-              {source.label}
-            </a>
-          </p>
+        {(source || modelSources.length > 0) && (
+          <ul aria-label="منابع رسمی قابلیت‌ها و شرایط" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+            {[...new Map([...(source ? [source] : []), ...modelSources].map(ref => [ref.href, ref])).values()].map(ref => (
+              <li key={ref.href}>
+                <a className="text-primary underline underline-offset-4" href={ref.href} rel="noopener noreferrer" target="_blank">
+                  {ref.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
       <section aria-labelledby="product-faq" className="rounded-3xl border border-border/70 bg-card/70 p-5 sm:p-7">

@@ -1,4 +1,5 @@
 import { getProductEditorial } from "@/data/productEditorial";
+import { getVerifiedAiModelNotes } from "@/data/verifiedAiModels";
 import { ProductEditorialSection } from "@/components/product/ProductEditorialSection";
 import { absoluteSeoImage, ORGANIZATION_ID, seoText } from "@/lib/vaich-detail-seo";
 import { SITE_ORIGIN, breadcrumbSchema, jsonLdScript } from "@/lib/seo-pages";
@@ -224,7 +225,9 @@ function ProductDetail() {
   // همگام‌سازی زنده با آخرین نسخه کاتالوگ (پنل ادمین / کلاد)
   const product: Product = useMemo(() => {
     const matched = liveProducts.find((p) => p.slug === loaderProduct.slug);
-    return matched || loaderProduct;
+    const current = matched || loaderProduct;
+    const modelNotes = getVerifiedAiModelNotes(current.slug);
+    return modelNotes ? { ...current, features: modelNotes.highlights } : current;
   }, [liveProducts, loaderProduct]);
 
   const variants: ProductVariant[] = product.variants || [];
