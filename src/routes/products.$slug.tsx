@@ -1,5 +1,6 @@
 import { getProductEditorial } from "@/data/productEditorial";
 import { getVerifiedAiModelNotes } from "@/data/verifiedAiModels";
+import { getCatalogFacts } from "@/data/catalogFactsDec20";
 import { ProductEditorialSection } from "@/components/product/ProductEditorialSection";
 import { absoluteSeoImage, ORGANIZATION_ID, seoText } from "@/lib/vaich-detail-seo";
 import { SITE_ORIGIN, breadcrumbSchema, jsonLdScript } from "@/lib/seo-pages";
@@ -227,7 +228,14 @@ function ProductDetail() {
     const matched = liveProducts.find((p) => p.slug === loaderProduct.slug);
     const current = matched || loaderProduct;
     const modelNotes = getVerifiedAiModelNotes(current.slug);
-    return modelNotes ? { ...current, features: modelNotes.highlights } : current;
+    const catalogFacts = getCatalogFacts(current.slug);
+    if (!catalogFacts) return modelNotes ? { ...current, features: modelNotes.highlights } : current;
+    const features = modelNotes
+      ? current.slug === "chatgpt-plus"
+        ? [...modelNotes.highlights.slice(0, 3), ...catalogFacts.highlights]
+        : modelNotes.highlights
+      : catalogFacts.highlights;
+    return { ...current, features };
   }, [liveProducts, loaderProduct]);
 
   const variants: ProductVariant[] = product.variants || [];
@@ -343,6 +351,11 @@ function ProductDetail() {
   const isReadyGmailPlan = (variant?: ProductVariant) =>
     product.slug === "chatgpt-plus" && variant?.id === "gpt-ded-1m";
   const hasReadyGmailSelected = isReadyGmailPlan(activeVariant);
+  const correctedVariantNotes = getCatalogFacts(product.slug)?.variantNotes;
+  const variantShortNote = activeVariant && !isVariantOutOfStock && correctedVariantNotes
+    && Object.hasOwn(correctedVariantNotes, activeVariant.id)
+    ? correctedVariantNotes[activeVariant.id]
+    : activeVariant?.shortNote;
   const editorial = getProductEditorial(product.slug);
   const safeTitle = formatRtlSafeTitle(product.name);
 
@@ -891,7 +904,7 @@ function ProductDetail() {
                   )}
 
                   {/* Dynamic Short Description for the Selected Variant */}
-                  {!hasReadyGmailSelected && activeVariant?.shortNote && (
+                  {!hasReadyGmailSelected && variantShortNote && (
                     <div
                       className={cn(
                         "rounded-2xl border p-3 text-[11px] sm:text-xs leading-6 flex items-start gap-2",
@@ -901,7 +914,7 @@ function ProductDetail() {
                       )}
                     >
                       <Info className={cn("h-4 w-4 shrink-0 mt-0.5", isVariantOutOfStock ? "text-rose-500" : "text-primary")} />
-                      <span>{activeVariant.shortNote}</span>
+                      <span>{variantShortNote}</span>
                     </div>
                   )}
                 </div>

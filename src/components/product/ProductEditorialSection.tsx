@@ -1,9 +1,13 @@
+import { getCatalogFacts } from "@/data/catalogFactsDec20";
 import { getVerifiedAiModelNotes } from "@/data/verifiedAiModels";
 import { PRODUCT_EDITORIAL_SOURCES, type ProductEditorial } from "@/data/productEditorial";
 
 export function ProductEditorialSection({ entry, slug }: { entry: ProductEditorial; slug: string }) {
   const source = PRODUCT_EDITORIAL_SOURCES[slug];
-  const modelSources = getVerifiedAiModelNotes(slug)?.sources ?? [];
+  const modelNotes = getVerifiedAiModelNotes(slug);
+  const catalogFacts = getCatalogFacts(slug);
+  const modelSources = [...(modelNotes?.sources ?? []), ...(catalogFacts?.sources ?? [])];
+  const additionalFacts = modelNotes && slug !== "chatgpt-plus" ? catalogFacts?.highlights ?? [] : [];
   return (
     <div className="mt-8 space-y-5">
       <section aria-labelledby="product-decision" className="rounded-3xl border border-border/70 bg-card/70 p-5 sm:p-7">
@@ -11,6 +15,11 @@ export function ProductEditorialSection({ entry, slug }: { entry: ProductEditori
         <ul className="mt-4 list-disc space-y-2 ps-5 text-sm leading-7 text-muted-foreground">
           {entry.points.map(point => <li key={point}>{point}</li>)}
         </ul>
+        {additionalFacts.length > 0 && (
+          <ul aria-label="جزئیات بررسی‌شدهٔ پلن" className="mt-4 list-disc space-y-2 ps-5 text-sm leading-7 text-muted-foreground">
+            {additionalFacts.map(fact => <li key={fact}>{fact}</li>)}
+          </ul>
+        )}
         {(source || modelSources.length > 0) && (
           <ul aria-label="منابع رسمی قابلیت‌ها و شرایط" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
             {[...new Map([...(source ? [source] : []), ...modelSources].map(ref => [ref.href, ref])).values()].map(ref => (
