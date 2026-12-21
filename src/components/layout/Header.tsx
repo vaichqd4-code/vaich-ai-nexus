@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/Logo";
 import { CartEntry } from "@/components/cart/CartControls";
 import { NeonLink } from "@/components/ui/NeonButton";
+import { getProductCardTitle } from "@/lib/product-card-title";
 import { cn } from "@/lib/utils";
 import {
   Search,
@@ -63,7 +64,7 @@ export function Header() {
     ? products.filter((p) => {
         const q = searchQuery.trim().toLowerCase();
         return (
-          p.name.toLowerCase().includes(q) ||
+          getProductCardTitle(p).toLowerCase().includes(q) ||
           p.description.toLowerCase().includes(q) ||
           p.slug.toLowerCase().includes(q) ||
           (p.badge && p.badge.toLowerCase().includes(q))
@@ -353,8 +354,8 @@ export function Header() {
                         <ServiceIcon slug={p.slug} alt="" {...(p.iconUrl ? { iconUrl: p.iconUrl } : {})} className="h-10 w-10 shrink-0 rounded-xl" />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors truncate">
-                              {p.name}
+                            <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2" dir="rtl">
+                              {getProductCardTitle(p)}
                             </span>
                             {p.badge && (
                               <span className="rounded-full bg-primary/10 px-1.5 py-0.2 text-[9px] font-bold text-primary shrink-0">
