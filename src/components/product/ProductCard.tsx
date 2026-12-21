@@ -11,6 +11,7 @@ import {
   getProductPricingSummary,
   type Product,
 } from "@/lib/products";
+import { getProductCardTitle } from "@/lib/product-card-title";
 import { cn } from "@/lib/utils";
 
 function getMaxDurationBadge(product: Product, isLifetime: boolean): string | undefined {
@@ -166,7 +167,8 @@ export function ProductCard({
     (product.reviews?.length || 0) + extraReviews
   );
 
-  const safeTitle = formatRtlSafeTitle(product.name);
+  const cardTitle = getProductCardTitle(product);
+  const safeTitle = formatRtlSafeTitle(cardTitle);
 
   return (
     <article
@@ -200,7 +202,7 @@ export function ProductCard({
         to="/products/$slug"
         params={{ slug: product.slug }}
         preload="intent"
-        aria-label={`مشاهده و خرید ${product.name}`}
+        aria-label={cardTitle}
         className="group/link flex flex-col gap-2.5 focus:outline-none"
       >
         {/* Top Image Frame: Rectangular 16:10 for Planners, bodocp.com Larger Full-Frame Square for Standard Products (same outer card size) */}
@@ -294,7 +296,7 @@ export function ProductCard({
             dir="rtl"
             style={{ unicodeBidi: "isolate" }}
             className="line-clamp-2 min-h-[2.25rem] sm:min-h-[2.5rem] text-[12px] sm:text-sm font-black tracking-tight text-foreground group-hover/link:text-primary transition-colors leading-4.5 sm:leading-5"
-            title={product.name}
+            title={cardTitle}
           >
             {safeTitle}
           </Heading>

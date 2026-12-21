@@ -8,6 +8,7 @@ import { Section } from "@/components/layout/Section";
 import { ProductCard } from "@/components/product/ProductCard";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { SupportCta } from "@/components/sections/SupportCta";
+import { getProductCardTitle } from "@/lib/product-card-title";
 import { useDynamicProducts } from "@/lib/products";
 import { getStorefrontCatalogConfig } from "@/lib/site-config.server";
 
@@ -78,7 +79,7 @@ function ProductsPage() {
 
     return result.filter((product) => {
       const searchableText = [
-        product.name,
+        getProductCardTitle(product),
         product.slug,
         product.description,
         product.duration ?? "",

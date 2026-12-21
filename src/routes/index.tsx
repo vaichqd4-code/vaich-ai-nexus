@@ -1,3 +1,4 @@
+import { getProductCardTitle } from "@/lib/product-card-title";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fragment, useEffect, useState, useRef, useMemo, lazy, Suspense, type TouchEvent } from "react";
 import { Section } from "@/components/layout/Section";
@@ -654,7 +655,7 @@ function Home() {
     if (!q) return products;
     return products.filter(
       (p) =>
-        p.name.toLowerCase().includes(q) ||
+        getProductCardTitle(p).toLowerCase().includes(q) ||
         (p.service && p.service.toLowerCase().includes(q)) ||
         (p.description && p.description.toLowerCase().includes(q)) ||
         (p.duration && p.duration.toLowerCase().includes(q)),
