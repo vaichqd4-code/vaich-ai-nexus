@@ -49,6 +49,28 @@ import {
   Images,
 } from "lucide-react";
 
+// Match the actual provider for reviewed catalog entries, not the seller.
+const verifiedProductBrands = new Map<string, string>([
+  ["chatgpt-plus", "OpenAI"],
+  ["gemini", "Google"],
+  ["gemini-pro", "Google"],
+  ["gemini-plus", "Google"],
+  ["antigravity-gemini-pro", "Google"],
+  ["google-one", "Google"],
+  ["x-premium", "X"],
+  ["vaich-life-planner", "VAICH"],
+  ["vaich-study-planner", "VAICH"],
+  ["claude", "Anthropic"],
+  ["telegram-premium", "Telegram"],
+  ["telegram-stars", "Telegram"],
+  ["canva-pro", "Canva"],
+  ["super-grok", "xAI"],
+  ["higgsfield-ai", "Higgsfield"],
+  ["capcut-pro", "CapCut"],
+  ["netflix", "Netflix"],
+  ["spotify", "Spotify"],
+]);
+
 export const Route = createFileRoute("/products/$slug")({
   loader: async ({ params }) => {
     const raw = (params.slug || "").toLowerCase();
@@ -128,6 +150,7 @@ export const Route = createFileRoute("/products/$slug")({
         [variant.option1, variant.option2].filter(Boolean).join("، "),
       )] : [],
     ) : hasPrice(product.price) ? [makeOffer(product.price, !pricing.isOutOfStock)] : [];
+    const brandName = verifiedProductBrands.get(product.slug);
     const productLd = {
       "@context": "https://schema.org",
       "@type": "Product",
@@ -137,6 +160,7 @@ export const Route = createFileRoute("/products/$slug")({
       description: editorial?.lead ?? (product.description || description),
       ...(images.length ? { image: images } : {}),
       sku: product.slug,
+      ...(brandName ? { brand: { "@type": "Brand", name: brandName } } : {}),
       ...(offers.length ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
     };
 
