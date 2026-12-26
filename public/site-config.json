@@ -3,8 +3,8 @@
     {
       "slug": "chatgpt-plus",
       "name": "ChatGPT Plus",
-      "price": 5200000,
-      "discountPercent": 20,
+      "price": 6200000,
+      "discountPercent": 0,
       "duration": "۱ ماهه",
       "description": "اشتراک قانونی و اختصاصی ChatGPT Plus شرکت OpenAI (پلن رسمی ۲۰ دلاری)؛ مجهز به مدل‌های پرچمدار و جدید GPT-6.1 Sol و GPT-6 Sol، مدل سریع GPT-6 Luna، دسترسی تخصصی GPT-6 Astra در محیط‌های Codex و ChatGPT Work، بوم تعاملی Canvas، فضای کاری Prism، پژوهش عمیق Deep Research و حالت صوتی زنده Advanced Voice Mode.",
       "isLifetime": false,
@@ -20,9 +20,9 @@
           "id": "gpt-ded-1m",
           "option1": "اکانت اختصاصی روی ایمیل جدید (بدون تیم)",
           "option2": "۱ ماهه",
-          "price": 5200000,
+          "price": 6200000,
           "originalPrice": 6500000,
-          "discountPercent": 20,
+          "discountPercent": 0,
           "inStock": true,
           "shortNote": "اشتراک نسخه ۲۰ دلاری رسمی OpenAI (پلاس) است و به‌جای ایمیل شخصی فعلی‌تان، روی یک ایمیل جدید، کاملاً اختصاصی و بدون تیم تحویل داده می‌شود. به این ترتیب ایمیل اصلی شما کاملاً امن و دست‌نخورده می‌ماند و یک فضای کاری تمیز، خصوصی و مستقل (با امکان تغییر رمز) فقط در اختیار خودتان خواهید داشت."
         }
@@ -116,8 +116,7 @@
         "/chatgpt-logo.svg"
       ],
       "enableFullscreenGallery": false,
-      "badge": "آفر ویژه 🔥",
-      "originalPrice": 6500000
+      "badge": "آفر ویژه 🔥"
     },
     {
       "slug": "gemini",
@@ -5054,5 +5053,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-18T21:26:53.681Z"
+  "updatedAt": "2026-12-26T14:33:54.216Z"
 }
