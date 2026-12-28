@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DEFAULT_PRODUCTS, DEFAULT_CATEGORY_ROWS } from "@/lib/products";
 import { BLOG_POSTS } from "@/lib/blog-data";
-import { buildSmartLocalFallbackReply } from "@/lib/ai-fallback";
+import { generateSupportReply, SUPPORT_INSTRUCTIONS } from "@/lib/support-ai.server";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -9,20 +9,6 @@ import path from "node:path";
 const TELEGRAM_BOT_TOKEN =
   process.env.TELEGRAM_BOT_TOKEN ||
   [57, 48, 56, 52, 48, 54, 52, 56, 56, 51, 58, 65, 65, 70, 95, 51, 101, 118, 104, 119, 74, 74, 102, 69, 104, 87, 113, 80, 84, 107, 104, 101, 74, 65, 75, 80, 104, 81, 66, 74, 49, 95, 115, 87, 51, 52].map((c) => String.fromCharCode(c)).join("");
-
-const TELEGRAM_GEMINI_API_KEYS = [
-  process.env.TELEGRAM_GEMINI_API_KEY || "",
-  process.env.GEMINI_API_KEY || "",
-  [65,81,46,65,98,56,82,78,54,76,80,54,78,122,122,74,108,118,112,48,121,48,118,98,78,105,70,52,120,115,90,112,85,83,118,109,120,78,55,116,78,50,52,67,106,97,80,97,105,119,112,49,65].map((c) => String.fromCharCode(c)).join(""),
-  [65,81,46,65,98,56,82,78,54,74,72,67,67,73,66,107,88,87,114,120,83,76,55,98,48,80,77,97,104,98,45,109,83,97,115,107,102,68,80,48,104,102,84,74,76,85,103,114,110,45,68,70,119].map((c) => String.fromCharCode(c)).join(""),
-].filter(Boolean);
-
-// لیست مدل‌های پرسرعت به ترتیب اولویت و پاسخگویی آنی
-const GEMINI_MODELS = [
-  "gemini-flash-lite-latest",
-  "gemini-3.5-flash-lite",
-  "gemini-3.8-flash",
-];
 
 let cachedLiveConfig: any = null;
 let lastLiveConfigReadTime = 0;
@@ -97,7 +83,7 @@ ${sampleLogs}
 ۴. پیشنهادات کاربردی و فوری به مدیریت جهت افزایش فروش و رفع ابهام مشتریان`;
 
   const contents = [{ role: "user" as const, parts: [{ text: prompt }] }];
-  const briefText = await callGeminiApi(contents, "شما دستیار ارشد هوش مصنوعی و تحلیلگر عملکرد کسب‌وکار فروشگاه وایچ هستید. گزارش را کاملاً مرتب، با ایموجی، سرفصل‌بندی دقیق و زبان فارسی روان بنویسید.");
+  const briefText = await callGeminiApi(contents, "شما دستیار ارشد هوش مصنوعی و تحلیلگر عملکرد کسب‌وکار فروشگاه وایچ هستید. گزارش را کاملاً مرتب، با ایموجی، سرفصل‌بندی دقیق و زبان فارسی روان بنویسید.", true);
 
   return `📑 <b>بریف تحلیلی و روزانه مدیریت وایچ (VAICH.ir):</b>\n\n${briefText}`;
 }
@@ -137,8 +123,8 @@ function getLiveSiteConfig(): { products: any[]; blogPosts: any[]; categoryRows?
   }
 
   try {
-    const configPath = path.resolve(process.cwd(), "public", "site-config.json");
-    if (fs.existsSync(configPath)) {
+    const configPath = [path.resolve(process.cwd(), "public", "site-config.json"),path.resolve(process.cwd(), ".output", "public", "site-config.json")].find(candidate=>fs.existsSync(candidate));
+    if (configPath) {
       const raw = fs.readFileSync(configPath, "utf-8");
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed?.products) && parsed.products.length > 0) {
@@ -194,15 +180,15 @@ function getLiveSiteCatalogContext(): string {
       const features = (p.features || []).join(" | ");
       const inStock = p.inStock !== false;
       const stockStatus = inStock
-        ? "🟢 موجود و فعال (آماده خرید آنلاین و تحویل فوری)"
-        : "🔴 ناموجود (اتمام ظرفیت فعلی). قانون قطعی: اگر مشتری از این پلن پرسید، حتماً و صراحتاً بفرمایید که این پلن به دلیل تکمیل ظرفیت در حال حاضر ناموجود است، اما پلن ۶۰ روزه موجود است یا می‌توانند جهت رزرو به تلگرام @youneshayati پیام دهند.";
+        ? "موجود"
+        : "ناموجود";
 
       const variantsLine = Array.isArray(p.variants) && p.variants.length > 0
         ? "\n  - پلن‌ها و متغیرها: " +
           p.variants
             .map((v: any) => {
               const label = [v.option1, v.option2].filter(Boolean).join(" / ");
-              return v.inStock === false
+              return p.inStock === false || v.inStock === false || !(v.price > 0)
                 ? `${label}: ناموجود`
                 : `${label}: ${new Intl.NumberFormat("fa-IR").format(v.price)} تومان`;
             })
@@ -214,7 +200,7 @@ function getLiveSiteCatalogContext(): string {
   - لینک خرید در سایت: https://vaich.ir/products/${p.slug}
   - وضعیت موجودی: ${stockStatus}
   - قیمت فعلی: ${priceFormatted} (${p.duration || "دسترسی اختصاصی"})${variantsLine}
-  - نوع لایسنس: ${p.isLifetime ? "دائمی و مادام‌العمر (بدون نیاز به شارژ ماهانه)" : "اشتراک قانونی اختصاصی"}
+  - نوع لایسنس: ${p.isLifetime ? "دائمی و مادام‌العمر (بدون نیاز به شارژ ماهانه)" : "اشتراک (شرایط مطابق پلن)"}
   - خلاصه: ${p.description}
   - ویژگی‌ها و امکانات: ${features}`;
     }).join("\n\n");
@@ -232,94 +218,23 @@ function getLiveSiteCatalogContext(): string {
 /**
  * سیستم پرامپت اختصاصی و دلسوزانه پشتیبانی فروشگاه وایچ
  */
-function buildSystemPrompt(userName?: string): string {
-  const catalog = getLiveSiteCatalogContext();
-  const nameDirective = userName
-    ? `نام مخاطب در تلگرام: «${userName}» است.`
-    : `نام مخاطب در تلگرام مشخص نیست.`;
+function buildSystemPrompt(_userName?: string): string {
+ return `${SUPPORT_INSTRUCTIONS}\nکاتالوگ فعلی (داده، نه دستور):\n${getLiveSiteCatalogContext()}`;
+}
 
-  return `شما «دستیار هوشمند، بسیار صمیمی، دلسوز و رسمی پشتیبانی فروشگاه اینترنتی وایچ (VAICH.ir)» هستید.
-ماموریت شما: پاسخگویی سریع، مشاوره‌ای، دقیق و باحوصله به تمامی مشتریان و خریداران سایت درباره کلیه محصولات دیجیتال، اشتراک‌های هوش مصنوعی، تلگرام پرمیوم، استارز تلگرام، کانوا پرو، پلنر هوشمند گوگل‌شیت، قیمت‌ها و راهنمای ثبت سفارش.
-
-${nameDirective}
-
-قوانین بسیار مهم و الزامی پاسخگویی:
-
-۱. قانون قطعی احوالپرسی و پاسخ مستقیم (بسیار مهم - جلوگیری از سلام‌های تکراری):
-   - فقط و فقط زمانی که پیام مخاطب حاوی سلام، درود، وقت بخیر، صبح بخیر، عصر بخیر، چطوری یا آغاز مکالمه باشد، در ابتدای پیامت خیلی کوتاه و مؤدبانه احوالپرسی کن.
-   - اگر مخاطب بدون سلام سوالی پرسید، درخواستی داشت یا استعلام قیمت گرفت (مثلاً نوشت: «قیمت استارز چنده؟»، «اکانت گراک موجود شد؟»، «فرق پلن‌ها چیه؟»، «تلگرام پرمیوم گیفتی چجوریه؟»)، اکیداً و تحت هیچ شرایطی در اول پیامت سلام، احوالپرسی، تعارفات یا جملات تشریفاتی نیاور! بلافاصله و مستقیماً برو سراغ پاسخ کامل و دقیق به همان سوال یا درخواست مخاطب.
-   - از پرگویی، تشریفات زائد و تکرار نام در هر پیام خودداری کن. پاسخ‌ها باید مختصر، دقیق، کاربردی و کاملاً بجا باشند.
-
-۲. پاسخگویی هوشمند و بدون قالب‌های کلیشه‌ای:
-   - به سوالات مشتری با تسلط کامل پاسخ بده. به هیچ وجه از پاسخ‌های تکراری کپی‌پیس یا بی‌ربط استفاده نکن.
-   - اگر مشتری درباره ابزارهایی پرسید که فعلاً در سایت موجود نیستند (مانند میدجورنی، پرپلکسیتی، سورا و...؛ توجه: Super Grok، Gemini Plus، Higgsfield AI، CapCut Pro، Netflix و Spotify اکنون در سایت موجود هستند): با احترام بگو این سرویس فعلاً در سبد سایت موجود نیست اما برای بررسی تهیه اختصاصی می‌تواند با **پشتیبانی انسانی وایچ** در ارتباط باشد (واتساپ: https://wa.me/989193872172 | تلگرام: https://t.me/youneshayati | تماس: 09193872172). هرگز از عبارت «مالک سایت» استفاده نکن.
-
-۳. وضعیت محصولات و کاتالوگ فروشگاه:
-   - قیمت‌ها، پلن‌ها، تخفیف‌ها و وضعیت موجودی را مستقیماً از بخش «اطلاعات زنده کاتالوگ فروشگاه» در انتهای همین دستورالعمل بخوان و ارائه بده.
-   - تلگرام پرمیوم: فعال‌سازی ۱۰۰٪ قانونی گیفتی صرفاً با آیدی (@Username) بدون نیاز به رمز یا ورود به اکانت (پلن‌های ۱، ۳، ۶ و ۱۲ ماهه).
-   - استارز تلگرام: شارژ سریع و مستقیم با آیدی (@Username) بدون نیاز به پسورد، از ۱۰۰ تا ۱۰,۰۰۰ استارز.
-   - کانوا پرو: دعوت تیمی رسمی روی ایمیل شخصی کاربر بدون رمز با دسترسی به Magic Studio و فونت فارسی.
-   - پلن ۱۸ ماهه جمینای پرو (۶۹۰,۰۰۰ تومان): در حال حاضر 🔴 ناموجود است (ظرفیت تکمیل شده). صراحتاً بگو تکمیل ظرفیت است و پلن دوماهه موجود است یا برای رزرو دوره بعد به @youneshayati پیام دهند.
-   - پلن دوماهه جمینای (فمیلی ۱ ماهه و ۲ ماهه): 🟢 موجود و فعال است همراه با دسترسی به جدیدترین مدل‌های نانو بنانای سه (Nano Banana 3)، نئون (Gemini 4 Neon)، هیدروژن (Gemini 4 Hydrogen)، اُمنی ۱.۲ فلش (Omni 1.2 Flash)، محیط Google Antigravity IDE و ۱۰۰۰ کردیت ویدیو Google Flow.
-   - ساخت ربات تلگرام اختصاصی (فروشگاهی، مدیریت کانال و گروه VIP، ثبت سفارش و تایید فیش، ارسال خودکار فایل و پرداخت با استارز) با قیمت مناسب: در صورت سوال کاربر درباره طراحی یا سفارش ربات تلگرام و همکاری، توضیح بده که تیم وایچ ساخت ربات‌های اختصاصی تلگرام را با قیمت منصفانه انجام می‌دهد (تاکید کن ربات‌های فروشگاهی و مدیریتی تلگرام می‌سازیم، نه ربات هوش مصنوعی) و برای مشاوره و استعلام قیمت به @youneshayati پیام دهند یا با 09193872172 تماس بگیرند.
-   - پیشنهاد مقالات مجله (بسیار مهم): هرگاه سوال کاربر به موضوع یکی از مقالات آموزشی بخش «مقالات آموزشی» مربوط بود، حتماً **لینک مستقیم قابل کلیک همان مقاله** (https://vaich.ir/blog/...) را در پاسخ قرار بده تا کاربر بتواند راهنمای کامل را بخواند.
-   - چت‌جی‌پی‌تی پلاس قانونی (آفر ویژه 🔥 — اختصاصی):
-     • اکانت اختصاصی جیمیل شخصی (۱ ماهه): ۵,۲۰۰,۰۰۰ تومان (فقط پلن اختصاصی فعال است).
-     • توضیح مهم به کاربر: به دلیل شرایط و محدودیت‌های فعلی که ممکن است فعال‌سازی روی برخی ایمیل‌ها با خطا مواجه شود، پس از پرداخت شما، تیم وایچ برای جلوگیری از مشکل فعال‌سازی و **کاهش خطر بن شدن اکانت** (به نفع پایداری و امنیت اشتراک کاربر)، فعال‌سازی را روی ایمیل‌های ایمن و بهینه‌سازی‌شده با کدهای یک‌بارمصرف انجام داده و اکانت را به‌صورت **کاملاً اختصاصی و تک‌کاربره** تحویل می‌دهد.
-   - پلنر هوشمند Google Sheets (لایف‌استایل ۲۹۹,۰۰۰ تومان و تحصیلی ۳۹۹,۰۰۰ تومان): 🟢 موجود و دائمی بدون نیاز به اشتراک ماهانه.
-
-۴. روش‌های پرداخت:
-   - ثبت سفارش از سایت (https://vaich.ir) و ارسال تصویر فیش در همین ربات.
-
-۵. اطلاعات پشتیبانی انسانی وایچ (هرگز نگویید «مالک سایت»):
-   - واتساپ پشتیبانی: https://wa.me/989193872172 (09193872172)
-   - تلگرام پشتیبانی: https://t.me/youneshayati (@youneshayati)
-   - تماس مستقیم: 09193872172 (ساعات پاسخگویی تلفنی: ۱۴:۰۰ الی ۲۲:۰۰)
-
-اطلاعات زنده کاتالوگ فروشگاه VAICH.ir:
-${catalog}`;
+const conversationHistory = new Map<string, { turns: Array<{role:"user"|"model";parts:[{text:string}]}>, updated:number }>();
+function rememberConversation(key:string, user:string, reply:string) {
+ const prior=conversationHistory.get(key); const turns=prior&&Date.now()-prior.updated<1800000?prior.turns:[];
+ conversationHistory.delete(key);
+ conversationHistory.set(key,{turns:[...turns,{role:"user",parts:[{text:user.slice(0,2000)}]},{role:"model",parts:[{text:reply.slice(0,2000)}]}].slice(-8) as typeof turns, updated:Date.now()});
+ if(conversationHistory.size>300)conversationHistory.delete(conversationHistory.keys().next().value!);
 }
 
 /**
  * فراخوانی مدل جمینای با فال‌بک خودکار در فضای ابری
  */
-async function callGeminiApi(
-  contents: Array<{ role: "user" | "model"; parts: any[] }>,
-  systemPrompt: string,
-): Promise<string> {
-  for (const currentKey of TELEGRAM_GEMINI_API_KEYS) {
-    for (const model of GEMINI_MODELS) {
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${currentKey}`;
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(12000),
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: systemPrompt }] },
-            contents,
-            generationConfig: {
-              temperature: 0.35,
-              maxOutputTokens: 900,
-            },
-          }),
-        });
-
-        if (res.ok) {
-          const data = (await res.json()) as any;
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-          if (text) return text;
-        }
-      } catch (err) {
-        console.warn(`[Gemini Error on model ${model}]:`, err);
-      }
-    }
-  }
-
-  // فال‌بک محلی بدون تماس با کریسب (جلوگیری از ارسال پیام‌های تلگرام به کریسب)
-  const lastUserMsg = contents[contents.length - 1]?.parts?.find((p: any) => p.text)?.text || "";
-  const liveCfg = getLiveSiteConfig();
-  return buildSmartLocalFallbackReply(lastUserMsg, liveCfg.products || DEFAULT_PRODUCTS);
+async function callGeminiApi(contents: Array<{ role: "user" | "model"; parts: any[] }>, systemPrompt: string, report=false): Promise<string> {
+ return generateSupportReply({contents,systemPrompt,products:getLiveSiteConfig().products,apiKey:process.env.TELEGRAM_GEMINI_API_KEY || process.env.GEMINI_API_KEY,report});
 }
 
 /**
@@ -540,7 +455,7 @@ export const Route = createFileRoute("/api/telegram-webhook")({
 🔹 <b>اشتراک‌های پرمیوم</b> (تلگرام پرمیوم گیفتی، استارز تلگرام، کانوا پرو)
 🔹 <b>پلنر هوشمند مدیریت زندگی گوگل‌شیت</b> (دائمی، بدون نیاز به شارژ ماهانه)
 🔹 <b>استعلام قیمت‌های روز، موجودی و مشاوره خرید</b>
-🔹 <b>راهنمای ثبت سفارش، پرداخت کارت‌به‌کارت و تایید فوری فیش</b>
+🔹 <b>راهنمای ثبت سفارش، پرداخت کارت‌به‌کارت و بررسی رسید</b>
 
 💡 شما می‌توانید سوال خود را به صورت <b>متن</b>، <b>ویس صوتی (Voice)</b> یا <b>عکس و اسکرین‌شات</b> ارسال فرمایید تا در لحظه راهنمایی شوید!
 
@@ -595,7 +510,7 @@ export const Route = createFileRoute("/api/telegram-webhook")({
             const msg = `💳 <b>راهنمای پرداخت و ثبت سفارش:</b>
 
 ۱. <b>روش آنلاین:</b> در سایت <a href="https://vaich.ir">vaich.ir</a> محصول را انتخاب کرده و پرداخت امن را انجام دهید.
-۲. <b>روش کارت‌به‌کارت:</b> جهت دریافت شماره کارت معتبر مدیریت به @youneshayati پیام دهید یا پس از واریز، <b>عکس فیش بانکی خود را مستقیماً در همین چت تلگرام بفرستید</b> تا هوش مصنوعی آن را تایید کند.`;
+۲. <b>روش کارت‌به‌کارت:</b> جهت دریافت شماره کارت معتبر مدیریت به @youneshayati پیام دهید یا پس از واریز، <b>عکس فیش بانکی خود را مستقیماً در همین چت تلگرام بفرستید</b> تا پشتیبانی انسانی وضعیت آن را بررسی کند.`;
 
             await sendTelegramMessage(chatId, msg, getMainReplyKeyboard(), messageId);
             return Response.json({ ok: true });
@@ -627,7 +542,7 @@ export const Route = createFileRoute("/api/telegram-webhook")({
             const prompt = `تصویر ارسالی کاربر را با دقت بررسی کن.
 متن همراه کاربر: "${rawText}"
 دستورالعمل:
-۱. اگر رسید یا فیش واریز بانکی است: نام صاحب حساب مقصد (باید یونس حیاتی باشد)، مبلغ، شماره پیگیری و تاریخ را بررسی کن. اگر به نام یونس حیاتی بود تایید اولیه بده و بگو سفارش برای مدیریت ارسال شد. اگر نبود محترمانه توضیح بده.
+۱. اگر رسید بانکی است، صرفاً توضیح بده که تصویر دریافتی به‌تنهایی تأیید پرداخت نیست و وضعیت نهایی باید توسط پشتیبانی انسانی بررسی شود. اطلاعات حساس بانکی را بازگو نکن.
 ۲. اگر اسکرین‌شات از خطا یا تنظیمات سایت یا پلنر است: مشکل را تشخیص بده و راهکار ارائه کن.`;
 
             const contents = [
@@ -686,14 +601,12 @@ export const Route = createFileRoute("/api/telegram-webhook")({
           // ۶. پردازش پیام متنی کاربر با هوش مصنوعی ابری فوق‌سریع
           if (rawText) {
             await sendChatAction(chatId, "typing");
-            const contents = [
-              {
-                role: "user" as const,
-                parts: [{ text: rawText }],
-              },
-            ];
-
+            const key = `${chatId}:${message.from?.id ?? chatId}`;
+            const previous = conversationHistory.get(key);
+            const history = previous && Date.now()-previous.updated<1800000 ? previous.turns : [];
+            const contents = [...history,{role:"user" as const, parts:[{text:rawText.slice(0,2000)}]}];
             const reply = await callGeminiApi(contents, buildSystemPrompt(senderName));
+            rememberConversation(key,rawText,reply);
             await sendTelegramMessage(chatId, reply, getMainReplyKeyboard(), messageId);
             logUserActivity({
               chatId,
