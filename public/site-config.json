@@ -1163,7 +1163,7 @@
       "featured": false,
       "badgeColor": "amber",
       "categoryId": "premium-apps",
-      "iconUrl": "/telegram-stars-icon.webp",
+      "iconUrl": "data:image/webp;base64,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",
       "imageFit": "contain",
       "inStock": true,
       "rating": 4.9,
@@ -1211,10 +1211,10 @@
           "option1": "شارژ مستقیم با آیدی",
           "option2": "۱۰۰ استارز فوری",
           "price": 590000,
+          "originalPrice": 650000,
           "discountPercent": 9,
           "inStock": true,
-          "shortNote": "واریز مستقیم و فوری ۱۰۰ استارز رسمی تلگرام به آیدی شما بدون نیاز به لاگین یا شماره مجازی.",
-          "originalPrice": 650000
+          "shortNote": "واریز مستقیم و فوری ۱۰۰ استارز رسمی تلگرام به آیدی شما بدون نیاز به لاگین یا شماره مجازی."
         },
         {
           "id": "tg-stars-150",
@@ -1230,70 +1230,70 @@
           "option1": "شارژ مستقیم با آیدی",
           "option2": "۲۵۰ استارز فوری",
           "price": 1600000,
+          "originalPrice": 1760000,
           "discountPercent": 9,
           "inStock": true,
-          "shortNote": "شارژ مستقیم ۲۵۰ استارز رسمی روی اکانت تلگرام شما با پشتیبانی کامل تا لحظه نشستن استارز.",
-          "originalPrice": 1760000
+          "shortNote": "شارژ مستقیم ۲۵۰ استارز رسمی روی اکانت تلگرام شما با پشتیبانی کامل تا لحظه نشستن استارز."
         },
         {
           "id": "tg-stars-350",
           "option1": "شارژ مستقیم با آیدی",
           "option2": "۳۵۰ استارز فوری",
           "price": 2600000,
+          "originalPrice": 2860000,
           "discountPercent": 9,
           "inStock": true,
-          "shortNote": "شارژ فوری ۳۵۰ استارز رسمی تلگرام به آیدی شخصی شما بدون نیاز به رمز عبور.",
-          "originalPrice": 2860000
+          "shortNote": "شارژ فوری ۳۵۰ استارز رسمی تلگرام به آیدی شخصی شما بدون نیاز به رمز عبور."
         },
         {
           "id": "tg-stars-500",
           "option1": "شارژ مستقیم با آیدی",
           "option2": "۵۰۰ استارز فوری",
           "price": 3550000,
+          "originalPrice": 3900000,
           "discountPercent": 9,
           "inStock": true,
-          "shortNote": "بسته پرطرفدار ۵۰۰ استارز فوری تلگرام برای خرید گیفت‌های کلکسیونی، حمایت از کانال‌ها و مینی‌اپ‌ها.",
-          "originalPrice": 3900000
+          "shortNote": "بسته پرطرفدار ۵۰۰ استارز فوری تلگرام برای خرید گیفت‌های کلکسیونی، حمایت از کانال‌ها و مینی‌اپ‌ها."
         },
         {
           "id": "tg-stars-750",
           "option1": "شارژ مستقیم با آیدی",
           "option2": "۷۵۰ استارز فوری",
           "price": 4450000,
+          "originalPrice": 4900000,
           "discountPercent": 9,
           "inStock": true,
-          "shortNote": "شارژ فوری ۷۵۰ استارز رسمی تلگرام با واریز مستقیم و ایمن به آیدی شما.",
-          "originalPrice": 4900000
+          "shortNote": "شارژ فوری ۷۵۰ استارز رسمی تلگرام با واریز مستقیم و ایمن به آیدی شما."
         },
         {
           "id": "tg-stars-1000",
           "option1": "شارژ مستقیم با آیدی",
           "option2": "۱,۰۰۰ استارز فوری",
           "price": 6150000,
+          "originalPrice": 6800000,
           "discountPercent": 10,
           "inStock": true,
-          "shortNote": "بسته حرفه‌ای ۱,۰۰۰ استارز رسمی تلگرام با واریز قانونی و مستقیم صرفاً از طریق آیدی شما.",
-          "originalPrice": 6800000
+          "shortNote": "بسته حرفه‌ای ۱,۰۰۰ استارز رسمی تلگرام با واریز قانونی و مستقیم صرفاً از طریق آیدی شما."
         },
         {
           "id": "tg-stars-2500",
           "option1": "شارژ مستقیم با آیدی",
           "option2": "۲,۵۰۰ استارز فوری",
           "price": 14600000,
+          "originalPrice": 16100000,
           "discountPercent": 9,
           "inStock": true,
-          "shortNote": "بسته ویژه ۲,۵۰۰ استارز فوری تلگرام مناسب خرید گیفت‌های کلکسیونی کمیاب و پرداخت‌های حجیم مینی‌اپ‌ها.",
-          "originalPrice": 16100000
+          "shortNote": "بسته ویژه ۲,۵۰۰ استارز فوری تلگرام مناسب خرید گیفت‌های کلکسیونی کمیاب و پرداخت‌های حجیم مینی‌اپ‌ها."
         },
         {
           "id": "tg-stars-5000",
           "option1": "شارژ مستقیم با آیدی",
           "option2": "۵,۰۰۰ استارز فوری",
           "price": 29800000,
+          "originalPrice": 32800000,
           "discountPercent": 9,
           "inStock": true,
-          "shortNote": "بسته ۵,۰۰۰ استارز فوری تلگرام با تحویل سریع، قانونی و پشتیبانی اختصاصی تا لحظه دریافت.",
-          "originalPrice": 32800000
+          "shortNote": "بسته ۵,۰۰۰ استارز فوری تلگرام با تحویل سریع، قانونی و پشتیبانی اختصاصی تا لحظه دریافت."
         },
         {
           "id": "tg-stars-10000",
@@ -5054,5 +5054,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-31T09:00:43.445Z"
+  "updatedAt": "2026-12-31T09:01:36.332Z"
 }
