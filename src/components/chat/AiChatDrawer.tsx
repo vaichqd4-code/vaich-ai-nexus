@@ -176,22 +176,10 @@ export function AiChatDrawer() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: reqPayload,
+          signal: AbortSignal.timeout(24000),
         });
       } catch (e) {
         res = null;
-      }
-
-      // اولویت ۲: فال‌بک ابری در صورت خطای شبکه
-      if (!res || !res.ok) {
-        try {
-          res = await fetch("https://vaich-ai-nexus.vaichqd4.workers.dev/api/crisp-webhook", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: reqPayload,
-          });
-        } catch (e) {
-          // ignore
-        }
       }
 
       if (res && res.ok) {
@@ -222,12 +210,20 @@ export function AiChatDrawer() {
         throw new Error("API error");
       }
     } catch {
+      // Network fallback uses the current public catalog only, without reposting the message to a second host.
+      const {buildSmartLocalFallbackReply}=await import("@/lib/ai-fallback");
+      let products=[];
+      try {
+        const config=await fetch("/api/site-config",{cache:"no-store",signal:AbortSignal.timeout(3000)});
+        if(config.ok){const data=await config.json(); if(Array.isArray(data?.products))products=data.products;}
+      } catch { /* No current catalog: do not quote prices. */ }
+      const reply=buildSmartLocalFallbackReply(trimmed,products,newHistory.slice(-8).map(m=>({role:m.role,text:m.text})));
       setMessages((prev) => [
         ...prev,
         {
           id: "m-err-" + Date.now(),
           role: "model",
-          text: "متاسفانه اختلالی در ارتباط پیش آمد. برای راهنمایی فوری می‌توانید در تلگرام با ما در ارتباط باشید:\n👉 @youneshayati (https://t.me/youneshayati)",
+          text: reply,
           timestamp: Date.now(),
         },
       ]);

@@ -171,6 +171,15 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           return Response.json({ ok: true });
         }
 
+        if (typeof text === "string" && text.trim() && !text.startsWith("/")) {
+          const { buildSmartLocalFallbackReply } = await import("@/lib/ai-fallback");
+          const { getStorefrontCatalogConfig } = await import("@/lib/site-config.server");
+          const catalog = await getStorefrontCatalogConfig();
+          // Receipt metadata and order records are never sent to the model.
+          const reply = buildSmartLocalFallbackReply(text.slice(0,2000), catalog.products);
+          await telegram(botToken, "sendMessage", {chat_id: chatId, text: reply, reply_to_message_id: message.message_id});
+          return Response.json({ok:true});
+        }
         return Response.json({ ok: true, ignored: true });
       },
     },

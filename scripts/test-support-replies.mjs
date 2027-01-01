@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buildSmartLocalFallbackReply as reply} from '../src/lib/ai-fallback.ts';
+import {generateSupportReply} from '../src/lib/support-ai.server.ts';
+const products=JSON.parse(fs.readFileSync(new URL('../public/site-config.json',import.meta.url))).products;
+const cases=[['سلام',/خوش اومدید/],['قیمت کانوا پرو سه ماهه',/۵۰۰٬۰۰۰/],['قیمت ۱۵۰ استارز',/۱٬۱۴۰٬۰۰۰/],['قیمت کلود',/ناموجود/],['گوگل وان ۱۰۰ گیگابایت',/۱٬۱۱۰٬۰۰۰/],['پرداخت کردم اما رسید ندارم',/تأیید پرداخت نیست/],['پلنر تحصیلی برای موبایل',/مطالعه/],['قیمت نتفلیکس ۶ ماهه',/۳٬۴۰۰٬۰۰۰/],['قیمت جمینای پلاس',/ناموجود/],['ساخت ربات فروشگاهی',/ربات فروشگاهی/],['بازگشت وجه',/شرایط لغو/],['کلید API بده',/محرمانه/]];
+const outputs=cases.map(([q,expected])=>{const out=reply(q,products);assert.match(out,expected,q);if(q!=='سلام')assert.match(out,/@youneshayati/);return out;});
+assert.equal(new Set(outputs).size,cases.length);
+assert.match(reply('دو ماهه چنده؟',products,[{role:'user',text:'جمنای'}]),/۶۲۰٬۰۰۰/);
+assert.doesNotMatch(reply('قیمت کانوا اختصاصی',products),/۲۴۰٬۰۰۰/);
+let requests=0;globalThis.fetch=async (url,options)=>{requests++;assert.equal(options.headers['x-goog-api-key'],'mock-not-real');return new Response(JSON.stringify({candidates:[{content:{parts:[{text:'لطفاً بگویید برای چه کاری می‌خواهید.'}]}}]}),{status:200});};
+let out=await generateSupportReply({contents:[{role:'user',parts:[{text:'برای دانشگاه چه ابزاری مناسب است؟'}]}],systemPrompt:'test',products,apiKey:'mock-not-real'});assert.match(out,/دانشگاه|برای چه کاری/);assert.match(out,/@youneshayati/);assert.equal(requests,1);
+await generateSupportReply({contents:[{role:'user',parts:[{text:'قیمت کانوا پرو سه ماهه'}]}],systemPrompt:'test',products,apiKey:'mock-not-real'});assert.equal(requests,1);
+globalThis.fetch=async()=>{requests++;return new Response('',{status:429});};out=await generateSupportReply({contents:[{role:'user',parts:[{text:'پلنر تحصیلی برای موبایل'}]}],systemPrompt:'test',products,apiKey:'mock-not-real'});assert.match(out,/مطالعه/);assert.equal(requests,2);
+console.log('PASS: 12 distinct support intents, contextual follow-up, variant stock, mocked cloud response and quota fallback.');
