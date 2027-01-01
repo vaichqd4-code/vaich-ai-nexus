@@ -8,6 +8,8 @@ import { BlogCoverGraphic } from "@/components/blog/BlogCoverGraphic";
 import { Clock, ArrowLeft, BookOpen, Search, Sparkles, ChevronRight, ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const archiveNumber = new Intl.NumberFormat("fa-IR", { useGrouping: false });
+
 type BlogSearch = {
   page?: number;
   category?: string;
@@ -42,7 +44,7 @@ export const Route = createFileRoute("/blog/")({
     ];
     const href = `/blog${parts.length ? `?${parts.join("&")}` : ""}`;
     const title = category ? `مقالات ${category}` : "مجلهٔ هوش مصنوعی و بهره‌وری دیجیتال";
-    const page = parts.some((part) => part.startsWith("page=")) ? `، صفحهٔ ${search.page}` : "";
+    const page = parts.some((part) => part.startsWith("page=")) ? `، صفحهٔ ${archiveNumber.format(search.page ?? 1)}` : "";
     return {
       ...pageHead(href, `${title}${page} | وایچ`,
         category ? `آرشیو راهنماها و مقاله‌های «${category}» در مجلهٔ وایچ${page}.`
@@ -50,7 +52,8 @@ export const Route = createFileRoute("/blog/")({
         beyondArchive || Boolean(search.q) || Boolean(search.category && !category)),
       scripts: [jsonLdScript(breadcrumbSchema(category
         ? [{ name: "مجله و مقالات آموزشی", href: "/blog" }, { name: `${category}${page}`, href }]
-        : [{ name: `مجله و مقالات آموزشی${page}`, href }]))],
+        : [{ name: "مجله و مقالات آموزشی", href: "/blog" },
+          ...(page ? [{ name: `صفحهٔ ${archiveNumber.format(search.page ?? 1)}`, href }] : [])]))],
     };
   },
   component: BlogArchivePage,
@@ -95,6 +98,7 @@ function BlogArchivePage() {
   // Pagination calculation
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
   const currentPage = Math.min(Math.max(1, page), totalPages);
+  const pageLabel = currentPage > 1 ? `صفحهٔ ${archiveNumber.format(currentPage)}` : null;
   const paginatedPosts = useMemo(() => {
     const start = (currentPage - 1) * PAGE_SIZE;
     return filteredPosts.slice(start, start + PAGE_SIZE);
@@ -123,11 +127,13 @@ function BlogArchivePage() {
             صفحه اصلی
           </Link>
           <span>/</span>
-          {category ? <>
+          {category || pageLabel ? <>
             <Link to="/blog" search={{}} className="hover:text-primary">مجله و مقالات آموزشی</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page" className="font-semibold text-foreground">{category}{page > 1 ? `، صفحهٔ ${page}` : ""}</span>
-          </> : <span aria-current="page" className="font-semibold text-foreground">مجله و مقالات آموزشی{page > 1 ? `، صفحهٔ ${page}` : ""}</span>}
+            <span aria-current="page" className="font-semibold text-foreground">
+              {[category, pageLabel].filter(Boolean).join("، ")}
+            </span>
+          </> : <span aria-current="page" className="font-semibold text-foreground">مجله و مقالات آموزشی</span>}
         </nav>
 
         {/* Hero Section */}
@@ -139,6 +145,7 @@ function BlogArchivePage() {
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
               {category ? `مقالات ${category}` : "مجلهٔ تخصصی هوش مصنوعی و بهره‌وری دیجیتال"}
+              {pageLabel ? `، ${pageLabel}` : ""}
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               تحلیل‌های عمیق درباره تازه‌ترین مدل‌های زبان بزرگ، راهنماهای گام‌به‌گام برنامه‌ریزی دیجیتال و ترفندهای عملی برای ارتقای راندمان کاری و تحصیلی
@@ -197,7 +204,9 @@ function BlogArchivePage() {
         {/* Results Counter */}
         <div className="mb-6 flex items-center justify-between text-xs text-muted-foreground px-1">
           <span>
-            نمایش {paginatedPosts.length} مقاله از مجموع {filteredPosts.length} مقاله
+            {paginatedPosts.length > 0
+              ? `نمایش مقاله‌های ${archiveNumber.format((currentPage - 1) * PAGE_SIZE + 1)} تا ${archiveNumber.format((currentPage - 1) * PAGE_SIZE + paginatedPosts.length)} از ${archiveNumber.format(filteredPosts.length)} مقاله`
+              : "مقاله‌ای برای نمایش نیست"}
             {category && category !== "همه" ? ` در دسته «${category}»` : ""}
             {q ? ` برای عبارت «${q}»` : ""}
           </span>
